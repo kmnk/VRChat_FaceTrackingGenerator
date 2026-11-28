@@ -41,15 +41,15 @@ namespace FaceTrackingParts
             if (prefabSet && !string.IsNullOrEmpty(inputPrefab) && inputPrefab != tablePrefab)
                 problems.Add($"the table's prefab is {tablePrefab}, not {inputPrefab}");
 
-            // mesh: the table's is kept when it is a mesh of the prefab (the template's "Body" is kept only when the
-            // avatar has a mesh of that path); otherwise the input's is written. Parts on another mesh than the
-            // table's carry their own "mesh".
+            // mesh: the input's is written only while the table has no parts and the table's mesh is not a mesh of the
+            // prefab (the template's placeholder "Body" on an avatar without that path). Once parts exist, string parts
+            // depend on the table's mesh, so it is never changed; parts on another mesh carry their own "mesh".
             var tableParts = avatar["parts"] as JObject ?? new JObject();
             var tableMesh = (string)avatar["mesh"];
             var mesh = (string)input["mesh"];
             var prefabFound = prefab != null && File.Exists(Program.Full(project, prefab));
             var tableMeshValid = !string.IsNullOrEmpty(tableMesh) && prefabFound && ShapesOf(project, assets, prefab, tableMesh) != null;
-            var setMesh = !string.IsNullOrEmpty(mesh) && !tableMeshValid && mesh != tableMesh;
+            var setMesh = !string.IsNullOrEmpty(mesh) && tableParts.Count == 0 && !tableMeshValid && mesh != tableMesh;
             var newParts = input["parts"] as JObject ?? new JObject();
 
             if (newParts.Count > 0)
