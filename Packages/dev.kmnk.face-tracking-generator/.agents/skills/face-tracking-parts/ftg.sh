@@ -40,12 +40,24 @@ if [ -z "$newtonsoft" ] || [ ! -f "$sdk" ] || [ ! -f "$sdkbase" ]; then
   exit 2
 fi
 refs=("$newtonsoft" "$sdk" "$sdkbase" "$app/Managed/UnityEngine/UnityEngine.CoreModule.dll" "$app/Managed/UnityEngine/UnityEditor.CoreModule.dll")
+for f in "${refs[@]}"; do
+  if [ ! -f "$f" ]; then
+    echo "{\"error\": \"$(basename "$f") was not found in Unity or the project\"}"
+    exit 2
+  fi
+done
 
 sources=("$here"/tool/*.cs)
 while read -r f; do
   case $f in ""|"#"*) continue ;; esac
   sources+=("$package/Editor/$f.cs")
 done < "$here/tool/sources.txt"
+for f in "${sources[@]}"; do
+  if [ ! -f "$f" ]; then
+    echo "{\"error\": \"$f is missing: the skill does not match this package\"}"
+    exit 2
+  fi
+done
 
 # Compile again only when a source or the Unity version changed.
 stamp=$( { echo "$app"; for f in "${sources[@]}" "${refs[@]}"; do cksum < "$f"; done; } | cksum | awk '{ print $1 }')
@@ -55,7 +67,11 @@ if [ ! -f "$out/tool.exe" ]; then
   cp "${refs[@]}" "$out/"
   r=()
   for f in "${refs[@]}"; do r+=("-r:$out/$(basename "$f")"); done
-  "$mono" "$csc" -nologo -langversion:9.0 -nowarn:1701,1702 -out:"$out/tool.exe" \
-    -r:"$app/MonoBleedingEdge/lib/mono/4.5/Facades/netstandard.dll" "${r[@]}" "${sources[@]}" >&2
+  if ! "$mono" "$csc" -nologo -langversion:9.0 -nowarn:1701,1702 -out:"$out/tool.exe" \
+    -r:"$app/MonoBleedingEdge/lib/mono/4.5/Facades/netstandard.dll" "${r[@]}" "${sources[@]}" >&2; then
+    rm -f "$out/tool.exe"
+    echo "{\"error\": \"the tool did not compile with this Unity and package (the compiler's messages are above)\"}"
+    exit 2
+  fi
 fi
 exec "$mono" "$out/tool.exe" "$project" "$@"

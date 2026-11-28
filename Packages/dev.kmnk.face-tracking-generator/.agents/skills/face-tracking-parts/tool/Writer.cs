@@ -41,17 +41,21 @@ namespace FaceTrackingParts
             if (prefabSet && !string.IsNullOrEmpty(inputPrefab) && inputPrefab != tablePrefab)
                 problems.Add($"the table's prefab is {tablePrefab}, not {inputPrefab}");
 
-            // mesh: written when the table has no parts yet; otherwise parts on another mesh carry their own "mesh".
+            // mesh: the table's is kept when it is a mesh of the prefab (the template's "Body" is kept only when the
+            // avatar has a mesh of that path); otherwise the input's is written. Parts on another mesh than the
+            // table's carry their own "mesh".
             var tableParts = avatar["parts"] as JObject ?? new JObject();
             var tableMesh = (string)avatar["mesh"];
             var mesh = (string)input["mesh"];
-            var setMesh = !string.IsNullOrEmpty(mesh) && tableParts.Count == 0 && mesh != tableMesh;
+            var prefabFound = prefab != null && File.Exists(Program.Full(project, prefab));
+            var tableMeshValid = !string.IsNullOrEmpty(tableMesh) && prefabFound && ShapesOf(project, assets, prefab, tableMesh) != null;
+            var setMesh = !string.IsNullOrEmpty(mesh) && !tableMeshValid && mesh != tableMesh;
             var newParts = input["parts"] as JObject ?? new JObject();
 
             if (newParts.Count > 0)
             {
                 if (string.IsNullOrEmpty(mesh)) problems.Add("parts are given without \"mesh\"");
-                else if (prefab != null && File.Exists(Program.Full(project, prefab)))
+                else if (prefabFound)
                 {
                     var shapes = ShapesOf(project, assets, prefab, mesh);
                     if (shapes == null) problems.Add($"mesh {mesh} is not a mesh of {prefab} (see the shapes command)");
@@ -107,12 +111,22 @@ namespace FaceTrackingParts
             TableLoader.Parse(newExpr, exprPath);
             File.WriteAllText(avatarPath, newAvatar);
             File.WriteAllText(exprPath, newExpr);
-            try { TableLoader.Load(avatarPath); }
-            catch (TableLoader.TableException e)
+            string after = null;
+            try
+            {
+                TableLoader.Load(avatarPath);
+                var written = TableLoader.Read(exprPath);
+                if (transitions != null)
+                    foreach (var kv in transitions)
+                        if (!JToken.DeepEquals(written["stateMachines"]?[kv.Key]?["transitions"], kv.Value))
+                            after = $"the transitions of {kv.Key} read back differ from the computed ones";
+            }
+            catch (TableLoader.TableException e) { after = "the generator cannot read the tables after writing: " + e.Message; }
+            if (after != null)
             {
                 File.WriteAllText(avatarPath, avatarText);
                 File.WriteAllText(exprPath, exprText);
-                Program.Out(new JObject { ["problem"] = "the generator cannot read the tables after writing: " + e.Message + " (the files were put back)" });
+                Program.Out(new JObject { ["problem"] = after + " (the files were put back)" });
                 Program.Out(new JObject { ["written"] = false });
                 return 1;
             }

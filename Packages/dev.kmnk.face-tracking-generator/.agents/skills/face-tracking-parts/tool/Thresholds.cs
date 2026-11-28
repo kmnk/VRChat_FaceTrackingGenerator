@@ -115,7 +115,8 @@ namespace FaceTrackingParts
                                 c[2] = (string)c[1] == ">" ? v.Enter : v.Exit;
                         var before = Conditions(tr);
                         var after = Conditions(copy);
-                        if (before != after || device == null)
+                        // A device without values keeps its condition: splitting it off is not a change of its values.
+                        if (before != after || (device == null && v != null))
                         {
                             changed = true;
                             changes.Add(new Change { Machine = sm.Name, From = (string)tr["from"], To = (string)tr["to"], Device = side, Before = before, After = after });

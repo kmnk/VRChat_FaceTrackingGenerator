@@ -215,15 +215,16 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 <p><img src="images/state-machine.png" alt="State Machine のウィンドウ"></p>
 <h3 id="state-の顔を作る">State の顔を作る</h3>
 <ol>
-<li>グラフで <strong>joy</strong> を選びます。右に State の設定が出ます</li>
-<li>目の Region（eye）を <strong>Override</strong> にし、<strong>+ Add Row</strong> で行を追加します。行は「トラッキング値 → Face movement」です。たとえば <code>EyeClosedLeft</code> → <code>eye.joy.eyeBlinkLeft</code> にすると、<code>joy</code> の間は、左目のまばたきで <code>eye.joy.eyeBlinkLeft</code> に当てたシェイプキーが動きます（下の画像の行）
+<li>設定エディタの Avatar タブで、State の Face movement（<code>eye.joy.eyeBlinkLeft</code>・<code>eye.joy.eyeBlinkRight</code>・<code>cheek.joy.blush</code> など）にシェイプキーを当てます。目を弧の形にして閉じるシェイプキーや、頬の赤らみのシェイプキーです</li>
+<li>State Machine のウィンドウのグラフで <strong>joy</strong> を選びます。右に State の設定が出ます。目の Region（eye）は <strong>Override</strong> で、行「<code>EyeClosedLeft</code> → <code>eye.joy.eyeBlinkLeft</code>」「<code>EyeClosedRight</code> → <code>eye.joy.eyeBlinkRight</code>」があります。行は「トラッキング値 → Face movement」で、<code>joy</code> の間は、左目のまばたきで <code>eye.joy.eyeBlinkLeft</code> に当てたシェイプキーが動きます（下の画像の行）
 <ul>
-<li><code>joy</code> の間だけ使う Face movement は、先に設定エディタの Avatar タブの <strong>+ Add Face Movement</strong> で <code>eye.joy.eyeBlinkLeft</code> のように「Region.State.名前」で追加し、使いたいシェイプキー（目を弧の形にして閉じるシェイプキーなど）を当てておきます</li>
+<li>行を足すときは <strong>+ Add Row</strong> を押します。<code>joy</code> の間だけ使う Face movement を新しく使うときは、先に Avatar タブの <strong>+ Add Face Movement</strong> で <code>eye.joy.mouthSmileLeft</code> のように「Region.State.名前」で追加し、シェイプキーを当てておきます</li>
 </ul>
 </li>
-<li><strong>Fixed face movements</strong> の <strong>+ Add Face Movement</strong> で、<code>joy</code> の間ずっと出す Face movement を 0〜100 で追加します。たとえば <code>cheek.joy.blush</code> のような頬の赤らみを追加すると、<code>joy</code> の間は頬が赤くなります</li>
+<li><strong>Fixed face movements</strong> には、<code>joy</code> の間ずっと出す Face movement が 0〜100 で並びます（<code>cheek.joy.blush</code> が 100）。量を変えるか、<strong>+ Add Face Movement</strong> で足します</li>
 <li><strong>Save</strong> を押します</li>
 </ol>
+<p><code>angry</code>・<code>sad</code> も同じ形で、目の Region の上書きと、眉の Fixed face movements を持ちます。</p>
 <p>State を選ぶと、Face view にその State の顔が出ます。</p>
 <p><img src="images/face-view-joy.png" alt="Face view の joy の顔"></p>
 <p>Region の <strong>Off</strong> は、その Region の neutral の動きを止めます。話している間にも入る State（口角で入る <code>joy</code> など）で口の Region（lip）を Off にすると、その間は FT で口角や唇が動かなくなります。<strong>Don't move</strong> の行は、そのトラッキング値で何も動かしません。<strong>Copy from</strong> で、別の State の行を写せます。</p>

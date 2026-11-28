@@ -5,10 +5,14 @@
 #   Commands: settings [--create <name>] | avatars | shapes <prefab> | parts <avatar table> | thresholds <avatar table>
 #             | write <avatar table> <input.json>
 #   -Unity  where Unity's Editor\Data folder is, when it is not in Unity Hub's default place for the project's version
-param(
-    [string]$Unity = "",
-    [Parameter(ValueFromRemainingArguments = $true)][string[]]$Rest
-)
+# The arguments are read from $args (no param block), so that "settings --create <name>" and the other commands pass
+# through as they are written.
+$Unity = ""
+$Rest = @($args)
+if ($Rest.Count -ge 2 -and $Rest[0] -eq "-Unity") {
+    $Unity = $Rest[1]
+    $Rest = if ($Rest.Count -gt 2) { @($Rest[2..($Rest.Count - 1)]) } else { @() }
+}
 $ErrorActionPreference = "Stop"
 $here = $PSScriptRoot
 $package = (Resolve-Path (Join-Path $here "..\..\..")).Path
@@ -41,12 +45,24 @@ if (-not $newtonsoft -or -not (Test-Path $sdk) -or -not (Test-Path $sdkbase)) {
     exit 2
 }
 $refs = @($newtonsoft, $sdk, $sdkbase, (Join-Path $Unity "Managed\UnityEngine\UnityEngine.CoreModule.dll"), (Join-Path $Unity "Managed\UnityEngine\UnityEditor.CoreModule.dll"))
+foreach ($f in $refs) {
+    if (-not (Test-Path $f)) {
+        Write-Output ("{`"error`": `"" + (Split-Path $f -Leaf) + " was not found in Unity or the project`"}")
+        exit 2
+    }
+}
 
 $sources = @(Get-ChildItem -Path (Join-Path $here "tool") -Filter "*.cs" | Sort-Object Name | ForEach-Object { $_.FullName })
 foreach ($line in Get-Content (Join-Path $here "tool\sources.txt")) {
     $f = $line.Trim()
     if ($f -eq "" -or $f.StartsWith("#")) { continue }
     $sources += (Join-Path $package "Editor\$f.cs")
+}
+foreach ($f in $sources) {
+    if (-not (Test-Path $f)) {
+        Write-Output ("{`"error`": `"" + ($f -replace '\\', '/') + " is missing: the skill does not match this package`"}")
+        exit 2
+    }
 }
 
 # Compile again only when a source or the Unity version changed.
@@ -64,7 +80,11 @@ if (-not (Test-Path $exe)) {
     }
     $facades = Join-Path $Unity "MonoBleedingEdge\lib\mono\4.5\Facades\netstandard.dll"
     & $mono $csc -nologo -langversion:9.0 -nowarn:1701,1702 "-out:$exe" "-r:$facades" @r @sources | ForEach-Object { [Console]::Error.WriteLine($_) }
-    if ($LASTEXITCODE -ne 0) { exit 2 }
+    if ($LASTEXITCODE -ne 0) {
+        Remove-Item $exe -ErrorAction SilentlyContinue
+        Write-Output '{"error": "the tool did not compile with this Unity and package (the compiler''s messages are above)"}'
+        exit 2
+    }
 }
 & $mono $exe $project @Rest
 exit $LASTEXITCODE
