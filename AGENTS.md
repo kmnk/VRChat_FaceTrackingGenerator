@@ -124,6 +124,14 @@ cd <dev project>/Packages/dev.kmnk.face-tracking-generator
 
 Runs outside Unity (it compiles with the project's Unity mono into the system's temporary folder) and prints one JSON object per line. Exit 0 on success, 1 when a check fails, 2 when it cannot run. Check a change of the tool or of the files in `tool/sources.txt` by running `settings`, `shapes` on an avatar prefab, and `thresholds` and `write` on settings made with `settings --create <name>` and recordings copied to their `Measurements/`; remove those settings afterwards. Then run the skill end to end from the package folder: `claude -p "<request>" --add-dir ../..` and `codex exec --sandbox workspace-write --add-dir ../.. "<request>"`. `ftg.ps1` (Windows) is checked on Windows.
 
+### Skill rules (`scripts/test-skill.sh`)
+
+```
+scripts/test-skill.sh <project>
+```
+
+Compiles the skill tool's `Rules.cs` (what `write` does with the avatar table's prefab and mesh) with `tests/skill/*.cs` and runs the cases: one row per case, and the rule over every combination (a value the generator resolves is never replaced; a table with parts never gets another prefab or mesh). Success: exit 0 and `skill: cases=<n> failed=0`.
+
 ### Tests outside Unity (`scripts/test-pure.sh`)
 
 ```

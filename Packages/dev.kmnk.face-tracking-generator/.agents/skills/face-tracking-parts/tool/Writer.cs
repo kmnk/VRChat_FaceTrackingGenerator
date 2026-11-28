@@ -28,34 +28,49 @@ namespace FaceTrackingParts
             var problems = new List<string>();
             var assets = new UnityAssets(project);
 
-            // prefab: the table's, else the input's.
-            var tablePrefab = (string)avatar["prefab"]?["path"];
+            // The facts about the table and the input; Rules.Decide says what to keep, write or refuse.
+            var tableRef = avatar["prefab"] as JObject;
+            var tablePrefabGuid = (string)tableRef?["guid"];
+            var tablePrefabPath = (string)tableRef?["path"];
+            // As the generator resolves it (AssetRefs.Path): the GUID while it points to an asset, else the path.
+            string tablePrefab = null;
+            if (!string.IsNullOrEmpty(tablePrefabGuid) && assets.PathByGuid().TryGetValue(tablePrefabGuid, out var byGuid)) tablePrefab = byGuid;
+            else if (!string.IsNullOrEmpty(tablePrefabPath) && File.Exists(Program.Full(project, tablePrefabPath))) tablePrefab = tablePrefabPath;
             var inputPrefab = (string)input["prefab"];
             if (!string.IsNullOrEmpty(inputPrefab)) inputPrefab = Program.Rel(project, inputPrefab);
-            var prefabSet = !string.IsNullOrEmpty(tablePrefab) && File.Exists(Program.Full(project, tablePrefab));
-            var prefab = prefabSet ? tablePrefab : inputPrefab;
-            string prefabGuid = null;
-            if (string.IsNullOrEmpty(prefab)) problems.Add("no prefab: the table has none and the input gives none");
-            else if (!File.Exists(Program.Full(project, prefab))) problems.Add($"prefab {prefab} not found");
-            else if ((prefabGuid = assets.GuidOf(prefab)) == null) problems.Add($"prefab {prefab} has no .meta GUID");
-            if (prefabSet && !string.IsNullOrEmpty(inputPrefab) && inputPrefab != tablePrefab)
-                problems.Add($"the table's prefab is {tablePrefab}, not {inputPrefab}");
-
-            // mesh: the input's is written only while the table has no parts and the table's mesh is not a mesh of the
-            // prefab (the template's placeholder "Body" on an avatar without that path). Once parts exist, string parts
-            // depend on the table's mesh, so it is never changed; parts on another mesh carry their own "mesh".
             var tableParts = avatar["parts"] as JObject ?? new JObject();
             var tableMesh = (string)avatar["mesh"];
             var mesh = (string)input["mesh"];
-            var prefabFound = prefab != null && File.Exists(Program.Full(project, prefab));
-            var tableMeshValid = !string.IsNullOrEmpty(tableMesh) && prefabFound && ShapesOf(project, assets, prefab, tableMesh) != null;
-            var setMesh = !string.IsNullOrEmpty(mesh) && tableParts.Count == 0 && !tableMeshValid && mesh != tableMesh;
             var newParts = input["parts"] as JObject ?? new JObject();
+
+            var facts = new Rules.Facts
+            {
+                TablePrefab = tablePrefab != null ? Rules.Prefab.Resolves
+                    : string.IsNullOrEmpty(tablePrefabGuid) && string.IsNullOrEmpty(tablePrefabPath) ? Rules.Prefab.Unset : Rules.Prefab.NotFound,
+                InputPrefab = !string.IsNullOrEmpty(inputPrefab),
+                InputPrefabSame = tablePrefab != null && inputPrefab == tablePrefab,
+                TableHasParts = tableParts.Count > 0,
+                InputHasParts = newParts.Count > 0,
+                InputMesh = !string.IsNullOrEmpty(mesh),
+                InputMeshSame = !string.IsNullOrEmpty(mesh) && mesh == tableMesh,
+            };
+            var prefab = tablePrefab ?? inputPrefab;
+            string prefabGuid = null;
+            var prefabFound = !string.IsNullOrEmpty(prefab) && File.Exists(Program.Full(project, prefab));
+            facts.TableMesh = string.IsNullOrEmpty(tableMesh) ? Rules.Mesh.Unset
+                : prefabFound && ShapesOf(project, assets, prefab, tableMesh) != null ? Rules.Mesh.OfPrefab : Rules.Mesh.NotOfPrefab;
+            var decision = Rules.Decide(facts);
+            foreach (var pr in decision.Problems) problems.Add(Rules.Text(pr, tablePrefab ?? tablePrefabPath, inputPrefab));
+            if (decision.Prefab == Rules.Act.Write)
+            {
+                if (!prefabFound) problems.Add($"prefab {prefab} not found");
+                else if ((prefabGuid = assets.GuidOf(prefab)) == null) problems.Add($"prefab {prefab} has no .meta GUID");
+            }
+            var setMesh = decision.Mesh == Rules.Act.Write;
 
             if (newParts.Count > 0)
             {
-                if (string.IsNullOrEmpty(mesh)) problems.Add("parts are given without \"mesh\"");
-                else if (prefabFound)
+                if (!string.IsNullOrEmpty(mesh) && prefabFound)
                 {
                     var shapes = ShapesOf(project, assets, prefab, mesh);
                     if (shapes == null) problems.Add($"mesh {mesh} is not a mesh of {prefab} (see the shapes command)");
@@ -92,15 +107,14 @@ namespace FaceTrackingParts
             var avatarText = File.ReadAllText(avatarPath);
             var exprText = File.ReadAllText(exprPath);
             var newAvatar = avatarText;
-            if (!prefabSet)
+            if (decision.Prefab == Rules.Act.Write)
                 newAvatar = Jsonc.SetTopLevel(newAvatar, "prefab", $"{{\"guid\": {JsonConvert.ToString(prefabGuid)}, \"path\": {JsonConvert.ToString(prefab)}}}");
             if (setMesh) newAvatar = Jsonc.SetTopLevel(newAvatar, "mesh", JsonConvert.ToString(mesh));
-            var meshForParts = setMesh ? mesh : tableMesh;
             if (newParts.Count > 0)
             {
                 var parts = (JObject)tableParts.DeepClone();
                 foreach (var p in newParts.Properties())
-                    parts[p.Name] = mesh == meshForParts ? p.Value.DeepClone() : new JObject { ["mesh"] = mesh, ["shape"] = p.Value.DeepClone() };
+                    parts[p.Name] = decision.PartsWithOwnMesh ? new JObject { ["mesh"] = mesh, ["shape"] = p.Value.DeepClone() } : p.Value.DeepClone();
                 newAvatar = Jsonc.SetTopLevel(newAvatar, "parts", parts.ToString(Formatting.Indented).Replace("\n", "\n  "));
             }
             var newExpr = exprText;
@@ -131,7 +145,7 @@ namespace FaceTrackingParts
                 return 1;
             }
 
-            if (!prefabSet) Program.Out(new JObject { ["prefab"] = prefab, ["guid"] = prefabGuid });
+            if (decision.Prefab == Rules.Act.Write) Program.Out(new JObject { ["prefab"] = prefab, ["guid"] = prefabGuid });
             if (setMesh) Program.Out(new JObject { ["mesh"] = mesh });
             foreach (var p in newParts.Properties()) Program.Out(new JObject { ["part"] = p.Name, ["shape"] = p.Value });
             foreach (var c in changes)
