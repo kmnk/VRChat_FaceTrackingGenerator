@@ -150,11 +150,13 @@ FT が動いていると、シェイプキーを選んだ Face movement（まば
 
 ### State の顔を作る
 
-1. グラフで **joy** を選びます。右に State の設定が出ます
-2. 目の Region（eye）を **Override** にし、**+ Add Row** で行を追加します。行は「トラッキング値 → Face movement」です。たとえば `EyeClosedLeft` → `eye.joy.eyeBlinkLeft` にすると、`joy` の間は、左目のまばたきで `eye.joy.eyeBlinkLeft` に当てたシェイプキーが動きます（下の画像の行）
-   - `joy` の間だけ使う Face movement は、先に設定エディタの Avatar タブの **+ Add Face Movement** で `eye.joy.eyeBlinkLeft` のように「Region.State.名前」で追加し、使いたいシェイプキー（目を弧の形にして閉じるシェイプキーなど）を当てておきます
-3. **Fixed face movements** の **+ Add Face Movement** で、`joy` の間ずっと出す Face movement を 0〜100 で追加します。たとえば `cheek.joy.blush` のような頬の赤らみを追加すると、`joy` の間は頬が赤くなります
+1. 設定エディタの Avatar タブで、State の Face movement（`eye.joy.eyeBlinkLeft`・`eye.joy.eyeBlinkRight`・`cheek.joy.blush` など）にシェイプキーを当てます。目を弧の形にして閉じるシェイプキーや、頬の赤らみのシェイプキーです
+2. State Machine のウィンドウのグラフで **joy** を選びます。右に State の設定が出ます。目の Region（eye）は **Override** で、行「`EyeClosedLeft` → `eye.joy.eyeBlinkLeft`」「`EyeClosedRight` → `eye.joy.eyeBlinkRight`」があります。行は「トラッキング値 → Face movement」で、`joy` の間は、左目のまばたきで `eye.joy.eyeBlinkLeft` に当てたシェイプキーが動きます（下の画像の行）
+   - 行を足すときは **+ Add Row** を押します。`joy` の間だけ使う Face movement を新しく使うときは、先に Avatar タブの **+ Add Face Movement** で `eye.joy.mouthSmileLeft` のように「Region.State.名前」で追加し、シェイプキーを当てておきます
+3. **Fixed face movements** には、`joy` の間ずっと出す Face movement が 0〜100 で並びます（`cheek.joy.blush` が 100）。量を変えるか、**+ Add Face Movement** で足します
 4. **Save** を押します
+
+`angry`・`sad` も同じ形で、目の Region の上書きと、眉の Fixed face movements を持ちます。
 
 State を選ぶと、Face view にその State の顔が出ます。
 
