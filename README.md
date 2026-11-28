@@ -105,6 +105,16 @@ The output folder (`outputFolder`, `Assets/FaceTrackingGeneratorOutput/<name>/` 
 /Assets/FaceTrackingGeneratorOutput/*/Build.meta
 ```
 
+## Setting the face movements with an LLM agent
+
+The package has an Agent Skills skill, `face-tracking-parts`, for LLM agents that can read the project's files and run commands (Claude Code, including the Claude desktop app, and Codex; each under its own plans). It reads the blendshape names from the avatar's prefab and FBX, chooses a blendshape only for the face movements whose names make it certain, and lists candidates for the others, which stay *Not set*. When the settings have ft-measure recordings, it also sets the transition values per device: for `MouthCornerPull` (item `mouth_smile`) and `MouthFrown` (item `mouth_frown`), with R the larger of the relaxed face's and the relaxed reading's largest value and P the face's smallest value (the smaller side), entering at R + (P − R) × 2/3 and leaving at R + (P − R) / 3. It writes only the avatar table's prefab, mesh and face movements and the expression table's transition values.
+
+1. In Unity, create the settings (Getting started, step 1), add recordings in the Devices tab if you have them, and press **Save** in the settings editor
+2. Start the agent with the package folder (`Packages/dev.kmnk.face-tracking-generator/` of the project) as its working folder, and the project folder added (`claude --add-dir ../..`, `codex --add-dir ../..`, or add the folder in a desktop app), and ask it to set up the face tracking settings
+3. Press **Reload** in the settings editor (before saving), then **Fill from Prefab**, and choose blendshapes for the remaining face movements
+
+The skill is in `.agents/skills/face-tracking-parts/` (Codex reads `.agents/skills`); `.claude/skills/face-tracking-parts/SKILL.md` points Claude Code to it. Its tool (`ftg.sh` on macOS, `ftg.ps1` on Windows) compiles itself with the mono of the project's Unity, together with the generator's table and recording readers (`tool/sources.txt`).
+
 ## Windows
 
 ### Settings editor
@@ -250,7 +260,7 @@ NDMF's **Manual Bake** does not work with FTG: it stops with an error and the ba
 ### The templates
 
 - **Neutral**: moves the 52 perfect sync (ARKit) blendshapes, as face movements named `<region>.<ARKit name>` (for example `eye.eyeBlinkLeft`, `jaw.jawOpen`). **Fill from Prefab** fills their blendshapes from the avatar's blendshapes with the same name (the last part of the name), ignoring capitals.
-- **State machine `Emotion`**: the empty states joy, angry and sad, all selectable from the menu. Add overrides and fixed movements for your avatar in the State Machine window. The transitions show three ways to enter a state:
+- **State machine `Emotion`**: the states joy, angry and sad, all selectable from the menu, each with a simple face: its eye override moves `eye.<state>.eyeBlinkLeft`/`Right` with `EyeClosedLeft`/`Right`, and a fixed movement shows while in the state (joy: `cheek.joy.blush`; angry: `brow.angry.browDownLeft`/`Right`; sad: `brow.sad.browInnerUpLeft`/`Right`, all at 100). Choose blendshapes for these face movements in the Avatar tab, and change the faces in the State Machine window. The transitions show three ways to enter a state:
 
 | State | Enters | Leaves |
 | --- | --- | --- |

@@ -86,7 +86,7 @@ FTG は VPM のパッケージです。VCC か ALCOM で入れます。
 設定は `Assets/Kmnk/FaceTrackingGenerator/Settings/<名前>/` に、次の 2 つのファイルとしてテンプレートから作成されます（2 つの役割は「[仕組み](#仕組み)」）。
 
 - `avatar.jsonc`（アバターの設定）: Face movement ごとに、このアバターのどのシェイプキーを動かすか。手順 2 で選びます
-- `expression.jsonc`（表情の設定）: パーフェクトシンクの 52 の名前を neutral で動かす設定と、中身が空の State `joy`・`angry`・`sad` を持つ State Machine `Emotion` が入っています
+- `expression.jsonc`（表情の設定）: パーフェクトシンクの 52 の名前を neutral で動かす設定と、簡単な顔（目の上書きと、頬や眉の固定の動き）を持つ State `joy`・`angry`・`sad` の State Machine `Emotion` が入っています
 
 同じ名前の設定が既にあると、何も作成しません。そのときは **Settings file** で既にある設定を選んでください。
 
@@ -140,7 +140,7 @@ FT が動いていると、シェイプキーを選んだ Face movement（まば
 
 ## 表情を作る
 
-「はじめての設定」で作成された設定の `joy` の State に、目と口の動きを追加します。
+「はじめての設定」で作成された設定の `joy`・`angry`・`sad` には、簡単な顔が入っています。目を閉じるトラッキング値でその State の目の Face movement（`eye.joy.eyeBlinkLeft` など）が動き、`joy` は頬の赤み（`cheek.joy.blush`）、`angry` は眉を下げて寄せる動き（`brow.angry.browDownLeft`・`Right`）、`sad` は眉の内側を上げる動き（`brow.sad.browInnerUpLeft`・`Right`）を出し続けます。これらの Face movement にシェイプキーを当てると顔が出ます。ここでは `joy` を例に、State の顔の作り方と直し方を説明します。
 
 ### State Machine のウィンドウを開く
 
@@ -214,6 +214,21 @@ VR の機器を持っているときは、Preview タブの **Live input** で�
 - **+ Add Face Movement** で Face movement を追加できます。Region の見出しの右の **+** でも同じです
 - Face movement を右クリックして **Rename…** で、2 つの設定の両方で名前を変えられます。どの State も使わない Face movement は、ゴミ箱のボタン（画像を出せないときは **Del**）で消せます
 - 一覧には、顔のメッシュのマテリアルの Float と Range のプロパティもあります。State の Fixed face movements にだけ使え、シェーダーで顔を描くアバターで、State に合わせて目や口を描き替えるのに使えます
+
+### LLM でシェイプキーを当てる
+
+パッケージには、LLM のエージェントに Face movement のシェイプキーを当てさせるスキル `face-tracking-parts` が入っています。スキルは、アバターのファイル（prefab と FBX）からシェイプキーの名前を読み、名前から確かに言える Face movement にだけシェイプキーを当てます。決めきれなかった Face movement は *Not set* のまま残し、候補のシェイプキーを伝えます。設定に FT Measure の記録があれば、記録から Transition の条件の値も機器ごとに入れます（「[FT Measure で値の幅を見る](#ft-measure-で値の幅を見る)」）。
+
+使えるエージェントは、スキル（Agent Skills）を読み、アバターのプロジェクトのファイルを読んでコマンドを動かせるものです。Claude Code（Claude のデスクトップのアプリを含む）と Codex で動きます。どちらも、それぞれのサービスの利用の条件（プラン）に従います。スキルのコマンドは、プロジェクトの Unity に付いた mono で動き、ほかに入れるものはありません。
+
+1. Unity で、「はじめての設定」の手順 1 で設定を作り、FT Measure の記録があれば Devices タブで足します。設定エディタで **Save** を押します
+2. エージェントを、作業フォルダをパッケージのフォルダ（プロジェクトの `Packages/dev.kmnk.face-tracking-generator/`）にして起動します。プロジェクトのフォルダも作業フォルダに足すと、ファイルを読むたびの確認が出ません（Claude Code は `claude --add-dir ../..`、Codex は `codex --add-dir ../..`。デスクトップのアプリでは、プロジェクトのフォルダを足します）
+3. 「FT の設定を進めて」のように頼みます。設定やアバターの prefab がいくつもあると、どれにするかを聞かれます
+4. 終わったら、設定エディタの **Reload** を押します（押すまで前の中身が出ます。Reload の前に Save すると、スキルが書いた内容が消えます）
+5. Avatar タブの **Fill from Prefab** を押します。メニュー・AFK のアニメーションと、名前の同じ Face movement が埋まり、スキルが当てた Face movement はそのまま残ります
+6. 残った Face movement に、伝えられた候補を見ながらシェイプキーを選びます。Preview で顔を確かめ、強すぎるものは Scale で弱めます
+
+スキルが書くのは、アバターの設定の prefab・メッシュ・Face movement のシェイプキーと、表情の設定の Transition の値だけです。State や行、Scale、固定の動きの量は変えません。
 
 ### アバターの元のレイヤー
 
