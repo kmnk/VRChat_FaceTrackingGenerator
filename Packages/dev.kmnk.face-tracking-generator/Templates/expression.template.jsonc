@@ -33,11 +33,13 @@
 //
 // This template moves the 52 perfect sync (ARKit) blendshapes in neutral. Parts are "<region>.<ARKit name>", regions as
 // in VRCFaceTracking's Unified Expressions groups (gaze, eye, brow, nose, cheek, jaw, lip, tongue). Which keys move which
-// ARKit blendshape and why: Documentation~/perfect-sync.md in this package. The states joy, angry and sad are empty: add
-// overrides and fixed movements for your avatar in the State Machine window. Their transitions show three ways to enter
-// a state, with values to start from (read your own ft-measure recordings in the Devices tab and change them):
-// joy enters when both mouth corners are up and leaves when either goes down; sad does the same with values per device;
-// angry is chosen from the menu only.
+// ARKit blendshape and why: Documentation~/perfect-sync.md in this package. The states joy, angry and sad each have a
+// simple face: the eyelids close with the state's own eye movement (eye.<state>.eyeBlinkLeft/Right), and a fixed
+// movement shows while in the state (joy: cheek.joy.blush, angry: brow.angry.browDownLeft/Right, sad:
+// brow.sad.browInnerUpLeft/Right). Choose a blendshape for these parts in the Avatar tab; a part without one is left out.
+// Their transitions show three ways to enter a state, with values to start from (read your own ft-measure recordings
+// in the Devices tab and change them): joy enters when both mouth corners are up and leaves when either goes down; sad
+// does the same with values per device; angry is chosen from the menu only.
 // Copy this file to Settings/ and edit the copy.
 {
   // Regions that stop while talking (Voice > 0.1). Other regions keep moving.
@@ -134,9 +136,21 @@
     "Emotion": {
       "states": {
         "neutral": { "position": [0, 0] },
-        "joy": { "menu": true, "position": [320, -110] },
-        "angry": { "menu": true, "position": [320, 0] },
-        "sad": { "menu": true, "position": [320, 110] }
+        "joy": {
+          "menu": true, "position": [320, -110],
+          "regions": { "eye": { "EyeClosedLeft": "eye.joy.eyeBlinkLeft", "EyeClosedRight": "eye.joy.eyeBlinkRight" } },
+          "fixed": { "cheek.joy.blush": 100 }
+        },
+        "angry": {
+          "menu": true, "position": [320, 0],
+          "regions": { "eye": { "EyeClosedLeft": "eye.angry.eyeBlinkLeft", "EyeClosedRight": "eye.angry.eyeBlinkRight" } },
+          "fixed": { "brow.angry.browDownLeft": 100, "brow.angry.browDownRight": 100 }
+        },
+        "sad": {
+          "menu": true, "position": [320, 110],
+          "regions": { "eye": { "EyeClosedLeft": "eye.sad.eyeBlinkLeft", "EyeClosedRight": "eye.sad.eyeBlinkRight" } },
+          "fixed": { "brow.sad.browInnerUpLeft": 100, "brow.sad.browInnerUpRight": 100 }
+        }
       },
       "transitions": [
         { "from": "neutral", "to": "joy", "when": [["MouthCornerPullLeft", ">", 0.8], ["MouthCornerPullRight", ">", 0.8]], "duration": 0.2 },

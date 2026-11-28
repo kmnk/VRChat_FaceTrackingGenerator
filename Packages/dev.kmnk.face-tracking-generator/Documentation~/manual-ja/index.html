@@ -58,6 +58,7 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 <li class="toc-3"><a href="#live-input-%E3%81%A7%E8%87%AA%E5%88%86%E3%81%AE%E9%A1%94%E3%81%A7%E7%A2%BA%E8%AA%8D%E3%81%99%E3%82%8B">Live input で自分の顔で確認する</a></li>
 <li class="toc-3"><a href="#build--test-%E3%81%A7%E7%A2%BA%E8%AA%8D%E3%81%99%E3%82%8B">Build &amp; Test で確認する</a></li>
 <li class="toc-2"><a href="#%E3%83%91%E3%83%BC%E3%83%95%E3%82%A7%E3%82%AF%E3%83%88%E3%82%B7%E3%83%B3%E3%82%AF%E3%81%A7%E3%81%AA%E3%81%84%E3%82%A2%E3%83%90%E3%82%BF%E3%83%BC">パーフェクトシンクでないアバター</a></li>
+<li class="toc-3"><a href="#llm-%E3%81%A7%E3%82%B7%E3%82%A7%E3%82%A4%E3%83%97%E3%82%AD%E3%83%BC%E3%82%92%E5%BD%93%E3%81%A6%E3%82%8B">LLM でシェイプキーを当てる</a></li>
 <li class="toc-3"><a href="#%E3%82%A2%E3%83%90%E3%82%BF%E3%83%BC%E3%81%AE%E5%85%83%E3%81%AE%E3%83%AC%E3%82%A4%E3%83%A4%E3%83%BC">アバターの元のレイヤー</a></li>
 <li class="toc-2"><a href="#afk-%E3%81%AE%E3%82%A2%E3%83%8B%E3%83%A1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3">AFK のアニメーション</a></li>
 <li class="toc-2"><a href="#%E3%83%87%E3%82%B9%E3%82%AF%E3%83%88%E3%83%83%E3%83%97selfie-expression%E3%81%A7%E4%BD%BF%E3%81%86">デスクトップ（Selfie Expression）で使う</a></li>
@@ -157,7 +158,7 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 <p>設定は <code>Assets/Kmnk/FaceTrackingGenerator/Settings/&lt;名前&gt;/</code> に、次の 2 つのファイルとしてテンプレートから作成されます（2 つの役割は「<a href="#%E4%BB%95%E7%B5%84%E3%81%BF">仕組み</a>」）。</p>
 <ul>
 <li><code>avatar.jsonc</code>（アバターの設定）: Face movement ごとに、このアバターのどのシェイプキーを動かすか。手順 2 で選びます</li>
-<li><code>expression.jsonc</code>（表情の設定）: パーフェクトシンクの 52 の名前を neutral で動かす設定と、中身が空の State <code>joy</code>・<code>angry</code>・<code>sad</code> を持つ State Machine <code>Emotion</code> が入っています</li>
+<li><code>expression.jsonc</code>（表情の設定）: パーフェクトシンクの 52 の名前を neutral で動かす設定と、簡単な顔（目の上書きと、頬や眉の固定の動き）を持つ State <code>joy</code>・<code>angry</code>・<code>sad</code> の State Machine <code>Emotion</code> が入っています</li>
 </ul>
 <p>同じ名前の設定が既にあると、何も作成しません。そのときは <strong>Settings file</strong> で既にある設定を選んでください。</p>
 <h3 id="2-設定を編集する">2. 設定を編集する</h3>
@@ -208,7 +209,7 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 </ul>
 <p>FT が動いていると、シェイプキーを選んだ Face movement（まばたきや口の開きなど）が、自分の顔に合わせて動きます。Expressions Menu の <strong>Face Tracking</strong> のサブメニュー（手順 2 で決めた名前）に、FT のトグルと State Machine のサブメニューが出ます。FT の入力が無いと、アバターの元の表情に戻ります。顔が動かないときは「<a href="#%E5%9B%B0%E3%81%A3%E3%81%9F%E3%81%A8%E3%81%8D">困ったとき</a>」を見てください。</p>
 <h2 id="表情を作る">表情を作る</h2>
-<p>「はじめての設定」で作成された設定の <code>joy</code> の State に、目と口の動きを追加します。</p>
+<p>「はじめての設定」で作成された設定の <code>joy</code>・<code>angry</code>・<code>sad</code> には、簡単な顔が入っています。目を閉じるトラッキング値でその State の目の Face movement（<code>eye.joy.eyeBlinkLeft</code> など）が動き、<code>joy</code> は頬の赤み（<code>cheek.joy.blush</code>）、<code>angry</code> は眉を下げて寄せる動き（<code>brow.angry.browDownLeft</code>・<code>Right</code>）、<code>sad</code> は眉の内側を上げる動き（<code>brow.sad.browInnerUpLeft</code>・<code>Right</code>）を出し続けます。これらの Face movement にシェイプキーを当てると顔が出ます。ここでは <code>joy</code> を例に、State の顔の作り方と直し方を説明します。</p>
 <h3 id="state-machine-のウィンドウを開く">State Machine のウィンドウを開く</h3>
 <p>設定エディタの <strong>State Machine</strong> のボタン（または <code>Tools/Kmnk/Face Tracking State Machine</code>）で、State Machine のウィンドウを開きます。オレンジの State が最初の State です。</p>
 <p><img src="images/state-machine.png" alt="State Machine のウィンドウ"></p>
@@ -271,6 +272,18 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 <li>Face movement を右クリックして <strong>Rename…</strong> で、2 つの設定の両方で名前を変えられます。どの State も使わない Face movement は、ゴミ箱のボタン（画像を出せないときは <strong>Del</strong>）で消せます</li>
 <li>一覧には、顔のメッシュのマテリアルの Float と Range のプロパティもあります。State の Fixed face movements にだけ使え、シェーダーで顔を描くアバターで、State に合わせて目や口を描き替えるのに使えます</li>
 </ul>
+<h3 id="llm-でシェイプキーを当てる">LLM でシェイプキーを当てる</h3>
+<p>パッケージには、LLM のエージェントに Face movement のシェイプキーを当てさせるスキル <code>face-tracking-parts</code> が入っています。スキルは、アバターのファイル（prefab と FBX）からシェイプキーの名前を読み、名前から確かに言える Face movement にだけシェイプキーを当てます。決めきれなかった Face movement は <em>Not set</em> のまま残し、候補のシェイプキーを伝えます。設定に FT Measure の記録があれば、記録から Transition の条件の値も機器ごとに入れます（「<a href="#ft-measure-%E3%81%A7%E5%80%A4%E3%81%AE%E5%B9%85%E3%82%92%E8%A6%8B%E3%82%8B">FT Measure で値の幅を見る</a>」）。</p>
+<p>使えるエージェントは、スキル（Agent Skills）を読み、アバターのプロジェクトのファイルを読んでコマンドを動かせるものです。Claude Code（Claude のデスクトップのアプリを含む）と Codex で動きます。どちらも、それぞれのサービスの利用の条件（プラン）に従います。スキルのコマンドは、プロジェクトの Unity に付いた mono で動き、ほかに入れるものはありません。</p>
+<ol>
+<li>Unity で、「はじめての設定」の手順 1 で設定を作り、FT Measure の記録があれば Devices タブで足します。設定エディタで <strong>Save</strong> を押します</li>
+<li>エージェントを、作業フォルダをパッケージのフォルダ（プロジェクトの <code>Packages/dev.kmnk.face-tracking-generator/</code>）にして起動します。プロジェクトのフォルダも作業フォルダに足すと、ファイルを読むたびの確認が出ません（Claude Code は <code>claude --add-dir ../..</code>、Codex は <code>codex --add-dir ../..</code>。デスクトップのアプリでは、プロジェクトのフォルダを足します）</li>
+<li>「FT の設定を進めて」のように頼みます。設定やアバターの prefab がいくつもあると、どれにするかを聞かれます</li>
+<li>終わったら、設定エディタの <strong>Reload</strong> を押します（押すまで前の中身が出ます。Reload の前に Save すると、スキルが書いた内容が消えます）</li>
+<li>Avatar タブの <strong>Fill from Prefab</strong> を押します。メニュー・AFK のアニメーションと、名前の同じ Face movement が埋まり、スキルが当てた Face movement はそのまま残ります</li>
+<li>残った Face movement に、伝えられた候補を見ながらシェイプキーを選びます。Preview で顔を確かめ、強すぎるものは Scale で弱めます</li>
+</ol>
+<p>スキルが書くのは、アバターの設定の prefab・メッシュ・Face movement のシェイプキーと、表情の設定の Transition の値だけです。State や行、Scale、固定の動きの量は変えません。</p>
 <h3 id="アバターの元のレイヤー">アバターの元のレイヤー</h3>
 <p>アバターの元の FX のレイヤーのうち、顔を動かすものを、FT の間どうするか決めます。</p>
 <ul>
