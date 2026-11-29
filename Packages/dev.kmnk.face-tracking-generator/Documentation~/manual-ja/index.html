@@ -274,7 +274,7 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 <li>一覧には、顔のメッシュのマテリアルの Float と Range のプロパティもあります。State の Fixed face movements にだけ使え、シェーダーで顔を描くアバターで、State に合わせて目や口を描き替えるのに使えます</li>
 </ul>
 <h3 id="llm-でシェイプキーを当てる">LLM でシェイプキーを当てる</h3>
-<p>パッケージには、LLM のエージェントに Face movement のシェイプキーを当てさせるスキル <code>face-tracking-parts</code> が入っています。スキルは、アバターのファイル（prefab と FBX）からシェイプキーの名前を読み、名前から確かに言える Face movement にだけシェイプキーを当てます。決めきれなかった Face movement は <em>Not set</em> のまま残し、候補のシェイプキーを伝えます。設定に FT Measure の記録があれば、記録から Transition の条件の値も機器ごとに入れます（「<a href="#ft-measure-%E3%81%A7%E5%80%A4%E3%81%AE%E5%B9%85%E3%82%92%E8%A6%8B%E3%82%8B">FT Measure で値の幅を見る</a>」）。</p>
+<p>パッケージには、LLM のエージェントに Face movement のシェイプキーを当てさせるスキル <code>face-tracking-setup</code> が入っています。スキルは、アバターのファイル（prefab と FBX）からシェイプキーの名前を読み、名前から確かに言える Face movement にだけシェイプキーを当てます。決めきれなかった Face movement は <em>Not set</em> のまま残し、候補のシェイプキーを伝えます。設定に FT Measure の記録があれば、記録から Transition の条件の値も機器ごとに入れます（「<a href="#ft-measure-%E3%81%A7%E5%80%A4%E3%81%AE%E5%B9%85%E3%82%92%E8%A6%8B%E3%82%8B">FT Measure で値の幅を見る</a>」）。</p>
 <p>使えるエージェントは、スキル（Agent Skills）を読み、アバターのプロジェクトのファイルを読んでコマンドを動かせるものです。Claude Code（Claude のデスクトップのアプリを含む）と Codex で動きます。どちらも、それぞれのサービスの利用の条件（プラン）に従います。スキルのコマンドは、プロジェクトの Unity に付いた mono で動き、ほかに入れるものはありません。</p>
 <ol>
 <li>Unity で、「はじめての設定」の手順 1 で設定を作り、FT Measure の記録があれば Devices タブで足します。設定エディタで <strong>Save</strong> を押します</li>

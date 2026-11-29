@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace FaceTrackingParts
+namespace FaceTrackingSetup
 {
     // Finds values in the text of a table (JSON with comments) so that a value can be replaced while the comments and
     // the other lines stay, as the generator's TableWriter does.

@@ -1,5 +1,5 @@
 ---
-name: face-tracking-parts
+name: face-tracking-setup
 description: Sets up the Face Tracking Generator's settings of a VRChat avatar from its files, without Unity - chooses the avatar's blendshape for each face movement (part) that the expression table uses, and sets the transition values from the user's ft-measure recordings. Use when the user asks to set up, continue or fill the face tracking (FT) settings, parts or blendshapes of an avatar with the Face Tracking Generator.
 ---
 
@@ -19,8 +19,8 @@ The working folder is this package's folder (`Packages/dev.kmnk.face-tracking-ge
 project root is `../..`. Paths below are relative to the package folder unless they start with `Assets/`, which is
 relative to the project root.
 
-- The tool: `.agents/skills/face-tracking-parts/ftg.sh <command>` on macOS and Linux, and
-  `powershell -ExecutionPolicy Bypass -File .agents/skills/face-tracking-parts/ftg.ps1 <command>` on Windows. It
+- The tool: `.agents/skills/face-tracking-setup/ftg.sh <command>` on macOS and Linux, and
+  `powershell -ExecutionPolicy Bypass -File .agents/skills/face-tracking-setup/ftg.ps1 <command>` on Windows. It
   compiles itself with the mono that comes with the project's Unity the first time (a few seconds), then prints one JSON
   object per line. Exit 0: done; 1: a check failed (read `problem` / `error`); 2: it could not run (read `error`)
 - When it says Unity was not found, ask the user where the project's Unity is (the folder that has `MonoBleedingEdge`:

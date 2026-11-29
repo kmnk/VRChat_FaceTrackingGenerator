@@ -69,7 +69,7 @@ foreach ($f in $sources) {
 $sha = [System.Security.Cryptography.SHA256]::Create()
 $stampText = $Unity + "`n" + (($sources + $refs) | ForEach-Object { (Get-FileHash -Algorithm SHA256 $_).Hash }) -join "`n"
 $stamp = ([BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($stampText))) -replace '-', '').Substring(0, 16)
-$out = Join-Path ([IO.Path]::GetTempPath()) "face-tracking-parts-$stamp"
+$out = Join-Path ([IO.Path]::GetTempPath()) "face-tracking-setup-$stamp"
 $exe = Join-Path $out "tool.exe"
 if (-not (Test-Path $exe)) {
     New-Item -ItemType Directory -Force -Path $out | Out-Null

@@ -219,7 +219,7 @@ VR の機器を持っているときは、Preview タブの **Live input** で�
 
 ### LLM でシェイプキーを当てる
 
-パッケージには、LLM のエージェントに Face movement のシェイプキーを当てさせるスキル `face-tracking-parts` が入っています。スキルは、アバターのファイル（prefab と FBX）からシェイプキーの名前を読み、名前から確かに言える Face movement にだけシェイプキーを当てます。決めきれなかった Face movement は *Not set* のまま残し、候補のシェイプキーを伝えます。設定に FT Measure の記録があれば、記録から Transition の条件の値も機器ごとに入れます（「[FT Measure で値の幅を見る](#ft-measure-で値の幅を見る)」）。
+パッケージには、LLM のエージェントに Face movement のシェイプキーを当てさせるスキル `face-tracking-setup` が入っています。スキルは、アバターのファイル（prefab と FBX）からシェイプキーの名前を読み、名前から確かに言える Face movement にだけシェイプキーを当てます。決めきれなかった Face movement は *Not set* のまま残し、候補のシェイプキーを伝えます。設定に FT Measure の記録があれば、記録から Transition の条件の値も機器ごとに入れます（「[FT Measure で値の幅を見る](#ft-measure-で値の幅を見る)」）。
 
 使えるエージェントは、スキル（Agent Skills）を読み、アバターのプロジェクトのファイルを読んでコマンドを動かせるものです。Claude Code（Claude のデスクトップのアプリを含む）と Codex で動きます。どちらも、それぞれのサービスの利用の条件（プラン）に従います。スキルのコマンドは、プロジェクトの Unity に付いた mono で動き、ほかに入れるものはありません。
 

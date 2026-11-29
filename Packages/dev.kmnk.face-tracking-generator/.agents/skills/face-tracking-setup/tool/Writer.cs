@@ -6,7 +6,7 @@ using Kmnk.FaceTrackingGenerator;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
-namespace FaceTrackingParts
+namespace FaceTrackingSetup
 {
     // write <avatar table> <input.json>
     // input: {"prefab": "<prefab path>", "mesh": "<renderer path>", "parts": {"<part>": "<blendshape>", ...},

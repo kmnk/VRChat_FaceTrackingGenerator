@@ -1,9 +1,9 @@
 using System;
 using System.Linq;
-using FaceTrackingParts;
-using P = FaceTrackingParts.Rules.Prefab;
-using M = FaceTrackingParts.Rules.Mesh;
-using A = FaceTrackingParts.Rules.Act;
+using FaceTrackingSetup;
+using P = FaceTrackingSetup.Rules.Prefab;
+using M = FaceTrackingSetup.Rules.Mesh;
+using A = FaceTrackingSetup.Rules.Act;
 
 // The cases of the skill tool's Rules.Decide (what `write` does with the avatar table's prefab and mesh), one row each,
 // and the rule every combination must keep: a value the generator resolves is never replaced, and a table with parts

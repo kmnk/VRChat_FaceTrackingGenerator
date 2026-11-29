@@ -4,7 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 
-namespace FaceTrackingParts
+namespace FaceTrackingSetup
 {
     // Reads the blendshape channel names of a binary FBX per mesh, without Unity. A blendshape channel (Deformer of class
     // BlendShapeChannel) is connected to a BlendShape deformer, that to the Geometry, and that to the mesh's Model; the

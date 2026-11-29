@@ -61,7 +61,7 @@ done
 
 # Compile again only when a source or the Unity version changed.
 stamp=$( { echo "$app"; for f in "${sources[@]}" "${refs[@]}"; do cksum < "$f"; done; } | cksum | awk '{ print $1 }')
-out="${TMPDIR:-/tmp}/face-tracking-parts-$stamp"
+out="${TMPDIR:-/tmp}/face-tracking-setup-$stamp"
 if [ ! -f "$out/tool.exe" ]; then
   mkdir -p "$out"
   cp "${refs[@]}" "$out/"

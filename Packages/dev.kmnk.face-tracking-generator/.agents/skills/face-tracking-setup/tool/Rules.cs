@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace FaceTrackingParts
+namespace FaceTrackingSetup
 {
     // What `write` does with the avatar table's prefab and mesh, decided in one place from facts about the table and
     // the input. The rule for every case: a value the generator can already resolve is never replaced, and a table

@@ -8,7 +8,7 @@ Unity Editor tool that generates face tracking (FT) layers for VRChat avatars fr
 - `Packages/dev.kmnk.face-tracking-generator/Editor/` - generator code (namespace `Kmnk.FaceTrackingGenerator`, assembly `Kmnk.FaceTrackingGenerator.Editor`). `Paths.cs` holds the package root and the settings root
 - `Packages/dev.kmnk.face-tracking-generator/Runtime/` - `FtGeneratorSettings` (assembly `Kmnk.FaceTrackingGenerator.Runtime`)
 - `Packages/dev.kmnk.face-tracking-generator/Templates/` - simple templates of the two tables (avatar, expression) and device lists
-- `Packages/dev.kmnk.face-tracking-generator/.agents/skills/face-tracking-parts/` - the skill for LLM agents (Agent Skills format; Codex reads `.agents/skills`). `SKILL.md`, the tool's C# (`tool/`) and its runners `ftg.sh` / `ftg.ps1`. `tool/sources.txt` lists the generator files the tool and `scripts/test-pure.sh` compile. `.claude/skills/face-tracking-parts/SKILL.md` has the same frontmatter and points Claude Code to it. The skill is read on users' machines: never write names of avatars, people's paths, environment variables or project names in it. Unity ignores both dot folders (no `.meta`, not compiled; checked on 2026-11-29)
+- `Packages/dev.kmnk.face-tracking-generator/.agents/skills/face-tracking-setup/` - the skill for LLM agents (Agent Skills format; Codex reads `.agents/skills`). `SKILL.md`, the tool's C# (`tool/`) and its runners `ftg.sh` / `ftg.ps1`. `tool/sources.txt` lists the generator files the tool and `scripts/test-pure.sh` compile. `.claude/skills/face-tracking-setup/SKILL.md` has the same frontmatter and points Claude Code to it. The skill is read on users' machines: never write names of avatars, people's paths, environment variables or project names in it. Unity ignores both dot folders (no `.meta`, not compiled; checked on 2026-11-29)
 - `Assets/Kmnk/FaceTrackingGenerator/Settings/` - personal settings copied from the templates, outside the package so updates keep them. Not in this repository; tracked in each private avatar project
 - `Packages/dev.kmnk.face-tracking-generator.checks/` - development checks (assembly `Kmnk.FaceTrackingGenerator.Checks`: `TableEditorChecks`, the characterization cases, window repros). Copied by `scripts/build-package.sh` but not in the zip; the generator gives it access with `InternalsVisibleTo`
 - `scripts/` - commands for development (not in the package)
@@ -119,7 +119,7 @@ Records what the generator does for a set of cases so that a refactoring can be 
 
 ```
 cd <dev project>/Packages/dev.kmnk.face-tracking-generator
-.agents/skills/face-tracking-parts/ftg.sh <settings | avatars | shapes <prefab> | parts <table> | thresholds <table> | write <table> <input.json>>
+.agents/skills/face-tracking-setup/ftg.sh <settings | avatars | shapes <prefab> | parts <table> | thresholds <table> | write <table> <input.json>>
 ```
 
 Runs outside Unity (it compiles with the project's Unity mono into the system's temporary folder) and prints one JSON object per line. Exit 0 on success, 1 when a check fails, 2 when it cannot run. Check a change of the tool or of the files in `tool/sources.txt` by running `settings`, `shapes` on an avatar prefab, and `thresholds` and `write` on settings made with `settings --create <name>` and recordings copied to their `Measurements/`; remove those settings afterwards. Then run the skill end to end from the package folder: `claude -p "<request>" --add-dir ../..` and `codex exec --sandbox workspace-write --add-dir ../.. "<request>"`. `ftg.ps1` (Windows) is checked on Windows.
@@ -138,7 +138,7 @@ Compiles the skill tool's `Rules.cs` (what `write` does with the avatar table's 
 scripts/test-pure.sh <project> [--write]
 ```
 
-Compiles the table loading and face value code of the project's package (the files in `.agents/skills/face-tracking-parts/tool/sources.txt`) with the mono and csc that come with Unity, loads each `tests/pure/cases/<case>/avatar.jsonc`, and compares the model and the faces with `tests/pure/expected/<case>.json`. It takes about a second, so it can run after each small step. `--write` writes the expected files from the current code (only when a change of behaviour is intended). Write the cases with ARKit names and made-up names only.
+Compiles the table loading and face value code of the project's package (the files in `.agents/skills/face-tracking-setup/tool/sources.txt`) with the mono and csc that come with Unity, loads each `tests/pure/cases/<case>/avatar.jsonc`, and compares the model and the faces with `tests/pure/expected/<case>.json`. It takes about a second, so it can run after each small step. `--write` writes the expected files from the current code (only when a change of behaviour is intended). Write the cases with ARKit names and made-up names only.
 
 - Success: exit 0 and `pure: cases=<n> failed=0`. A difference prints `pure: <case> differs` and leaves the actual JSON in `$TMPDIR/pure-<case>.json`
 

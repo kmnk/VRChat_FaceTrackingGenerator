@@ -4,7 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 
-namespace FaceTrackingParts
+namespace FaceTrackingSetup
 {
     // Reads the text (YAML) assets of the project without Unity: .meta GUIDs, prefabs with an Avatar Descriptor, and the
     // prefab instances a prefab is made of.

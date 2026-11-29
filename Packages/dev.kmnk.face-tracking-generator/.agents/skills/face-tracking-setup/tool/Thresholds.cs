@@ -5,7 +5,7 @@ using System.Linq;
 using Kmnk.FaceTrackingGenerator;
 using Newtonsoft.Json.Linq;
 
-namespace FaceTrackingParts
+namespace FaceTrackingSetup
 {
     // Transition values from the user's own ft-measure recordings (the avatar table's "measurements"), per device:
     //   R = the larger of the key's largest value in the relaxed face ("neutral") and while reading with a relaxed face

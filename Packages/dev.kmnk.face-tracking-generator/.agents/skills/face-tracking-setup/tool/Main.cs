@@ -6,7 +6,7 @@ using Kmnk.FaceTrackingGenerator;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
-namespace FaceTrackingParts
+namespace FaceTrackingSetup
 {
     // The skill's tool. It runs outside Unity (with the mono that comes with Unity) on the files of an avatar project:
     //   settings [--create <name>]      the settings in Assets/Kmnk/FaceTrackingGenerator/Settings/

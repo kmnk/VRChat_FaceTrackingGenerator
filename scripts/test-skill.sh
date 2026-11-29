@@ -4,7 +4,7 @@
 # Usage:
 #   scripts/test-skill.sh <project>
 #
-#   <project>  Unity project with the generator (its .agents/skills/face-tracking-parts/tool/Rules.cs is compiled)
+#   <project>  Unity project with the generator (its .agents/skills/face-tracking-setup/tool/Rules.cs is compiled)
 #
 # Compiles Rules.cs and tests/skill/*.cs with the mono and csc that come with Unity and runs the cases.
 # Success: exit 0 and "skill: cases=<n> failed=0".
@@ -24,5 +24,5 @@ out=${TMPDIR:-/tmp}/ftg-skill
 mkdir -p "$out"
 "$mono" "$csc" -nologo -langversion:9.0 -nowarn:1701,1702 -out:"$out/skill.exe" \
   -r:"$app/MonoBleedingEdge/lib/mono/4.5/Facades/netstandard.dll" \
-  "$project/Packages/dev.kmnk.face-tracking-generator/.agents/skills/face-tracking-parts/tool/Rules.cs" "$here"/tests/skill/*.cs
+  "$project/Packages/dev.kmnk.face-tracking-generator/.agents/skills/face-tracking-setup/tool/Rules.cs" "$here"/tests/skill/*.cs
 "$mono" "$out/skill.exe"
