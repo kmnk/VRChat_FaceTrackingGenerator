@@ -99,14 +99,13 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 </ul>
 </nav>
 <h2 id="はじめての-ft顔を動かすまで">はじめての FT（顔を動かすまで）</h2>
-<p>この章の手順を上から順に進めると、VRChat の中で、アバターのまばたきと口が自分の顔に合わせて動くようになります。笑うと、アバターの目が <code>^ ^</code> の形で閉じるようにもなります。</p>
+<p>この章の手順を上から順に進めると、VRChat の中で、アバターのまばたきと口が自分の顔に合わせて動くようになります。笑うと、アバターの目が <code>^ ^</code> の形で閉じるようにもなります。この形のシェイプキー（顔の形を変える仕組み。手順 3 で説明します）が無いアバターでは、笑っても目の形は変わりません。</p>
 <p>必要なもの:</p>
 <ul>
 <li>VRChat にアップロードしたことのあるアバターの、Unity のプロジェクト（VCC か ALCOM で作ったもの）</li>
 <li>デスクトップで試すときは Web カメラ。VR で試すときは FT の機器と VRCFaceTracking</li>
+<li>FTG と、FTG が使う NDMF（どちらも手順 1 で入れます）</li>
 </ul>
-<p>画像のアバターは、ぽんでろさんの「しなの」ちゃん（<a href="https://booth.pm/ja/items/6106863">https://booth.pm/ja/items/6106863</a> ）です。画像の中の、アバターの名前と顔の部品の名前は隠しています。画像の赤い枠と番号は、手順の中の同じ番号の所です。</p>
-<p>FTG のウィンドウの上の <strong>Help</strong> で、ウィンドウの説明を日本語・英語・非表示に切り替えられます。画像は日本語で撮っています。</p>
 <h3 id="1-ftg-を入れる">1. FTG を入れる</h3>
 <p>VCC（か ALCOM）で、アバターのプロジェクトに FTG を入れます。FTG は、NDMF というツールを使って動くので、NDMF も一緒に入ります。</p>
 <ol>
@@ -121,6 +120,8 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 </ol>
 <p>うまくいかないときや、ALCOM を使うときは「<a href="#%E5%85%A5%E3%82%8C%E6%96%B9">入れ方</a>」を見てください。</p>
 <h3 id="2-ft-の設定を作る">2. FT の設定を作る</h3>
+<p>画像のアバターは、ぽんでろさんの「しなの」ちゃん（<a href="https://booth.pm/ja/items/6106863">https://booth.pm/ja/items/6106863</a> ）です。画像の中の、アバターの名前と顔の部品の名前は隠しています。画像の赤い枠と番号は、手順の中の同じ番号の所です。</p>
+<p>FTG のウィンドウの上の <strong>Help</strong> で、ウィンドウの説明を日本語・英語・非表示に切り替えられます。画像は日本語で撮っています。</p>
 <ol>
 <li>Unity のメニューバーの <strong>Tools</strong> → <strong>Kmnk</strong> → <strong>Face Tracking Generator</strong> を開きます。FTG のウィンドウが開きます</li>
 <li>① <strong>Avatar name</strong> に、設定の名前（アバターの名前など）を入れます</li>
