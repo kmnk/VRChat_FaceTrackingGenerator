@@ -100,31 +100,55 @@ namespace Kmnk.FaceTrackingGenerator
             return new JObject { ["guid"] = AssetDatabase.AssetPathToGUID(path), ["path"] = path };
         }
 
-        // For the parts of the expression table that have no blendshape: the blendshape whose
-        // name equals the part's name after the dot, ignoring capitals (spec R5), on the face mesh, else on another mesh
-        // of the avatar (written with its mesh). Others stay Not set. Edits parts; returns whether it set any.
+        // For the parts of the expression table that have no blendshape, on the face mesh, else on another mesh of the
+        // avatar (written with its mesh). Others stay Not set. Edits parts; returns whether it set any.
+        // First the parts "region.movement": the blendshape whose name equals the movement, ignoring capitals (spec R5),
+        // else the first of PartAliases' names for it. Then the parts "region.state.movement": those with their own names
+        // (PartAliases.ForState, joy's eyes) take the first of those names, else what "region.movement" has, else the
+        // same name as the movement; the others take the same name as the movement, else what "region.movement" has
+        // (so that a state that overrides the eyes keeps them closing on an avatar without the ARKit names).
         static bool FillParts(JObject parts, JObject avatar, JObject expr, GameObject prefab, SkinnedMeshRenderer face, List<string> log)
         {
             var meshes = new[] { face }.Concat(prefab.GetComponentsInChildren<SkinnedMeshRenderer>(true).Where(x => x != face && x.sharedMesh != null))
                 .Select(x => (path: AnimationUtility.CalculateTransformPath(x.transform, prefab.transform), shapes: Enumerable.Range(0, x.sharedMesh.blendShapeCount).Select(x.sharedMesh.GetBlendShapeName).ToList()))
                 .ToList();
-            int found = 0, notFound = 0;
-            foreach (var part in PartNames.Used(avatar, expr))
+            JToken Find(Func<List<string>, string> pick)
             {
-                if (parts[part] != null || !PartNames.IsForm(part)) continue;
-                var movement = PartNames.Movement(part);
-                string shape = null, mesh = null;
                 foreach (var (path, shapes) in meshes)
                 {
-                    shape = shapes.FirstOrDefault(x => x == movement) ?? shapes.FirstOrDefault(x => string.Equals(x, movement, StringComparison.OrdinalIgnoreCase));
-                    if (shape != null) { mesh = path; break; }
+                    var shape = pick(shapes);
+                    if (shape != null) return path == meshes[0].path ? (JToken)shape : new JObject { ["mesh"] = path, ["shape"] = shape };
                 }
-                if (shape == null) { notFound++; continue; }
-                parts[part] = mesh == meshes[0].path ? (JToken)shape : new JObject { ["mesh"] = mesh, ["shape"] = shape };
-                found++;
+                return null;
             }
-            log.Add($"parts: {found} face movements set from blendshapes with the same name, {notFound} not found (Not set)");
-            return found > 0;
+            string SameName(List<string> shapes, string movement) =>
+                shapes.FirstOrDefault(x => x == movement) ?? shapes.FirstOrDefault(x => string.Equals(x, movement, StringComparison.OrdinalIgnoreCase));
+
+            int sameName = 0, common = 0, copied = 0, notFound = 0;
+            var empty = PartNames.Used(avatar, expr).Where(p => parts[p] == null && PartNames.IsForm(p)).ToList();
+            JToken CopyOf(string part) => parts[PartAliases.CopyFrom(part)] is JToken from && from.Type != JTokenType.Null ? from.DeepClone() : null;
+            foreach (var part in empty.Where(p => PartNames.Middle(p) == null))
+            {
+                var movement = PartNames.Movement(part);
+                var v = Find(s => SameName(s, movement));
+                if (v != null) sameName++;
+                else if ((v = Find(s => PartAliases.First(PartAliases.ForMovement(part), s))) != null) common++;
+                else { notFound++; continue; }
+                parts[part] = v;
+            }
+            foreach (var part in empty.Where(p => PartNames.Middle(p) != null))
+            {
+                var own = PartAliases.ForState(part);
+                JToken v;
+                if (own != null && (v = Find(s => PartAliases.First(own, s))) != null) common++;
+                else if (own != null && (v = CopyOf(part)) != null) copied++;
+                else if ((v = Find(s => SameName(s, PartNames.Movement(part)))) != null) sameName++;
+                else if ((v = CopyOf(part)) != null) copied++;
+                else { notFound++; continue; }
+                parts[part] = v;
+            }
+            log.Add($"parts: {sameName} face movements set from blendshapes with the same name, {common} from common names, {copied} from the usual movement, {notFound} not found (Not set)");
+            return sameName + common + copied > 0;
         }
 
         // Adds FtGeneratorSettings pointing to the avatar table to an avatar in the scene (build-time generation).

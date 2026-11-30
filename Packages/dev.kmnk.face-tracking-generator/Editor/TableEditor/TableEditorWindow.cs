@@ -211,6 +211,7 @@ namespace Kmnk.FaceTrackingGenerator
             StopLive();
             preview.Stop();
             doc = null; model = null; error = null;
+            prefabRefused = false;
             pendingParts.Clear();
             switches.Reset();
             UpdateDirty();
@@ -584,13 +585,9 @@ namespace Kmnk.FaceTrackingGenerator
             using (new EditorGUILayout.HorizontalScope())
             {
                 EditorGUI.BeginChangeCheck();
-                var newPrefab = (GameObject)EditorGUILayout.ObjectField(EditorText.Label("Prefab", "tip.prefab"), prefab, typeof(GameObject), false);
-                if (EditorGUI.EndChangeCheck())
-                {
-                    var path = newPrefab != null ? AssetDatabase.GetAssetPath(newPrefab) : null;
-                    Edit("Set FT prefab", a => TableEdits.SetAssetRef(a, "prefab", path != null ? AssetDatabase.AssetPathToGUID(path) : null, path));
-                    prefab = newPrefab;
-                }
+                // Scene objects are accepted: an avatar from the Hierarchy puts the prefab it was placed from (ChoosePrefab).
+                var newPrefab = (GameObject)EditorGUILayout.ObjectField(EditorText.Label("Prefab", "tip.prefab"), prefab, typeof(GameObject), true);
+                if (EditorGUI.EndChangeCheck()) { var chosen = ChoosePrefab(newPrefab); if (!prefabRefused) prefab = chosen; }
                 using (new EditorGUI.DisabledScope(prefab == null))
                     if (GUILayout.Button(new GUIContent("Fill from Prefab", EditorText.Get("tip.fill")), GUILayout.Width(110))) FillFromPrefab(prefab);
             }
@@ -606,13 +603,44 @@ namespace Kmnk.FaceTrackingGenerator
                 var mi = EditorGUILayout.Popup(EditorText.Label("Face mesh", "tip.mesh"), meshes.IndexOf(mesh), meshes.Select(m => new GUIContent(m)).ToArray());
                 if (EditorGUI.EndChangeCheck() && mi >= 0) Edit("Set FT face mesh", a => TableEdits.SetString(a, "mesh", meshes[mi]));
             }
-            if (prefab == null) EditorGUILayout.HelpBox(EditorText.Get("msg.noPrefab"), MessageType.Warning);
+            if (prefabRefused) EditorGUILayout.HelpBox(EditorText.Get("msg.prefabNotFromProject"), MessageType.Warning);
+            else if (prefab == null) EditorGUILayout.HelpBox(EditorText.Get("msg.noPrefab"), MessageType.Warning);
 
             DrawMenu(avatar);
             DrawAfkClips(avatar);
             DrawParts(avatar, prefab, mesh);
             DrawLayers(avatar, prefab);
         }
+
+        // Set while the last object put into the Prefab field was refused: a scene object without a .prefab it was placed
+        // from (unpacked, or placed from a model file such as an FBX, which has no Avatar Descriptor). Cleared when
+        // another object is put into the field or another settings file is opened.
+        bool prefabRefused;
+
+        // The Prefab field took an object: a prefab asset as it is, a scene object as the .prefab it was placed from
+        // (AvatarSetup.PrefabOf). Returns what the field now holds, or null when the object was refused (the settings
+        // do not change). null clears the field.
+        GameObject ChoosePrefab(GameObject chosen)
+        {
+            var asset = chosen;
+            if (chosen != null && !EditorUtility.IsPersistent(chosen))
+            {
+                asset = AvatarSetup.PrefabOf(chosen);
+                var type = asset != null ? PrefabUtility.GetPrefabAssetType(asset) : PrefabAssetType.NotAPrefab;
+                if (type != PrefabAssetType.Regular && type != PrefabAssetType.Variant)
+                {
+                    prefabRefused = true;
+                    return null;
+                }
+            }
+            prefabRefused = false;
+            var path = asset != null ? AssetDatabase.GetAssetPath(asset) : null;
+            Edit("Set FT prefab", a => TableEdits.SetAssetRef(a, "prefab", path != null ? AssetDatabase.AssetPathToGUID(path) : null, path));
+            return asset;
+        }
+
+        // For TableEditorChecks.Capture (-ftAvatarPrefab): as putting the object into the Prefab field.
+        internal void ChoosePrefabForCapture(GameObject chosen) => ChoosePrefab(chosen);
 
         // "Fill from Prefab": the same values as Cli.FillFromAvatar, put into the table held here (one Undo step).
         void FillFromPrefab(GameObject prefab)
@@ -637,7 +665,8 @@ namespace Kmnk.FaceTrackingGenerator
         {
             var a = doc?.Json(TableDocument.Avatar);
             var afk = AfkFinder.AfkKeys.Count(k => (a?["afkClips"] as JObject)?[k] is JObject);
-            return $"fill={(lastFill != null).ToString().ToLower()} afk={afk}/{AfkFinder.AfkKeys.Length} dirty={hasUnsavedChanges.ToString().ToLower()} subMenu={(a?["subMenu"]?.Type == JTokenType.String ? (string)a["subMenu"] : "null")}";
+            var prefabPath = (a?["prefab"] as JObject)?["path"]?.Type == JTokenType.String ? (string)a["prefab"]["path"] : "none";
+            return $"fill={(lastFill != null).ToString().ToLower()} afk={afk}/{AfkFinder.AfkKeys.Length} dirty={hasUnsavedChanges.ToString().ToLower()} subMenu={(a?["subMenu"]?.Type == JTokenType.String ? (string)a["subMenu"] : "null")} prefab={prefabPath} refused={prefabRefused.ToString().ToLower()}";
         }
         internal string PreviewCaptureState() => $"overlaps={lastOverlaps} label-width={lastLabelWidth:0}";
         internal void FillForCapture() { var p = LoadRef<GameObject>(doc?.Json(TableDocument.Avatar)?["prefab"]); if (p != null) FillFromPrefab(p); }

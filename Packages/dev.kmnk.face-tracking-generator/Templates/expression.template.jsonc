@@ -34,9 +34,11 @@
 // This template moves the 52 perfect sync (ARKit) blendshapes in neutral. Parts are "<region>.<ARKit name>", regions as
 // in VRCFaceTracking's Unified Expressions groups (gaze, eye, brow, nose, cheek, jaw, lip, tongue). Which keys move which
 // ARKit blendshape and why: Documentation~/perfect-sync.md in this package. The states joy, angry and sad each have a
-// simple face: the eyelids close with the state's own eye movement (eye.<state>.eyeBlinkLeft/Right), and a fixed
-// movement shows while in the state (joy: cheek.joy.blush, angry: brow.angry.browDownLeft/Right, sad:
-// brow.sad.browInnerUpLeft/Right). Choose a blendshape for these parts in the Avatar tab; a part without one is left out.
+// simple face: the eyelids still follow your eyes but close with the state's own eye movement
+// (eye.<state>.eyeBlinkLeft/Right). joy only changes how the eyes close: Fill from Prefab looks for eyes that close in
+// an arc (^ ^) by common names (Fcl_EYE_Joy_L/R, Fcl_EYE_Joy, 笑い), else uses the usual blink. angry and sad also show a
+// fixed movement while in the state (angry: brow.angry.browDownLeft/Right, sad: brow.sad.browInnerUpLeft/Right).
+// Choose a blendshape for these parts in the Avatar tab; a part without one is left out.
 // Their transitions show three ways to enter a state, with values to start from (read your own ft-measure recordings
 // in the Devices tab and change them): joy enters when both mouth corners are up and leaves when either goes down; sad
 // does the same with values per device; angry is chosen from the menu only.
@@ -138,8 +140,7 @@
         "neutral": { "position": [0, 0] },
         "joy": {
           "menu": true, "position": [320, -110],
-          "regions": { "eye": { "EyeClosedLeft": "eye.joy.eyeBlinkLeft", "EyeClosedRight": "eye.joy.eyeBlinkRight" } },
-          "fixed": { "cheek.joy.blush": 100 }
+          "regions": { "eye": { "EyeClosedLeft": "eye.joy.eyeBlinkLeft", "EyeClosedRight": "eye.joy.eyeBlinkRight" } }
         },
         "angry": {
           "menu": true, "position": [320, 0],

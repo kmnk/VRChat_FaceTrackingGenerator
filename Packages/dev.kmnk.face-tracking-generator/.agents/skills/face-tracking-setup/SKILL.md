@@ -117,7 +117,7 @@ Tell the user, in this order:
   1. In the Face Tracking Settings Editor, press **Reload** (it shows the old contents until then). Do not press Save
      before Reload: it would write the old contents over what the tool wrote
   2. Press **Fill from Prefab** in the Avatar tab: it fills the menu, the AFK clips and the parts whose blendshape has
-     the same name. It keeps the parts already set
+     the same name, or a name of a common convention for blinks, smiles and joy's eyes. It keeps the parts already set
   3. Choose a blendshape for the remaining parts in the Avatar tab while looking at the face
   4. Check the face in Preview; adjust a part's scale there if it moves too much
   5. Add the settings component to the avatar in the Face Tracking Generator window, and check with Build & Test

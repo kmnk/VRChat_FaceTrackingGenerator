@@ -14,6 +14,18 @@ namespace Kmnk.FaceTrackingGenerator
     // Static checks of the tables and the generated controller (spec R24).
     public static class StaticChecker
     {
+        // What the build would leave out without an error, only written in the generation log: no Expressions Menu (no
+        // toggles in a menu, MenuBuilder) and the avatar's own Face Tracking values kept (NativeFtWriter.WritesSets).
+        // The texts follow the settings editor's Help language: these are the findings a first setup meets.
+        static void Avatar(TableModel m, List<string> f)
+        {
+            var path = AssetRefs.Path(m.Prefab, "prefab");
+            var desc = string.IsNullOrEmpty(path) ? null : AssetDatabase.LoadAssetAtPath<GameObject>(path)?.GetComponent<VRCAvatarDescriptor>();
+            if (desc == null) return;
+            if (desc.expressionsMenu == null) f.Add("avatar: " + EditorText.Get("check.noMenu"));
+            if (!NativeFtWriter.WritesSets(true, desc, m.OverwriteFaceTracking)) f.Add("avatar: " + EditorText.Get("check.ownFaceTracking"));
+        }
+
         public static List<string> Check(TableModel m, AnimatorController fx)
         {
             var f = new List<string>();
@@ -22,6 +34,7 @@ namespace Kmnk.FaceTrackingGenerator
             // never what the avatar wants, so it is a finding.
             if (!m.Parts.Values.Any(t => t.Shape != null))
                 f.Add("avatar: no face movement has a blendshape, so nothing moves: choose blendshapes in the Avatar tab");
+            Avatar(m, f);
             Asymmetry(m, f);
             MissingShapes(m, f);
             MissingLayers(m, f);

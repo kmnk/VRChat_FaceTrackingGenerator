@@ -147,6 +147,24 @@ namespace Kmnk.FaceTrackingGenerator
             return found.Cast<VRC.SDKBase.VRC_AvatarDescriptor>().Count(d => d != null && d.gameObject.activeInHierarchy);
         }
 
+        // The object for -ftAvatarPrefab (see CommonTick).
+        static GameObject CaptureObject(string spec)
+        {
+            if (spec == "none") return null;  // clears the field
+            if (spec.StartsWith("unpack:"))
+            {
+                var go = GameObject.Find(spec.Substring(7)) ?? throw new ArgumentException("not in the scene: " + spec);
+                PrefabUtility.UnpackPrefabInstance(go, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
+                return go;
+            }
+            if (spec.StartsWith("model:"))
+            {
+                var model = AssetDatabase.LoadAssetAtPath<GameObject>(spec.Substring(6)) ?? throw new ArgumentException("not found: " + spec);
+                return (GameObject)PrefabUtility.InstantiatePrefab(model);
+            }
+            return GameObject.Find(spec) ?? AssetDatabase.LoadAssetAtPath<GameObject>(spec) ?? throw new ArgumentException("not found: " + spec);
+        }
+
         // Changes made at set frames, after the windows are open, as a user would.
         static void CommonTick(int frame)
         {
@@ -163,6 +181,12 @@ namespace Kmnk.FaceTrackingGenerator
                 Debug.Log($"[FTG] capture: live end={liveEnd} window-open={(te != null).ToString().ToLower()} live-running={(te != null && te.LiveRunning).ToString().ToLower()} port-free={TableEditorWindow.PortFree(port).ToString().ToLower()}");
                 EditorApplication.Exit(0);
             }
+            // "-ftAvatarPrefab <spec>" at frame 15 and "-ftAvatarPrefab2 <spec>" at frame 18: put an object into the Avatar
+            // tab's Prefab field. <spec>: "none", a Hierarchy path, an asset path, "unpack:<Hierarchy path>" (the scene avatar
+            // unpacked from its prefab first; the scene is not saved) or "model:<asset path>" (a model file placed in the
+            // scene, as dragging an FBX into the Hierarchy does).
+            if (frame == 15 && CliArgs.Get("-ftAvatarPrefab") is string p1) TableEditorWindow.Current?.ChoosePrefabForCapture(CaptureObject(p1));
+            if (frame == 18 && CliArgs.Get("-ftAvatarPrefab2") is string p2) TableEditorWindow.Current?.ChoosePrefabForCapture(CaptureObject(p2));
             if (frame == 20 && CliArgs.Get("-ftAvatarFill") == "1") TableEditorWindow.Current?.FillForCapture();
             if (frame == 25 && CliArgs.Get("-ftAvatarFillUndo") == "1") Undo.PerformUndo();
             if (frame == 30)
