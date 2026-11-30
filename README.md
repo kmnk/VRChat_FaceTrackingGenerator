@@ -54,7 +54,7 @@ Type the avatar name in **Avatar name** and press **Create**.
 
 Press **Open Settings Editor**. In its Avatar tab:
 
-1. Choose the avatar prefab and press **Fill from Prefab**. It fills the face mesh, the menu, the face movements whose blendshape has the same name, and the empty AFK clips from the avatar's own AFK layers. Undo puts them back.
+1. Choose the avatar prefab (or drag the avatar from the Hierarchy: its prefab goes into the field) and press **Fill from Prefab**. It fills the face mesh, the menu, the face movements whose blendshape has the same name (or, for blinks, smiles and joy's eyes, a name of a common convention; see [Fill from Prefab](#fill-from-prefab-and-common-names)), and the empty AFK clips from the avatar's own AFK layers. Undo puts them back.
 2. Choose a blendshape for each face movement that is still *Not set*.
 3. Under **Menu**, check the names of the FT and AFK toggles and of the submenu that holds them. New settings use `Face Tracking`. An empty submenu name puts the toggles and state submenus directly in the menu, next to the avatar's own controls.
 4. Under **AFK animation** (optional), check the clips played while AFK. Only the two Loop clips are required; empty Intro and Outro clips are skipped.
@@ -64,7 +64,7 @@ Change each state in the State Machine window, or edit `expression.jsonc` in a t
 
 ### 3. Check the settings
 
-Press **Check**. It looks at the saved settings, and at the generated FX controller when there is one. When it reports findings, fix them in the settings editor. Movements left **Not set** are not findings, but Check reports when no movement has a blendshape at all, because then nothing moves.
+Press **Check**. It looks at the saved settings, and at the generated FX controller when there is one. When it reports findings, fix them in the settings editor. Movements left **Not set** are not findings, but Check reports when no movement has a blendshape at all, because then nothing moves. It also reports what the build would leave out without an error: an avatar without an Expressions Menu (FTG's toggles go into no menu), and an avatar whose Face Tracking section has values of its own while `overwriteFaceTracking` is false (FTG's sets are not written). These two follow the Help language.
 
 ### 4. Add the settings component to the avatar
 
@@ -127,7 +127,7 @@ The skill is in `.agents/skills/face-tracking-setup/` (Codex reads `.agents/skil
 
 #### Avatar tab
 
-- **Prefab** and **Face mesh**: the avatar and its face. **Fill from Prefab** fills them, the menu, the face movements whose blendshape has the same name, and the empty AFK clips.
+- **Prefab** and **Face mesh**: the avatar and its face. The Prefab field also takes an avatar from the Hierarchy and puts the `.prefab` it was placed from; an avatar unpacked from its prefab or placed from a model file (FBX) is refused with a message. **Fill from Prefab** fills them, the menu, the face movements whose blendshape has the same name (or, for blinks, smiles and joy's eyes, a name of a common convention; see [Fill from Prefab](#fill-from-prefab-and-common-names)), and the empty AFK clips.
 - **Menu**: the menu that gets the toggles, the names of the FT and AFK toggles, and an optional submenu name.
 - **AFK animation**: the six clips (Action and FX, each Intro, Loop and Outro).
 - **Face movements**: pick the blendshape of each face movement from a searchable list, grouped by region.
@@ -260,7 +260,9 @@ NDMF's **Manual Bake** does not work with FTG: it stops with an error and the ba
 ### The templates
 
 - **Neutral**: moves the 52 perfect sync (ARKit) blendshapes, as face movements named `<region>.<ARKit name>` (for example `eye.eyeBlinkLeft`, `jaw.jawOpen`). **Fill from Prefab** fills their blendshapes from the avatar's blendshapes with the same name (the last part of the name), ignoring capitals.
-- **State machine `Emotion`**: the states joy, angry and sad, all selectable from the menu, each with a simple face: its eye override moves `eye.<state>.eyeBlinkLeft`/`Right` with `EyeClosedLeft`/`Right`, and a fixed movement shows while in the state (joy: `cheek.joy.blush`; angry: `brow.angry.browDownLeft`/`Right`; sad: `brow.sad.browInnerUpLeft`/`Right`, all at 100). Choose blendshapes for these face movements in the Avatar tab, and change the faces in the State Machine window. The transitions show three ways to enter a state:
+
+  <a id="fill-from-prefab-and-common-names"></a>For avatars without the ARKit names, it also looks for names that many avatars share, compared exactly, in this order: blinks `eye.eyeBlinkLeft`/`Right`: `EyeClosedLeft`/`Right` (Unified Expressions), `vrc.blink_left`/`right`, `Fcl_EYE_Close_L`/`R` (VRoid), `ウィンク`/`ウィンク右` (MMD), then the names for both eyes `Fcl_EYE_Close` and `まばたき`; smiles `lip.mouthSmileLeft`/`Right`: `MouthCornerPullLeft`/`Right`. joy's eyes `eye.joy.eyeBlinkLeft`/`Right` look first for eyes that close in an arc (`Fcl_EYE_Joy_L`/`R`, `Fcl_EYE_Joy`, `笑い`), then take what `eye.eyeBlinkLeft`/`Right` has. Other face movements of a state (`eye.sad.eyeBlinkLeft` and so on) take the same name, else what the movement without the state has, so that the eyes keep closing in every state. Vowel mouth shapes (`あ`, `vrc.v_aa`) are not used for `jaw.jawOpen`: choose it by looking at the face.
+- **State machine `Emotion`**: the states joy, angry and sad, all selectable from the menu, each with a simple face: its eye override moves `eye.<state>.eyeBlinkLeft`/`Right` with `EyeClosedLeft`/`Right`, so the eyes still follow yours but close with the state's own blendshape (joy: eyes that close in an arc, when the avatar has them). angry and sad also show a fixed movement while in the state (angry: `brow.angry.browDownLeft`/`Right`; sad: `brow.sad.browInnerUpLeft`/`Right`, both at 100); joy has none, since cheeks and brows are a matter of taste. Choose blendshapes for these face movements in the Avatar tab, and change the faces in the State Machine window. The transitions show three ways to enter a state:
 
 | State | Enters | Leaves |
 | --- | --- | --- |
