@@ -24,3 +24,15 @@ Images must not show the names of a bought avatar's blendshapes, meshes or asset
 | `preview-records.png` | the same settings, `-ftTable <table> -ftTab preview -ftHelp ja -ftDevice measured-vr -ftSize 560x1000` with the Live input port at 9000, top 560x745 kept | the Avatar in scene field |
 | `value-flow.png` | `value-flow.html` (next to this file) rendered with headless Chrome at 1200x415. The 90 in it was checked with `Cli.Curve -ftSet "EyeClosedLeft=0.9"` (and `-ftStates "Emotion=joy"`) on the settings | none |
 | `overview.png` | `overview.html` (next to this file) rendered with headless Chrome at 1200x520 | none |
+
+## Images of "はじめての FT"
+
+The five images of the first chapter (`first-*.png`) are captures with numbered red frames drawn over them. Capture each with the arguments below, using settings made from the templates for the avatar (`Cli.CreateSettings -ftName MyAvatar`; for `first-preview`, `first-attach` and `first-parts`, then `Cli.FillFromAvatar -ftTable <table> -ftAvatar <avatar prefab>` so that the fill is saved), and save the capture as `annotate/raw/<image name>.png`. `annotate/raw/` is not committed, because the captures show the avatar's names. Then render `annotate/<image name>.html` with headless Chrome at the size below (`"Google Chrome" --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=<w>,<h> --screenshot=images/<image name>.png file://.../annotate/<image name>.html`). The HTML shows the capture from its `top` offset, covers the avatar's names with plain boxes and draws the frames; when a window changes, move the boxes and frames in the HTML (positions are in pixels of the capture).
+
+| Image | Arguments | Size | Covered |
+| --- | --- | --- | --- |
+| `first-create.png` | `-ftWindow generator -ftTable <table> -ftHelp ja -ftAvatarName MyAvatar -ftChooseAvatar none -ftSize 560x900` | 560x120 | none |
+| `first-prefab.png` | `-ftTable <table> -ftTab avatar -ftHelp ja -ftSize 560x1000 -ftOpenScene <scene> -ftAvatarPrefab <avatar in the scene>` (before the fill) | 560x165 | the Prefab and Face mesh fields |
+| `first-parts.png` | `-ftTable <table> -ftTab avatar -ftHelp ja -ftSize 560x1000 -ftScroll 560` | 560x770 (from y=100) | every assigned Blendshape / Property cell |
+| `first-preview.png` | `-ftTable <table> -ftTab preview -ftHelp ja -ftSize 560x1000 -ftOpenScene <scene> -ftChooseAvatar <avatar in the scene>`, with the Live input port at 9000 (as for `preview-tab.png`) | 560x250 | the Avatar in scene field |
+| `first-attach.png` | `-ftWindow generator -ftTable <table> -ftHelp ja -ftAvatarName MyAvatar -ftOpenScene <scene> -ftChooseAvatar <avatar in the scene> -ftGenPress check -ftSize 560x900` | 560x345 | the Avatar in scene field |

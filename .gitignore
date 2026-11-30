@@ -5,3 +5,6 @@
 /build/
 
 .DS_Store
+
+# Raw captures for docs/manual-ja/annotate/*.html: they show the names of a bought avatar
+/docs/manual-ja/annotate/raw/

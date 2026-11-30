@@ -1,10 +1,105 @@
 # Face Tracking Generator マニュアル
 
-Face Tracking Generator（FTG）は、VRChat のアバターのフェイストラッキング（FT）の設定を、Unity のエディタの中で作成するツールです。このマニュアルは、FTG と一緒に配っている日本語のマニュアルです。設定ファイルの書き方や内部の振る舞いまで含めた英語の詳しいリファレンスは、リポジトリの README（https://github.com/kmnk/VRChat_FaceTrackingGenerator ）にあります。
+Face Tracking Generator（FTG）は、VRChat のアバターの顔を、自分の顔の動きに合わせて動かす設定（フェイストラッキング、FT）を作るツールです。Unity の中で使います。デスクトップの VRChat なら Web カメラだけで動くので、VR の FT の機器が無くても使えます。
 
-[トラッキング値](#用語集)を表情ごとに測るアプリ FT Measure（ft-measure）の使い方は、FT Measure のマニュアル（https://github.com/kmnk/ft-measure/blob/master/docs/manual-ja/README.md ）にあります。
+## はじめての FT（顔を動かすまで）
 
-## はじめに
+この章の手順を上から順に進めると、VRChat の中で、アバターのまばたきと口が自分の顔に合わせて動くようになります。笑うと、アバターの目が `^ ^` の形で閉じるようにもなります。
+
+必要なもの:
+
+- VRChat にアップロードしたことのあるアバターの、Unity のプロジェクト（VCC か ALCOM で作ったもの）
+- デスクトップで試すときは Web カメラ。VR で試すときは FT の機器と VRCFaceTracking
+
+画像のアバターは、ぽんでろさんの「しなの」ちゃん（https://booth.pm/ja/items/6106863 ）です。画像の中の、アバターの名前と顔の部品の名前は隠しています。画像の赤い枠と番号は、手順の中の同じ番号の所です。
+
+FTG のウィンドウの上の **Help** で、ウィンドウの説明を日本語・英語・非表示に切り替えられます。画像は日本語で撮っています。
+
+### 1. FTG を入れる
+
+VCC（か ALCOM）で、アバターのプロジェクトに FTG を入れます。FTG は、NDMF というツールを使って動くので、NDMF も一緒に入ります。
+
+1. VCC の設定で、次の 2 つのリポジトリ（パッケージの配り元）を追加します
+   - NDMF: `https://vpm.nadena.dev/vpm.json`
+   - FTG: `https://kmnk.github.io/vpm-repos/index.json`
+2. Unity でプロジェクトを閉じてから、VCC でプロジェクトのパッケージの一覧を開き、**Face Tracking Generator** を追加します
+3. Unity でプロジェクトを開きます
+
+うまくいかないときや、ALCOM を使うときは「[入れ方](#入れ方)」を見てください。
+
+### 2. FT の設定を作る
+
+1. Unity のメニューバーの **Tools** → **Kmnk** → **Face Tracking Generator** を開きます。FTG のウィンドウが開きます
+2. ① **Avatar name** に、設定の名前（アバターの名前など）を入れます
+3. ② **Create** を押します。**Settings file** に `avatar` と出れば、設定ができています
+
+![FTG のウィンドウで設定を作る](images/first-create.png)
+
+設定は、`Assets/Kmnk/FaceTrackingGenerator/Settings/<名前>/` に 2 つのファイルとして作られます。中身はこの章では触りません。
+
+### 3. アバターを入れて、自動で埋める
+
+1. FTG のウィンドウの **Open Settings Editor** を押します。設定エディタが開きます
+2. Hierarchy（シーンに置いたものの一覧の窓）にあるアバターを、設定エディタの ① **Prefab** の欄へドラッグします。欄には、そのアバターの元のプレハブ（Project の窓にある、アバターの `.prefab` のファイル）が入ります
+3. ② **Fill from Prefab** を押します
+
+![設定エディタの Prefab と Fill from Prefab](images/first-prefab.png)
+
+**Fill from Prefab** は、アバターの顔の部品と、シェイプキーを自動で埋めます。シェイプキーは、アバターの顔の形を少しずつ変える仕組みで、まばたき・口の開き・笑った目などがそれぞれ 1 つのシェイプキーになっています。アバターのシェイプキーの名前が FTG の知っている名前と合えば、自動で入ります。
+
+欄の下に「このアバターは Project のプレハブから置かれていないため、Prefab に使えません。」と出たときは、Project の窓にあるアバターの `.prefab` のファイルを、欄へドラッグしてください。
+
+### 4. まばたきと口の開きを確かめる
+
+設定エディタの一覧（**Face movements**）を下へ見ていきます。行の左が顔の動きの名前、右がその動きに当てるシェイプキーです。
+
+1. ① まばたき（`eye.eyeBlinkLeft`・`eye.eyeBlinkRight`）の右の欄を見ます
+2. ② 口の開き（`jaw.jawOpen`）の右の欄を見ます
+3. どちらかが *Not set*（まだ選んでいない）なら、その欄を押して、開いた一覧からシェイプキーを選びます。左目を閉じるもの・右目を閉じるもの・口を開けるものを、名前を見て選びます。一覧の上の欄に文字を入れると絞り込めます
+
+![まばたきと口の開きの行](images/first-parts.png)
+
+画像のアバターでは、まばたきは自動で入り、口の開きは *Not set* のまま残っています。ほかの行は *Not set* のままでかまいません。選んだ行だけが動きます。
+
+### 5. 保存して、Unity の中で動きを見る
+
+1. ① **Save** を押します。押すまで、選んだものはファイルに保存されません
+2. ② **Preview** タブを開きます
+3. ③ **Avatar in scene** に、Hierarchy のアバターを入れます
+4. ④ **Start preview** を押します
+5. ⑤ **Try expressions** のボタン（「ふつうの顔」「笑って目を閉じる」「口を開けて笑う」）を押すと、シーンのアバターの顔がその表情になります。目と口が動けば、シェイプキーの選び方は合っています
+6. 見終わったら **Stop preview** を押して、アバターを元に戻します
+
+![設定エディタの Preview タブ](images/first-preview.png)
+
+ここで見られるのは、選んだシェイプキーが動くことまでです。自分の顔で動くことは、手順 7 の VRChat の中で見ます。
+
+### 6. アバターに付ける
+
+1. FTG のウィンドウに戻り、① **Check** を押します。「Check: 指摘はありません。」と出れば次へ進みます。指摘が出たら、文に書かれたとおりに直してから、もう一度押します
+2. ② **Avatar in scene** に、Hierarchy のアバターを入れます（Hierarchy でアバターを選ぶと入ります）
+3. ③ **Add Settings Component** を押します。ボタンの下に「（アバターの名前）に設定のコンポーネントを付けました。」と出ます。コンポーネントは、Unity でアバターなどに付ける部品のことです
+
+![FTG のウィンドウで Check とアバターに付ける](images/first-attach.png)
+
+Inspector（Hierarchy で選んだものの中身を見る窓）でアバターを見ると、**Face Tracking Generator Settings** が付いています。この部品が付いたアバターにだけ、アップロードと Build & Test のときに FT が作られます。付け忘れても、エラーは出ず、顔が動かないだけです。
+
+### 7. VRChat で試す
+
+1. アップロードのときと同じ VRChat SDK の窓（**VRChat SDK** → **Show Control Panel**）の **Builder** タブで、**Build & Test** を押します。VRChat を起動し、ビルドしたアバターに着替えます
+2. デスクトップで試すとき: Main Menu の **Settings** の **Tracking & IK** で、**Enable Selfie Expression** をオンにします。Web カメラが複数あるときは、同じ所の **Current Webcam Device** で選びます
+3. Web カメラ（か FT の機器）の前で、目を閉じたり口を開けたりします。アバターのまばたきと口が同じように動けば、FT は動いています
+4. 笑うと、アバターの目が `^ ^` の形で閉じます。この形のシェイプキーが無いアバターでは、笑っても目の形は変わりません
+
+VR の FT の機器で試すときは、手順 1 の前に VRCFaceTracking を動かしておきます。
+
+アバターを着たときに開くメニュー（Expressions Menu）の **Face Tracking** に、FT のオン・オフが入ります。顔が動かないときは「[困ったとき](#困ったとき)」を、笑っても目の形が変わらないときは「[デスクトップ（Selfie Expression）で使う](#デスクトップselfie-expressionで使う)」を見てください。
+
+ここまでで、FT の最初の設定は終わりです。笑った顔や怒った顔をもっと作り込むときは、次の「仕組み」を読んでから「[表情を作る](#表情を作る)」へ進みます。
+
+## 仕組み
+
+設定ファイルの書き方や内部の振る舞いまで含めた英語の詳しいリファレンスは、リポジトリの README（https://github.com/kmnk/VRChat_FaceTrackingGenerator ）にあります。[トラッキング値](#用語集)を表情ごとに測るアプリ FT Measure（ft-measure）の使い方は、FT Measure のマニュアル（https://github.com/kmnk/ft-measure/blob/master/docs/manual-ja/README.md ）にあります。
 
 ### できること
 
@@ -16,7 +111,7 @@ Face Tracking Generator（FTG）は、VRChat のアバターのフェイスト�
 - VR の機器とデスクトップ（VRChat の Selfie Expression）で、Transition の条件や [Curve](#用語集) を分けて書けます
 - FT の設定は、アップロードと Play Mode のタイミングで自動的に作成されます。元のアバターの各設定（コントローラー、Expressions Menu、Expression Parameters）は書き換えません
 
-### 仕組み
+### トラッキング値とシェイプキー
 
 ![トラッキング値がシェイプキーを動かすまでの流れ](images/overview.png)
 
@@ -68,79 +163,9 @@ FTG は VPM のパッケージです。VCC か ALCOM で入れます。
 
 リポジトリを追加できないときは、「[付録: zip から入れる](#付録-zip-から入れる)」を見てください。
 
-## はじめての設定
-
-この章では、アバターに FT を付けて、VRChat で顔が動くところまでを順に進めます。手順は、FTG のウィンドウに並んでいる 4 つ（「1. FT の設定を作る」「2. 設定を編集する」「3. 設定を確認する」「4. アバターに設定コンポーネントを付ける」）と、最後の Build & Test です。
-
-アバターがパーフェクトシンク（ARKit の 52 種類のシェイプキー）に対応していれば、手順 2 でシェイプキーがほぼ自動で割り当てられます。対応していないアバターでは、手順 2 で Face movement ごとにシェイプキーを自分で選びます（「[パーフェクトシンクでないアバター](#パーフェクトシンクでないアバター)」）。
-
-ウィンドウの上の **Help** で、説明と手順の見出しを日本語・英語・非表示に切り替えられます。このマニュアルの画像は日本語で撮っています。英語にすると、手順の見出しは Create the FT settings などになります。
-
-画像のアバターは、ぽんでろさんの「しなの」ちゃん（https://booth.pm/ja/items/6106863 ）です。
-
-### 1. FT の設定を作る
-
-1. FTG のウィンドウの「1. FT の設定を作る」の **Avatar name** に、設定の名前（アバターの名前など）を入れます
-2. **Create** を押します。設定が作成されると、ボタンの下に path が出て、**Settings file** に `avatar.jsonc` が入ります
-
-設定は `Assets/Kmnk/FaceTrackingGenerator/Settings/<名前>/` に、次の 2 つのファイルとしてテンプレートから作成されます（2 つの役割は「[仕組み](#仕組み)」）。
-
-- `avatar.jsonc`（アバターの設定）: Face movement ごとに、このアバターのどのシェイプキーを動かすか。手順 2 で選びます
-- `expression.jsonc`（表情の設定）: パーフェクトシンクの 52 の名前を neutral で動かす設定と、簡単な顔（目の上書きと、頬や眉の固定の動き）を持つ State `joy`・`angry`・`sad` の State Machine `Emotion` が入っています
-
-同じ名前の設定が既にあると、何も作成しません。そのときは **Settings file** で既にある設定を選んでください。
-
-### 2. 設定を編集する
-
-1. **Open Settings Editor** を押して設定エディタを開きます
-2. **Avatar** タブの **Prefab** に、アバターのプレハブを入れ、**Fill from Prefab** を押します。
-   - プレハブは、Project ウィンドウにある拡張子 `.prefab` のファイルです。Project ウィンドウからドラッグするか、欄の右の丸いボタンで選びます
-   - Hierarchy にある、シーンの中のアバターは入れられません
-   - ルートに VRC Avatar Descriptor が付いたプレハブを選んでください。FBX などのモデルのファイルも欄には入りますが、Avatar Descriptor が無いので、Fill from Prefab がエラーで止まります
-
-   **Fill from Prefab** を押すと、顔のメッシュ、Expressions Menu、同じ名前のシェイプキーを持つ Face movement、空いている AFK のアニメーションの枠（アバター自身の AFK のレイヤーのクリップ）が埋まります（Undo で戻せます）。パーフェクトシンクのアバターなら、52 の Face movement のほとんどにシェイプキーが入ります
-
-   Avatar タブの下の **AFK animation (optional)** は、AFK（離席中）の間に再生するクリップの設定です。ここでは変えずに進めてかまいません（「[AFK のアニメーション](#afk-のアニメーション)」）
-3. 一覧に *Not set* が残った Face movement は、アバターに合うシェイプキーがあれば選びます。全部を埋めなくてもかまいませんが、動くのはシェイプキーを選んだ Face movement だけです。パーフェクトシンクでないアバターでは Fill from Prefab で埋まるものが少ないので、少なくともまばたき（`eye.eyeBlinkLeft`・`eye.eyeBlinkRight`）と口の開き（`jaw.jawOpen`）を選んでください。1 つも選ばないと「5. Build & Test で確認する」で動くものが無く、「3. 設定を確認する」の Check が指摘します（選び方は「[パーフェクトシンクでないアバター](#パーフェクトシンクでないアバター)」）
-4. **Menu** から下は、Expressions Menu に入れる FT と AFK のトグルの設定です。ここでは変えずに進めてかまいません（各項目は「[Avatar タブ](#avatar-タブ)」）
-5. **Save** を押します。保存できると、**State Machine** のボタンの右に出ていた **Unsaved changes** が消えます
-
-![設定エディタの Avatar タブ](images/avatar-tab.png)
-
-画像は、パーフェクトシンクでないアバターで手順 5 まで進めた Avatar タブです。そのため *Not set* が多く残っています。シェイプキーとアセットの名前は隠しています。
-
-### 3. 設定を確認する
-
-FTG のウィンドウに戻り、**Check** を押します。指摘があれば、読んで設定エディタで直します。
-
-設定に問題が無ければ、ボタンの下に「Check: 指摘はありません。」と出ます。
-
-![Check の結果](images/generator-check.png)
-
-### 4. アバターに設定コンポーネントを付ける
-
-1. シーンにアバターを置きます
-2. FTG のウィンドウの **Avatar in scene** でアバターを選びます（Hierarchy で選んでも入ります）
-3. **Add Settings Component** を押します。アバターに Settings Component（Face Tracking Generator Settings）が付き、ボタンの下に付けたことが出ます
-
-![アバターを選んだ FTG のウィンドウ](images/generator-avatar.png)
-
-画像の **Avatar in scene** の欄は隠しています。
-
-Inspector でアバターを見ると、Settings Component に使う設定のファイルが出ています。FT の設定は、アップロードと Play Mode のタイミングで自動的に作成されます。
-
-### 5. Build & Test で確認する
-
-VRChat SDK の Build & Test でアバターをビルドし、VRChat で着替えます。
-
-- デスクトップ: VRChat の Selfie Expression を有効にします（「[デスクトップ（Selfie Expression）で使う](#デスクトップselfie-expressionで使う)」）
-- VR の機器: VRCFaceTracking を動かしてから VRChat を起動します
-
-FT が動いていると、シェイプキーを選んだ Face movement（まばたきや口の開きなど）が、自分の顔に合わせて動きます。Expressions Menu の **Face Tracking** のサブメニュー（手順 2 で決めた名前）に、FT のトグルと State Machine のサブメニューが出ます。FT の入力が無いと、アバターの元の表情に戻ります。顔が動かないときは「[困ったとき](#困ったとき)」を見てください。
-
 ## 表情を作る
 
-「はじめての設定」で作成された設定の `joy`・`angry`・`sad` には、簡単な顔が入っています。目を閉じるトラッキング値でその State の目の Face movement（`eye.joy.eyeBlinkLeft` など）が動き、`joy` は頬の赤み（`cheek.joy.blush`）、`angry` は眉を下げて寄せる動き（`brow.angry.browDownLeft`・`Right`）、`sad` は眉の内側を上げる動き（`brow.sad.browInnerUpLeft`・`Right`）を出し続けます。これらの Face movement にシェイプキーを当てると顔が出ます。ここでは `joy` を例に、State の顔の作り方と直し方を説明します。
+「はじめての FT」で作った設定の `joy`・`angry`・`sad` には、簡単な顔が入っています。どれも、目を閉じるトラッキング値でその State の目の Face movement（`eye.joy.eyeBlinkLeft` など）が動き、目は自分の目に合わせて開け閉めしたまま、閉じるときの形だけが替わります。`joy` は目の閉じ方だけを替えます（Fill from Prefab が、目を弧の形にして閉じるシェイプキーを `笑い`・`Fcl_EYE_Joy` などの名前で探して入れ、無ければふだんのまばたきと同じものを入れます）。`angry` は眉を下げて寄せる動き（`brow.angry.browDownLeft`・`Right`）、`sad` は眉の内側を上げる動き（`brow.sad.browInnerUpLeft`・`Right`）も出し続けます。これらの Face movement にシェイプキーを当てると顔が出ます。ここでは `joy` を例に、State の顔の作り方と直し方を説明します。
 
 ### State Machine のウィンドウを開く
 
@@ -150,10 +175,10 @@ FT が動いていると、シェイプキーを選んだ Face movement（まば
 
 ### State の顔を作る
 
-1. 設定エディタの Avatar タブで、State の Face movement（`eye.joy.eyeBlinkLeft`・`eye.joy.eyeBlinkRight`・`cheek.joy.blush` など）にシェイプキーを当てます。目を弧の形にして閉じるシェイプキーや、頬の赤らみのシェイプキーです
+1. 設定エディタの Avatar タブで、State の Face movement（`eye.joy.eyeBlinkLeft`・`eye.joy.eyeBlinkRight` など）にシェイプキーを当てます。目を弧の形にして閉じるシェイプキーなどです。Fill from Prefab が入れたものと違う形にしたいときは、ここで選び直します
 2. State Machine のウィンドウのグラフで **joy** を選びます。右に State の設定が出ます。目の Region（eye）は **Override** で、行「`EyeClosedLeft` → `eye.joy.eyeBlinkLeft`」「`EyeClosedRight` → `eye.joy.eyeBlinkRight`」があります。行は「トラッキング値 → Face movement」で、`joy` の間は、左目のまばたきで `eye.joy.eyeBlinkLeft` に当てたシェイプキーが動きます（下の画像の行）
    - 行を足すときは **+ Add Row** を押します。`joy` の間だけ使う Face movement を新しく使うときは、先に Avatar タブの **+ Add Face Movement** で `eye.joy.mouthSmileLeft` のように「Region.State.名前」で追加し、シェイプキーを当てておきます
-3. **Fixed face movements** には、`joy` の間ずっと出す Face movement が 0〜100 で並びます（`cheek.joy.blush` が 100）。量を変えるか、**+ Add Face Movement** で足します
+3. **Fixed face movements** には、その State の間ずっと出す Face movement を 0〜100 で並べます。テンプレートの `joy` には何も入っていません。頬の赤らみなどを出したいときは、**+ Add Face Movement** で `cheek.joy.blush` のような Face movement を足して量を決め、Avatar タブでシェイプキーを当てます
 4. **Save** を押します
 
 `angry`・`sad` も同じ形で、目の Region の上書きと、眉の Fixed face movements を持ちます。
@@ -204,7 +229,7 @@ VR の機器を持っているときは、Preview タブの **Live input** で�
 
 ### Build & Test で確認する
 
-設定を変えたら、「[5. Build & Test で確認する](#5-build--test-で確認する)」と同じ手順でアバターをビルドし、VRChat で確認します。Transition の条件に合う顔をするとその State に入り、上書きした Region と Fixed face movements がその State の顔になることを見ます。Expressions Menu の State Machine のサブメニューでその State を選んだときにも、同じ顔になります。
+設定を変えたら、「[7. VRChat で試す](#7-vrchat-で試す)」と同じ手順でアバターをビルドし、VRChat で確認します。Transition の条件に合う顔をするとその State に入り、上書きした Region と Fixed face movements がその State の顔になることを見ます。Expressions Menu の State Machine のサブメニューでその State を選んだときにも、同じ顔になります。
 
 ## パーフェクトシンクでないアバター
 
@@ -223,11 +248,11 @@ VR の機器を持っているときは、Preview タブの **Live input** で�
 
 使えるエージェントは、スキル（Agent Skills）を読み、アバターのプロジェクトのファイルを読んでコマンドを動かせるものです。Claude Code（Claude のデスクトップのアプリを含む）と Codex で動きます。どちらも、それぞれのサービスの利用の条件（プラン）に従います。スキルのコマンドは、プロジェクトの Unity に付いた mono で動き、ほかに入れるものはありません。
 
-1. Unity で、「はじめての設定」の手順 1 で設定を作り、FT Measure の記録があれば Devices タブで足します。設定エディタで **Save** を押します
+1. Unity で、「はじめての FT」の手順 2 で設定を作り、FT Measure の記録があれば Devices タブで足します。設定エディタで **Save** を押します
 2. エージェントを、作業フォルダをパッケージのフォルダ（プロジェクトの `Packages/dev.kmnk.face-tracking-generator/`）にして起動します。プロジェクトのフォルダも作業フォルダに足すと、ファイルを読むたびの確認が出ません（Claude Code は `claude --add-dir ../..`、Codex は `codex --add-dir ../..`。デスクトップのアプリでは、プロジェクトのフォルダを足します）
 3. 「FT の設定を進めて」のように頼みます。設定やアバターの prefab がいくつもあると、どれにするかを聞かれます
 4. 終わったら、設定エディタの **Reload** を押します（押すまで前の中身が出ます。Reload の前に Save すると、スキルが書いた内容が消えます）
-5. Avatar タブの **Fill from Prefab** を押します。メニュー・AFK のアニメーションと、名前の同じ Face movement が埋まり、スキルが当てた Face movement はそのまま残ります
+5. Avatar タブの **Fill from Prefab** を押します。メニュー・AFK のアニメーションと、名前の合う Face movement が埋まり、スキルが当てた Face movement はそのまま残ります
 6. 残った Face movement に、伝えられた候補を見ながらシェイプキーを選びます。Preview で顔を確かめ、強すぎるものは Scale で弱めます
 
 スキルが書くのは、アバターの設定の prefab・メッシュ・Face movement のシェイプキーと、表情の設定の Transition の値だけです。State や行、Scale、固定の動きの量は変えません。
@@ -255,7 +280,7 @@ Selfie Expression は、PC の Web カメラで顔の動きを読む VRChat の�
 ### 有効にする
 
 1. VRChat をデスクトップのモードで起動します
-2. Main Menu の **Settings** の **Tracking & IK** で、**Enable Selfie Expression** をオンにします
+2. Main Menu の **Settings** の **Tracking & IK** で、**Enable Selfie Expression** をオンにします（「[はじめての FT](#はじめての-ft顔を動かすまで)」の手順 7 と同じです）
 3. 同じ所で、使う Web カメラ（**Current Webcam Device**）と読み取りの品質（**Selfie Expression Quality Level**）を選べます。重いときは品質を下げます
 
 Web カメラの映像は PC の中で処理され、VRChat には送られません。
@@ -378,12 +403,12 @@ State Machine は複数並べられます。たとえば表情の `Emotion` と�
 
 | 名前 | 何をするか |
 | --- | --- |
-| Prefab | FT のコントローラーを生成する対象の、アバターのプレハブ（`.prefab` のファイル。シーンの中のアバターは入れられません） |
-| Fill from Prefab | プレハブから、顔のメッシュ・Expressions Menu・同じ名前のシェイプキーを埋め、空いている AFK のアニメーションの枠をアバター自身の AFK のレイヤーのクリップで埋めます |
+| Prefab | FT のコントローラーを生成する対象の、アバターのプレハブ（`.prefab` のファイル）。Hierarchy のアバターを入れると、元のプレハブが入ります。プレハブから外したアバターや、FBX などのモデルのファイルから置いたアバターは入りません |
+| Fill from Prefab | プレハブから、顔のメッシュ・Expressions Menu・同じ名前のシェイプキー（まばたき・口角・`joy` の目は、`vrc.blink_left`・`まばたき`・`笑い` のような、多くのアバターに共通の名前も探します）を埋め、空いている AFK のアニメーションの枠をアバター自身の AFK のレイヤーのクリップで埋めます |
 | Face mesh | 顔のメッシュ |
 | Face movements | Face movement の一覧の見出し。右に、シェイプキーを選んだ数と Not set の数が出ます |
 | Movement / Blendshape / Property / Scale | 一覧の列。Face movement、当てるシェイプキーかマテリアルのプロパティ（列の見出しは **Blendshape / Property**）、このアバターでの量の補正 |
-| Menu | FT と AFK のトグルを入れる Expressions Menu。アバターの Expressions Menu か、そのサブメニューを選びます。空なら、アバターの Expressions Menu の一番上に入ります。アバターに Expressions Menu が無いと、トグルと State Machine のサブメニューは入りません（Console に `notice: menu: the avatar has no Expressions Menu` が出ます） |
+| Menu | FT と AFK のトグルを入れる Expressions Menu。アバターの Expressions Menu か、そのサブメニューを選びます。空なら、アバターの Expressions Menu の一番上に入ります。アバターに Expressions Menu が無いと、トグルと State Machine のサブメニューは入りません（Console に `notice: menu: the avatar has no Expressions Menu` が出て、FTG のウィンドウの Check も指摘します） |
 | FT toggle name / AFK toggle name | Expressions Menu に入れる FT と AFK のトグルの名前 |
 | Submenu name (optional) | トグルと State Machine のサブメニューを入れるサブメニューの名前。テンプレートの既定は `Face Tracking`。空にすると、アバターの Expressions Menu の直下に並び、元の項目と混ざります |
 | AFK animation (optional) | AFK の間に再生するクリップ。**Action Intro**・**Action Loop**・**Action Outro**・**FX Intro**・**FX Loop**・**FX Outro** の 6 つで、Loop の 2 つだけが必須です |
