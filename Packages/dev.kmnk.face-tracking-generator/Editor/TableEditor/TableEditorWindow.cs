@@ -603,7 +603,7 @@ namespace Kmnk.FaceTrackingGenerator
                 var mi = EditorGUILayout.Popup(EditorText.Label("Face mesh", "tip.mesh"), meshes.IndexOf(mesh), meshes.Select(m => new GUIContent(m)).ToArray());
                 if (EditorGUI.EndChangeCheck() && mi >= 0) Edit("Set FT face mesh", a => TableEdits.SetString(a, "mesh", meshes[mi]));
             }
-            if (prefabRefused) EditorGUILayout.HelpBox(EditorText.Get("msg.prefabNotFromProject"), MessageType.Warning);
+            if (prefabRefused) EditorGUILayout.HelpBox(string.Format(EditorText.Get("msg.prefabNotFromProject"), refusedName), MessageType.Warning);
             else if (prefab == null) EditorGUILayout.HelpBox(EditorText.Get("msg.noPrefab"), MessageType.Warning);
 
             DrawMenu(avatar);
@@ -616,6 +616,7 @@ namespace Kmnk.FaceTrackingGenerator
         // from (unpacked, or placed from a model file such as an FBX, which has no Avatar Descriptor). Cleared when
         // another object is put into the field or another settings file is opened.
         bool prefabRefused;
+        string refusedName;  // the name of that object, for the warning
 
         // The Prefab field took an object: a prefab asset as it is, a scene object as the .prefab it was placed from
         // (AvatarSetup.PrefabOf). Returns what the field now holds, or null when the object was refused (the settings
@@ -630,6 +631,7 @@ namespace Kmnk.FaceTrackingGenerator
                 if (type != PrefabAssetType.Regular && type != PrefabAssetType.Variant)
                 {
                     prefabRefused = true;
+                    refusedName = chosen.name;
                     return null;
                 }
             }

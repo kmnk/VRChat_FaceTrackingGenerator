@@ -58,7 +58,7 @@ namespace Kmnk.FaceTrackingGenerator
             ["msg.playMode"] = ("The preview does not run in Play Mode.", "Play Mode の間はプレビューできません。"),
             ["msg.noController"] = ("No controller", "controller がありません"),
             ["msg.noPrefab"] = ("The prefab is not found. Choose it above.", "prefab が見つかりません。上で選んでください。"),
-            ["msg.prefabNotFromProject"] = ("This avatar was not placed from a prefab in the Project, so it cannot be used as the Prefab. Put the avatar's prefab from the Project window here.", "このアバターは Project のプレハブから置かれていないため、Prefab に使えません。Project ウィンドウにあるアバターのプレハブを入れてください。"),
+            ["msg.prefabNotFromProject"] = ("\"{0}\" in the Hierarchy was not placed from a prefab in the Project, so it could not be put into Prefab. Prefab is unchanged. Put the avatar's .prefab file from the Project window here.", "Hierarchy の「{0}」は、Project のプレハブから置かれていないため、Prefab に入れられませんでした。Prefab は前のままです。Project ウィンドウにあるアバターの .prefab のファイルを入れてください。"),
             ["msg.notOnAvatar"] = ("(not on avatar)", "（アバターに無い）"),
             ["dialog.discard"] = ("The settings have unsaved changes. Discard them?", "設定に保存していない変更があります。破棄しますか？"),
             ["dialog.save"] = ("The settings have unsaved changes. Save them?", "設定に保存していない変更があります。保存しますか？"),
