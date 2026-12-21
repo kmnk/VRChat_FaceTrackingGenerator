@@ -7,8 +7,8 @@
 #   <project>  Unity project with the generator (its Packages/dev.kmnk.face-tracking-generator/Editor is compiled)
 #   --write    write tests/pure/expected/ from the current code instead of comparing
 #
-# Compiles the generator files listed in the package's .agents/skills/face-tracking-setup/tool/sources.txt (the table and
-# recording readers, which the skill tool compiles too) and tests/pure/*.cs with the mono and csc that come with Unity, then loads each tests/pure/cases/<case>/avatar.jsonc
+# Compiles the generator files listed in tests/pure/sources.txt (the table and recording readers) and tests/pure/*.cs
+# with the mono and csc that come with Unity, then loads each tests/pure/cases/<case>/avatar.jsonc
 # and compares the model and the faces with tests/pure/expected/<case>.json.
 # Success: exit 0 and "pure: cases=<n> failed=0". A difference leaves the actual JSON in $TMPDIR/pure-<case>.json.
 #
@@ -31,7 +31,7 @@ sdk="$project/Packages/com.vrchat.avatars/Runtime/VRCSDK/Plugins/VRCSDK3A.dll"
 sdkbase="$project/Packages/com.vrchat.base/Runtime/VRCSDK/Plugins/VRCSDKBase.dll"
 core="$app/Managed/UnityEngine/UnityEngine.CoreModule.dll"
 editor="$app/Managed/UnityEngine/UnityEditor.CoreModule.dll"
-list="$project/Packages/dev.kmnk.face-tracking-generator/.agents/skills/face-tracking-setup/tool/sources.txt"
+list="$here/tests/pure/sources.txt"
 out=${TMPDIR:-/tmp}/ftg-pure
 mkdir -p "$out"
 cp "$newtonsoft" "$sdk" "$sdkbase" "$core" "$editor" "$out/"

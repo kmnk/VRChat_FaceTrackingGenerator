@@ -105,16 +105,6 @@ The output folder (`outputFolder`, `Assets/FaceTrackingGeneratorOutput/<name>/` 
 /Assets/FaceTrackingGeneratorOutput/*/Build.meta
 ```
 
-## Setting the face movements with an LLM agent
-
-The package has an Agent Skills skill, `face-tracking-setup`, for LLM agents that can read the project's files and run commands (Claude Code, including the Claude desktop app, and Codex; each under its own plans). It reads the blendshape names from the avatar's prefab and FBX, chooses a blendshape only for the face movements whose names make it certain, and lists candidates for the others, which stay *Not set*. When the settings have ft-measure recordings, it also sets the transition values per device: for `MouthCornerPull` (item `mouth_smile`) and `MouthFrown` (item `mouth_frown`), with R the larger of the relaxed face's and the relaxed reading's largest value and P the face's smallest value (the smaller side), entering at R + (P − R) × 2/3 and leaving at R + (P − R) / 3. It writes only the avatar table's prefab, mesh and face movements and the expression table's transition values.
-
-1. In Unity, create the settings (Getting started, step 1), add recordings in the Devices tab if you have them, and press **Save** in the settings editor
-2. Start the agent with the package folder (`Packages/dev.kmnk.face-tracking-generator/` of the project) as its working folder, and the project folder added (`claude --add-dir ../..`, `codex --add-dir ../..`, or add the folder in a desktop app), and ask it to set up the face tracking settings
-3. Press **Reload** in the settings editor (before saving), then **Fill from Prefab**, and choose blendshapes for the remaining face movements
-
-The skill is in `.agents/skills/face-tracking-setup/` (Codex reads `.agents/skills`); `.claude/skills/face-tracking-setup/SKILL.md` points Claude Code to it. Its tool (`ftg.sh` on macOS, `ftg.ps1` on Windows) compiles itself with the mono of the project's Unity, together with the generator's table and recording readers (`tool/sources.txt`).
-
 ## Windows
 
 ### Settings editor

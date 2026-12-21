@@ -243,21 +243,6 @@ VR の機器を持っているときは、Preview タブの **Live input** で�
 - Face movement を右クリックして **Rename…** で、2 つの設定の両方で名前を変えられます。どの State も使わない Face movement は、ゴミ箱のボタン（画像を出せないときは **Del**）で消せます
 - 一覧には、顔のメッシュのマテリアルの Float と Range のプロパティもあります。State の Fixed face movements にだけ使え、シェーダーで顔を描くアバターで、State に合わせて目や口を描き替えるのに使えます
 
-### LLM でシェイプキーを当てる
-
-パッケージには、LLM のエージェントに Face movement のシェイプキーを当てさせるスキル `face-tracking-setup` が入っています。スキルは、アバターのファイル（prefab と FBX）からシェイプキーの名前を読み、名前から確かに言える Face movement にだけシェイプキーを当てます。決めきれなかった Face movement は *Not set* のまま残し、候補のシェイプキーを伝えます。設定に FT Measure の記録があれば、記録から Transition の条件の値も機器ごとに入れます（「[FT Measure で値の幅を見る](#ft-measure-で値の幅を見る)」）。
-
-使えるエージェントは、スキル（Agent Skills）を読み、アバターのプロジェクトのファイルを読んでコマンドを動かせるものです。Claude Code（Claude のデスクトップのアプリを含む）と Codex で動きます。どちらも、それぞれのサービスの利用の条件（プラン）に従います。スキルのコマンドは、プロジェクトの Unity に付いた mono で動き、ほかに入れるものはありません。
-
-1. Unity で、「はじめての FT」の手順 2 で設定を作り、FT Measure の記録があれば Devices タブで足します。設定エディタで **Save** を押します
-2. エージェントを、作業フォルダをパッケージのフォルダ（プロジェクトの `Packages/dev.kmnk.face-tracking-generator/`）にして起動します。プロジェクトのフォルダも作業フォルダに足すと、ファイルを読むたびの確認が出ません（Claude Code は `claude --add-dir ../..`、Codex は `codex --add-dir ../..`。デスクトップのアプリでは、プロジェクトのフォルダを足します）
-3. 「FT の設定を進めて」のように頼みます。設定やアバターの prefab がいくつもあると、どれにするかを聞かれます
-4. 終わったら、設定エディタの **Reload** を押します（押すまで前の中身が出ます。Reload の前に Save すると、スキルが書いた内容が消えます）
-5. Avatar タブの **Fill from Prefab** を押します。メニュー・AFK のアニメーションと、名前の合う Face movement が埋まり、スキルが当てた Face movement はそのまま残ります
-6. 残った Face movement に、伝えられた候補を見ながらシェイプキーを選びます。Preview で顔を確かめ、強すぎるものは Scale で弱めます
-
-スキルが書くのは、アバターの設定の prefab・メッシュ・Face movement のシェイプキーと、表情の設定の Transition の値だけです。State や行、Scale、固定の動きの量は変えません。
-
 ### アバターの元のレイヤー
 
 アバターの元の FX のレイヤーのうち、顔を動かすものを、FT の間どうするか決めます。

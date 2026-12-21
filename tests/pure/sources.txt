@@ -1,5 +1,5 @@
 # Generator files (Editor/<name>.cs) that run outside Unity: the table and recording readers.
-# scripts/test-pure.sh of the generator repository and the skill tool compile these.
+# scripts/test-pure.sh compiles these.
 CurveKeys
 CurveFit
 FtNames
