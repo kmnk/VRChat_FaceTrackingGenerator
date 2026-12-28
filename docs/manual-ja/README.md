@@ -14,18 +14,26 @@ Face Tracking Generator（FTG）は、VRChat のアバターの顔を、自分�
 - デスクトップで試すときは Web カメラ（VRC+ は要りません）。VR で試すときは FT の機器と、機器の値を VRChat に送る PC のアプリ VRCFaceTracking（Steam で配布されています）
 - FTG と、FTG が使う NDMF（どちらも手順 1 で入れます）
 
+詳しい条件は「[動作環境](#動作環境)」にあります。
+
 ### 1. FTG を入れる
 
 VCC（か ALCOM）で、アバターのプロジェクトに FTG を入れます。FTG は、NDMF というツールを使って動くので、NDMF も一緒に入ります。
 
-1. VCC の **Settings** の **Packages** を開き、**Add Repository** を押します。次の URL を入れて **Add** を押し、確認の画面で **I Understand, Add Repository** を押します。これを 2 つの URL で 1 回ずつ行います。リポジトリは、パッケージの配り元のことです
-   - NDMF: `https://vpm.nadena.dev/vpm.json`
-   - FTG: `https://kmnk.github.io/vpm-repos/index.json`
-2. Unity でプロジェクトを開いていたら閉じます
-3. VCC のプロジェクトの一覧で、アバターのプロジェクトの **Manage Project** を押します。パッケージの一覧が出ます
-4. 一覧の **VRChat SDK - Avatars** のバージョンが 3.10.6 より古ければ、その行に出ている新しいバージョンを選んで更新します
-5. 一覧の **Face Tracking Generator** の右の **+** を押して追加します
-6. Unity でプロジェクトを開きます。メニューバーの **Tools** に **Kmnk** があれば、FTG が入っています
+1. VCC の **Settings** の画面を開き、上の ① **Packages** を押します
+2. リポジトリ（パッケージの配り元）を 2 つ追加します。② **Add Repository** を押し、出てきた ③ **Repository Listing URL** の欄に 1 つ目の URL を入れて、④ **Add** を押します。確認の画面が出たら **I Understand, Add Repository** を押します。**Installed Repositories** の一覧に追加したリポジトリが出たら、2 つ目の URL でも ② から同じことをします
+   - 1 つ目（NDMF）: `https://vpm.nadena.dev/vpm.json`
+   - 2 つ目（FTG）: `https://kmnk.github.io/vpm-repos/index.json`
+
+画像は、2 つ目の URL を入れて、**Add** を押す前の画面です（VCC 2.4.5）。画像の赤い枠と番号は、手順の中の同じ番号の所です。この後の画像でも同じです。
+
+![VCC の Settings の Packages でリポジトリを追加する](images/first-vcc.png)
+
+3. Unity でプロジェクトを開いていたら閉じます
+4. VCC のプロジェクトの一覧（**Projects**）で、アバターのプロジェクトの **Manage Project** を押します。パッケージの一覧が出ます
+5. 一覧の **VRChat SDK - Avatars** のバージョンが 3.10.6 より古ければ、その行に出ている新しいバージョンを選んで更新します
+6. 一覧の **Face Tracking Generator** の右の **+** を押して追加します
+7. Unity でプロジェクトを開きます。メニューバーの **Tools** に **Kmnk** があれば、FTG が入っています
 
 リポジトリを追加できないときは「[付録: zip から入れる](#付録-zip-から入れる)」を見てください。
 
@@ -34,8 +42,6 @@ VCC（か ALCOM）で、アバターのプロジェクトに FTG を入れます
 1. Unity のメニューバーの **Tools** → **Kmnk** → **Face Tracking Generator** を開きます。FTG のウィンドウが開きます
 2. ① **Avatar name** に、設定の名前（アバターの名前など）を入れます
 3. ② **Create** を押します。**Settings file** に `avatar` と出れば、設定ができています
-
-画像の赤い枠と番号は、手順の中の同じ番号の所です。
 
 ![FTG のウィンドウで設定を作る](images/first-create.png)
 
@@ -75,6 +81,8 @@ VCC（か ALCOM）で、アバターのプロジェクトに FTG を入れます
 
 行の下の小さな文字（`JawOpen で動く` など）と、青い **Perfect Sync** の印は、シェイプキーを選んだかどうかとは関係がありません。この章では気にしなくてかまいません。
 
+ほかの動きのシェイプキーも選びたいときや、一覧の使い方を詳しく知りたいときは「[シェイプキーを自分で選ぶ](#シェイプキーを自分で選ぶ)」を見てください。選ばなくても、このまま次へ進めます。
+
 ### 5. 保存して、Unity の中で動きを見る
 
 1. ① **Save** を押します。押すまで、選んだものはファイルに保存されません。保存すると **Save** のボタンが灰色になります（下の画像は保存した後です）
@@ -82,10 +90,10 @@ VCC（か ALCOM）で、アバターのプロジェクトに FTG を入れます
 3. ③ **Avatar in scene** の欄に、Hierarchy のアバターをドラッグします
 4. ④ **Start preview** を押します。ボタンが **Stop preview** に変わります
 5. ⑤ **Try expressions** の「笑って目を閉じる」「口を開けて笑う」を押し、Face view の顔を見ます（シーンのアバターの顔も同じように動きます）。目が閉じ、口が開けば、そのシェイプキーは合っています
-6. 「ふつうの顔」を押してから、下の **Inputs** にある `EyeClosedLeft` のスライダーを右へ動かし、アバターの左目が閉じることも見ます。`EyeClosedRight` は右目です
+6. 「ふつうの顔」を押してから、下の **Inputs** にある `EyeClosedLeft` のスライダーを右へ動かし、アバターの左目が閉じることも見ます。`EyeClosedRight` は右目です。両目を閉じるものを左右の両方に選んだアバターでは、どちらでも両目が閉じます
 7. 見終わったら **Stop preview** を押して、アバターを元に戻します
 
-動かない所や違う動きをする所があれば、**Stop preview** を押し、**Avatar** タブで手順 4 の行のシェイプキーを選び直して、もう一度 **Save** を押します。
+動かない所や違う動きをする所があれば、**Stop preview** を押し、**Avatar** タブで手順 4 の行のシェイプキーを選び直して、もう一度 **Save** を押します。まばたきを選び直したときは、`eye.joy`・`eye.angry`・`eye.sad` で始まるまばたきの行に、前に選んだものが残っていることがあります。残っていれば、同じものに選び直します。
 
 ![設定エディタの Preview タブ](images/first-preview.png)
 
@@ -146,7 +154,7 @@ VR の FT の機器で試すときは、VRChat を起動する前に VRCFaceTrac
 
 VRChat は、VR の機器（VRCFaceTracking を通す）やデスクトップの Selfie Expression（Web カメラ）から、顔の各部分がどのくらい動いているかを、0〜1 の値で受け取ります。この値を[トラッキング値](#用語集)と呼びます。トラッキング値の名前は VRChat が決めていて、`EyeClosedLeft`（左目の閉じ具合）や `JawOpen`（あごの開き）など 102 個あります（VRChat の Avatar Descriptor では Tracking Keys、FTG の画面では **Key** の列がこの名前です）。たとえば左目を閉じると `EyeClosedLeft` が 1 に近づきます。
 
-FTG は、トラッキング値を Face movement に当て、Face movement をアバターのシェイプキーに当てます。Face movement は、トラッキング値とシェイプキーの間に置く動きで、名前は利用者が付けます（`eye.eyeBlinkLeft` のように「[Region](#用語集).名前」。テンプレートには[パーフェクトシンク](#パーフェクトシンクでないアバター)の 52 の名前で入っています）。この 2 段の対応を、2 つの設定ファイルに分けて持ちます。
+FTG は、トラッキング値を Face movement に当て、Face movement をアバターのシェイプキーに当てます。Face movement は、トラッキング値とシェイプキーの間に置く動きで、名前は利用者が付けます（`eye.eyeBlinkLeft` のように「[Region](#用語集).名前」。テンプレートには[パーフェクトシンク](#シェイプキーを自分で選ぶ)の 52 の名前で入っています）。この 2 段の対応を、2 つの設定ファイルに分けて持ちます。
 
 - 表情の設定（`expression.jsonc`）: どのトラッキング値でどの Face movement を動かすか、どんな State があるか。アバターによらないので、別のアバターに持っていけます
 - アバターの設定（`avatar.jsonc`）: Face movement ごとに、このアバターのどのシェイプキーを動かすか
@@ -175,28 +183,28 @@ VR の機器とデスクトップの Selfie Expression では、同じ顔をし�
 
 設定ファイルの書き方や内部の振る舞いまで含めた英語の詳しいリファレンスは、リポジトリの README（https://github.com/kmnk/VRChat_FaceTrackingGenerator ）にあります。[トラッキング値](#用語集)を表情ごとに測るアプリ FT Measure（ft-measure）の使い方は、FT Measure のマニュアル（https://github.com/kmnk/ft-measure/blob/master/docs/manual-ja/README.md ）にあります。
 
-## 動作環境
+## シェイプキーを自分で選ぶ
 
-- Unity 2022.3（VRChat の推奨バージョン）
-- VRChat SDK - Avatars 3.10.6 以上
-- NDMF 1.14.7 以上 2.0.0 未満（FTG と一緒に入ります）
-- PC 版の VRChat。Android（Quest）版の VRChat では確認していません
-- デスクトップで使うときは、Web カメラ。VRChat の Selfie Expression で顔の動きを読みます（VRC+ は要りません）
-- VR の機器で使うときは、VRChat のネイティブ FT に値を送る VRCFaceTracking（Steam 版の 2026-11-02 の更新「Avalonia Update」以降。Steam 版は自動で更新されます）
+Fill from Prefab で自動で入らなかった動きや、別の形にしたい動きは、設定エディタの Avatar タブで、Face movement ごとにシェイプキーを選びます。
 
-## 入れ方
+パーフェクトシンクは、ARKit（iPhone などで顔の動きを読む Apple の仕組み）が決めた 52 の名前のシェイプキーをアバターに用意して、顔を動かすやり方です。52 の名前のシェイプキーが無くても、FTG は使えます。
 
-FTG は VPM のパッケージです。VCC か ALCOM で入れます。VCC で押す所は「[1. FTG を入れる](#1-ftg-を入れる)」にあります。
+- Face movement の行の右の欄を押すと、検索できるシェイプキーの一覧が開きます。**Face view** を開いておくと、一覧で指しているシェイプキーを 100 にした顔が出ます
+- 選ばなかった Face movement は *Not set* のままで、使われません。その数は一覧の見出し（**Face movements**）の右に出ます
+- 行の下の小さな文字は、その Face movement を動かすトラッキング値です（`EyeClosedLeft で動く` など）。*Not set* の行では、シェイプキーを選ぶと何で動くようになるかを表します
+- 青い **Perfect Sync** の印は、テンプレートの neutral に最初から入っているパーフェクトシンクの 52 の動きに付きます。`eye.joy.eyeBlinkLeft` のような State 用の動きや、自分で追加した動きには付きません
+- **[Scale](#用語集)**（0〜1、既定は 1）で、このアバターで強すぎるシェイプキーを弱められます。表情の設定は変わらないので、他のアバターに持っていっても影響しません
+- **+ Add Face Movement** で Face movement を追加できます。Region の見出しの右の **+** でも同じです
+- Face movement を右クリックして **Rename…** で、2 つの設定の両方で名前を変えられます。どの State も使わない Face movement は、ゴミ箱のボタン（画像を出せないときは **Del**）で消せます
+- 一覧には、顔のメッシュのマテリアルの Float と Range のプロパティもあります。State の Fixed face movements にだけ使え、シェーダーで顔を描くアバターで、State に合わせて目や口を描き替えるのに使えます。プロパティを指しても、Face view の顔は変わりません
 
-1. NDMF のリポジトリを追加します: `https://vpm.nadena.dev/vpm.json`
-   このリポジトリは Modular Avatar も配っていますが、FTG に要るのは NDMF だけです（Modular Avatar が入ったプロジェクトでも使えます）
-2. FTG のリポジトリを追加します: `https://kmnk.github.io/vpm-repos/index.json`
-3. Unity でプロジェクトを閉じてから、パッケージの一覧で **Face Tracking Generator** を追加します
-4. Unity でプロジェクトを開き、メニューバーの `Tools/Kmnk/Face Tracking Generator` を開きます
+### アバターの元のレイヤー
 
-![FTG のウィンドウ](images/generator-window.png)
+アバターが元から持っている、顔を動かす仕組み（FX のコントローラーのレイヤー）を、FT の間どうするか決めます。設定エディタの Avatar タブの **Layers** に、アバターのレイヤーが並びます。列のチェックを入れて **Save** を押します。
 
-リポジトリを追加できないときは、「[付録: zip から入れる](#付録-zip-から入れる)」を見てください。
+- **Stop while FT**: 手のジェスチャーで表情を変えるレイヤー。`Left Hand` と `Right Hand` という名前のレイヤーには、最初から入っています
+- **Mute while FT**: 何も入力が無くても顔を動かすレイヤー（ずっとまばたきさせるレイヤーなど）。これを止めないと、FT のまぶたの上にまばたきが重なります
+- Expressions Menu からだけ動かすレイヤーは、そのままでかまいません
 
 ## 表情を作る
 
@@ -287,27 +295,6 @@ VR の機器を持っているときは、Preview タブの **Live input** で�
 ### Build & Test で確認する
 
 設定を変えたら、「[7. VRChat で試す](#7-vrchat-で試す)」と同じ手順でアバターをビルドし、VRChat で確認します。Transition の条件に合う顔をするとその State に入り、上書きした Region と Fixed face movements がその State の顔になることを見ます。Expressions Menu の State Machine のサブメニューでその State を選んだときにも、同じ顔になります。
-
-## パーフェクトシンクでないアバター
-
-パーフェクトシンクは、ARKit（iPhone などで顔の動きを読む Apple の仕組み）が決めた 52 の名前のシェイプキーをアバターに用意して、顔を動かすやり方です。52 の名前のシェイプキーが無くても、FTG は使えます。シェイプキーの名前が違って自動で入らなかったときは、Avatar タブで Face movement ごとにシェイプキーを選びます。
-
-- Face movement の行の右の欄を押すと、検索できるシェイプキーの一覧が開きます。**Face view** を開いておくと、一覧で指しているシェイプキーを 100 にした顔が出ます
-- 選ばなかった Face movement は *Not set* のままで、使われません。その数は一覧の見出し（**Face movements**）の右に出ます
-- 行の下の小さな文字は、その Face movement を動かすトラッキング値です（`EyeClosedLeft で動く` など）。*Not set* の行では、シェイプキーを選ぶと何で動くようになるかを表します
-- 青い **Perfect Sync** の印は、テンプレートの neutral に最初から入っているパーフェクトシンクの 52 の動きに付きます。`eye.joy.eyeBlinkLeft` のような State 用の動きや、自分で追加した動きには付きません
-- **[Scale](#用語集)**（0〜1、既定は 1）で、このアバターで強すぎるシェイプキーを弱められます。表情の設定は変わらないので、他のアバターに持っていっても影響しません
-- **+ Add Face Movement** で Face movement を追加できます。Region の見出しの右の **+** でも同じです
-- Face movement を右クリックして **Rename…** で、2 つの設定の両方で名前を変えられます。どの State も使わない Face movement は、ゴミ箱のボタン（画像を出せないときは **Del**）で消せます
-- 一覧には、顔のメッシュのマテリアルの Float と Range のプロパティもあります。State の Fixed face movements にだけ使え、シェーダーで顔を描くアバターで、State に合わせて目や口を描き替えるのに使えます。プロパティを指しても、Face view の顔は変わりません
-
-### アバターの元のレイヤー
-
-アバターが元から持っている、顔を動かす仕組み（FX のコントローラーのレイヤー）を、FT の間どうするか決めます。設定エディタの Avatar タブの **Layers** に、アバターのレイヤーが並びます。列のチェックを入れて **Save** を押します。
-
-- **Stop while FT**: 手のジェスチャーで表情を変えるレイヤー。`Left Hand` と `Right Hand` という名前のレイヤーには、最初から入っています
-- **Mute while FT**: 何も入力が無くても顔を動かすレイヤー（ずっとまばたきさせるレイヤーなど）。これを止めないと、FT のまぶたの上にまばたきが重なります
-- Expressions Menu からだけ動かすレイヤーは、そのままでかまいません
 
 ## AFK のアニメーション
 
@@ -568,6 +555,29 @@ State Machine は複数並べられます。たとえば表情の `Emotion` と�
 | プレハブ | アバターなどをまとめたファイル（`.prefab`） |
 | Hierarchy / Project / Inspector | Unity のウィンドウ。シーンに置いたものの一覧 / プロジェクトのファイルの一覧 / 選んだものの中身 |
 | Expressions Menu | VRChat でアバターを着たときに開くメニュー |
+
+## 動作環境
+
+- Unity 2022.3（VRChat の推奨バージョン）
+- VRChat SDK - Avatars 3.10.6 以上
+- NDMF 1.14.7 以上 2.0.0 未満（FTG と一緒に入ります）
+- PC 版の VRChat。Android（Quest）版の VRChat では確認していません
+- デスクトップで使うときは、Web カメラ。VRChat の Selfie Expression で顔の動きを読みます（VRC+ は要りません）
+- VR の機器で使うときは、VRChat のネイティブ FT に値を送る VRCFaceTracking（Steam 版の 2026-11-02 の更新「Avalonia Update」以降。Steam 版は自動で更新されます）
+
+## 入れ方
+
+FTG は VPM のパッケージです。VCC か ALCOM で入れます。VCC で押す所は「[1. FTG を入れる](#1-ftg-を入れる)」にあります。
+
+1. NDMF のリポジトリを追加します: `https://vpm.nadena.dev/vpm.json`
+   このリポジトリは Modular Avatar も配っていますが、FTG に要るのは NDMF だけです（Modular Avatar が入ったプロジェクトでも使えます）
+2. FTG のリポジトリを追加します: `https://kmnk.github.io/vpm-repos/index.json`
+3. Unity でプロジェクトを閉じてから、パッケージの一覧で **Face Tracking Generator** を追加します
+4. Unity でプロジェクトを開き、メニューバーの `Tools/Kmnk/Face Tracking Generator` を開きます
+
+![FTG のウィンドウ](images/generator-window.png)
+
+リポジトリを追加できないときは、「[付録: zip から入れる](#付録-zip-から入れる)」を見てください。
 
 ## 更新と削除
 
