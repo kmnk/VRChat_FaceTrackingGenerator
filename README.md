@@ -226,7 +226,7 @@ A row's **Curve** is how much the movement moves (up) for the key's value (right
 
 **View**
 
-- Drag states to move them. The mouse wheel zooms at the pointer; **Frame All** or **F** fits the view (zooming out if needed); Alt-drag or the middle button moves it.
+- Drag states to move them. The mouse wheel zooms at the pointer; **Frame All** fits the view (zooming out if needed); **F** centers the selected state, or fits the view when no state is selected; Alt-drag or the middle button moves it.
 - Drag the line between the graph and the settings on the right to widen the settings (kept for your Unity).
 - Edits are unsaved changes of the settings editor: undo them, or press **Save** (shown here with **Unsaved changes**, or in the settings editor).
 - When no settings are open, **Open Settings Editor** opens them.

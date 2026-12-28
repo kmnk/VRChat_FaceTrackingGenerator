@@ -13,7 +13,7 @@ Images must not show the names of a bought avatar's blendshapes, meshes or asset
 | `generator-window.png` | `-ftWindow generator -ftTable <table> -ftHelp ja -ftAvatarName MyAvatar -ftChooseAvatar none -ftSize 560x900`, top 560x335 kept | none |
 | `avatar-tab.png` | `-ftTable <table> -ftTab avatar -ftHelp ja -ftSize 560x1000` | the Prefab, Face mesh and Menu fields, and every assigned Blendshape / Property cell |
 | `preview-tab.png` | `-ftTable <table> -ftTab preview -ftHelp ja -ftSize 560x1000`, with the Live input port set back to its default 9000 first (the editor keeps the last port in EditorPrefs `Kmnk.FaceTrackingGenerator.LivePort`; set it back afterwards) | the Avatar in scene field (the avatar's name) |
-| `state-machine.png` | `-ftWindow statemachine -ftTable <table> -ftHelp ja -ftSmMachine Emotion -ftSmSelect joy -ftSize 1100x700` | none (face movement names of the settings, such as `eye.joy.eyeBlinkLeft`; no blendshape names) |
+| `state-machine.png` | settings made from the templates and filled, with nothing added to `joy` (the manual says it has no fixed movements); `-ftWindow statemachine -ftTable <table> -ftHelp ja -ftSmMachine Emotion -ftSmSelect joy -ftSize 1100x700` | none (face movement names of the settings, such as `eye.joy.eyeBlinkLeft`; no blendshape names) |
 | `face-view-joy.png` | the Face view window that the `state-machine.png` run writes next to it (`<out>.faceview.png`) | none |
 | `generator-check.png` | `-ftWindow generator -ftTable <table> -ftHelp ja -ftAvatarName MyAvatar -ftChooseAvatar none -ftGenPress check -ftSize 560x900`, top 560x380 kept | none |
 | `state-machine-transition.png` | `-ftWindow statemachine -ftTable <table> -ftHelp ja -ftSmMachine Emotion -ftSmSelect 'neutral->joy' -ftSize 1100x700` | none |
