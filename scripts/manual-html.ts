@@ -81,15 +81,13 @@ const css = `
 :root { color-scheme: light dark; --fg: #1f2328; --bg: #ffffff; --muted: #59636e; --line: #d1d9e0; --code: #f6f8fa; --link: #0969da; }
 @media (prefers-color-scheme: dark) { :root { --fg: #e6edf3; --bg: #0d1117; --muted: #9198a1; --line: #3d444d; --code: #151b23; --link: #4493f8; } }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.9 system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif; }
-.page { max-width: 912px; margin: 0 auto; padding: 24px 16px 64px; }
-/* Text lines hold up to 38 full-width characters; images and tables keep the width of the page. */
-p, ul, ol, blockquote { max-width: 38em; }
-p:has(> img) { max-width: none; margin: 1.6em 0; }
-p { margin: 1.1em 0; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.8 system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif; }
+/* No maximum width: only the width of the window decides where the lines wrap. */
+.page { padding: 24px 32px 64px; }
+p:has(> img) { margin: 1.6em 0; }
+p { margin: 1em 0; }
 ul, ol { padding-left: 1.8em; margin: 1.1em 0; }
 li { margin: 0.45em 0; }
-ol > li { margin: 0.9em 0; }
 li > p { margin: 0.35em 0; }
 li > ul, li > ol { margin: 0.35em 0; }
 a { color: var(--link); }
@@ -98,12 +96,12 @@ h1 { margin-top: 0.5em; font-size: 1.9em; }
 h2 { font-size: 1.5em; padding-bottom: 0.3em; border-bottom: 1px solid var(--line); }
 h3 { font-size: 1.2em; }
 nav.toc { border: 1px solid var(--line); border-radius: 8px; padding: 12px 20px; margin: 24px 0; }
-nav.toc ul { max-width: none; margin: 0; padding-left: 1.2em; }
+nav.toc ul { margin: 0; padding-left: 1.2em; }
 nav.toc li { margin: 0; }
 nav.toc .toc-3 { margin-left: 1.2em; font-size: 0.95em; }
 img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; }
 table { border-collapse: collapse; display: block; overflow-x: auto; margin: 1em 0; }
-th, td { border: 1px solid var(--line); padding: 8px 14px; text-align: left; vertical-align: top; line-height: 1.7; min-width: 8em; max-width: 36em; }
+th, td { border: 1px solid var(--line); padding: 8px 14px; text-align: left; vertical-align: top; line-height: 1.7; min-width: 8em; }
 th { background: var(--code); }
 code { background: var(--code); border-radius: 4px; padding: 0.1em 0.35em; font-size: 0.9em; }
 pre { background: var(--code); border-radius: 6px; padding: 12px 16px; overflow-x: auto; }
