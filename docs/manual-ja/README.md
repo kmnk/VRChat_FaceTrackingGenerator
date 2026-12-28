@@ -26,15 +26,15 @@ VCC（か ALCOM）で、アバターのプロジェクトに FTG を入れます
 
 ### 2. FT の設定を作る
 
-画像のアバターは、ぽんでろさんの「しなの」ちゃん（https://booth.pm/ja/items/6106863 ）です。画像の中の、アバターの名前と顔の部品の名前は隠しています。画像の赤い枠と番号は、手順の中の同じ番号の所です。
-
-FTG のウィンドウの上の **Help** で、ウィンドウの説明を日本語・英語・非表示に切り替えられます。画像は日本語で撮っています。
-
 1. Unity のメニューバーの **Tools** → **Kmnk** → **Face Tracking Generator** を開きます。FTG のウィンドウが開きます
 2. ① **Avatar name** に、設定の名前（アバターの名前など）を入れます
 3. ② **Create** を押します。**Settings file** に `avatar` と出れば、設定ができています
 
+画像の赤い枠と番号は、手順の中の同じ番号の所です。
+
 ![FTG のウィンドウで設定を作る](images/first-create.png)
+
+ウィンドウの説明は、右上の **Help** で日本語・英語・非表示に切り替えられます。画像は日本語で撮っています。
 
 設定は、`Assets/Kmnk/FaceTrackingGenerator/Settings/<名前>/` に 2 つのファイルとして作られます。中身はこの章では触りません。
 
@@ -45,6 +45,8 @@ FTG のウィンドウの上の **Help** で、ウィンドウの説明を日本
 3. ② **Fill from Prefab** を押します
 
 ![設定エディタの Prefab と Fill from Prefab](images/first-prefab.png)
+
+画像では、欄に入ったアバターの名前と顔の部品の名前を、灰色で隠しています。この後の画像でも同じです。
 
 **Fill from Prefab** は、アバターの顔の部品と、シェイプキーを自動で埋めます。シェイプキーは、アバターの顔の形を少しずつ変える仕組みで、まばたき・口の開き・笑った目などがそれぞれ 1 つのシェイプキーになっています。アバターのシェイプキーの名前が FTG の知っている名前と合えば、自動で入ります。
 
@@ -60,7 +62,7 @@ FTG のウィンドウの上の **Help** で、ウィンドウの説明を日本
 
 ![まばたきと口の開きの行](images/first-parts.png)
 
-画像のアバターでは、まばたきは自動で入り、口の開きは *Not set* のまま残っています。ほかの行は *Not set* のままでかまいません。選んだ行だけが動きます。
+画像のアバターでは、まばたきは自動で入り（シェイプキーの名前は隠しています）、口の開きは *Not set* のまま残っています。ほかの行は *Not set* のままでかまいません。選んだ行だけが動きます。
 
 行の下の小さな文字は、自分の顔のどの動きで動く行かを表します（`JawOpen で動く` は、口を開けると動きます）。*Not set* の行にも出ますが、シェイプキーを選ぶまでは動きません。青い **Perfect Sync** は、FTG が最初から持っている基本の動きに付く印です。シェイプキーを選んだかどうかとは関係が無いので、この章では気にしなくてかまいません。
 
@@ -120,7 +122,7 @@ VR の FT の機器で試すときは、手順 1 の前に VRCFaceTracking を�
 
 VRChat は、VR の機器（VRCFaceTracking を通す）やデスクトップの Selfie Expression（Web カメラ）から、顔の各部分がどのくらい動いているかを、0〜1 の値で受け取ります。この値を[トラッキング値](#用語集)と呼びます。トラッキング値の名前は VRChat が決めていて、`EyeClosedLeft`（左目の閉じ具合）や `JawOpen`（あごの開き）など 102 個あります（VRChat の Avatar Descriptor では Tracking Keys、FTG の画面では **Key** の列がこの名前です）。たとえば左目を閉じると `EyeClosedLeft` が 1 に近づきます。
 
-FTG は、トラッキング値を Face movement に当て、Face movement をアバターのシェイプキーに当てます。Face movement は、トラッキング値とシェイプキーの間に置く動きで、名前は利用者が付けます（`eye.eyeBlinkLeft` のように「[Region](#用語集).名前」。テンプレートにはパーフェクトシンクの 52 の名前で入っています）。この 2 段の対応を、2 つの設定ファイルに分けて持ちます。
+FTG は、トラッキング値を Face movement に当て、Face movement をアバターのシェイプキーに当てます。Face movement は、トラッキング値とシェイプキーの間に置く動きで、名前は利用者が付けます（`eye.eyeBlinkLeft` のように「[Region](#用語集).名前」。テンプレートには[パーフェクトシンク](#パーフェクトシンクでないアバター)の 52 の名前で入っています）。この 2 段の対応を、2 つの設定ファイルに分けて持ちます。
 
 - 表情の設定（`expression.jsonc`）: どのトラッキング値でどの Face movement を動かすか、どんな State があるか。アバターによらないので、別のアバターに持っていけます
 - アバターの設定（`avatar.jsonc`）: Face movement ごとに、このアバターのどのシェイプキーを動かすか
@@ -141,7 +143,7 @@ State は [State Machine](#用語集) の中にあり、Transition の条件（�
 
 ### VR とデスクトップ
 
-VR の機器とデスクトップの Selfie Expression では、同じ顔をしても値の出方が違うことがあります。FTG は、Transition・Curve・Stop visemes を機器ごとに書けます。書かなければ両方で同じです。詳しくは「[VR とデスクトップで分ける](#vr-とデスクトップで分ける)」にあります。
+VR の機器とデスクトップの Selfie Expression では、同じ顔をしても値の出方が違うことがあります。FTG は、Transition・Curve・[Stop visemes](#stop-visemes) を機器ごとに書けます。書かなければ両方で同じです。詳しくは「[VR とデスクトップで分ける](#vr-とデスクトップで分ける)」にあります。
 
 ## 動作環境
 
@@ -179,7 +181,7 @@ FTG は VPM のパッケージです。VCC か ALCOM で入れます。
 ### State の顔を作る
 
 1. 設定エディタの Avatar タブで、State の Face movement（`eye.joy.eyeBlinkLeft`・`eye.joy.eyeBlinkRight` など）にシェイプキーを当てます。目を弧の形にして閉じるシェイプキーなどです。Fill from Prefab が入れたものと違う形にしたいときは、ここで選び直します
-2. State Machine のウィンドウのグラフで **joy** を選びます。右に State の設定が出ます。目の Region（eye）は **Override** で、行「`EyeClosedLeft` → `eye.joy.eyeBlinkLeft`」「`EyeClosedRight` → `eye.joy.eyeBlinkRight`」があります。行は「トラッキング値 → Face movement」で、`joy` の間は、左目のまばたきで `eye.joy.eyeBlinkLeft` に当てたシェイプキーが動きます（下の画像の行）
+2. State Machine のウィンドウのグラフで **joy** を選びます。右に State の設定が出ます。目の Region（eye）は **Override** で、行「`EyeClosedLeft` → `eye.joy.eyeBlinkLeft`」「`EyeClosedRight` → `eye.joy.eyeBlinkRight`」があります。行は「トラッキング値 → Face movement」で、`joy` の間は、左目のまばたきで `eye.joy.eyeBlinkLeft` に当てたシェイプキーが動きます（上の State Machine のウィンドウの画像では、右側の **eye** の下にある 2 行です）
    - 行を足すときは **+ Add Row** を押します。`joy` の間だけ使う Face movement を新しく使うときは、先に Avatar タブの **+ Add Face Movement** で `eye.joy.mouthSmileLeft` のように「Region.State.名前」で追加し、シェイプキーを当てておきます
 3. **Fixed face movements** には、その State の間ずっと出す Face movement を 0〜100 で並べます。テンプレートの `joy` には何も入っていません。頬の赤らみなどを出したいときは、**+ Add Face Movement** で `cheek.joy.blush` のような Face movement を足して量を決め、Avatar タブでシェイプキーを当てます
 4. **Save** を押します
@@ -189,6 +191,8 @@ FTG は VPM のパッケージです。VCC か ALCOM で入れます。
 State を選ぶと、Face view にその State の顔が出ます。
 
 ![Face view の joy の顔](images/face-view-joy.png)
+
+画像のアバターは、ぽんでろさんの「しなの」ちゃん（https://booth.pm/ja/items/6106863 ）です。
 
 Region の **Off** は、その Region の neutral の動きを止めます。話している間にも入る State（口角で入る `joy` など）で口の Region（lip）を Off にすると、その間は FT で口角や唇が動かなくなります。**Don't move** の行は、そのトラッキング値で何も動かしません。**Copy from** で、別の State の行を写せます。
 
@@ -322,11 +326,13 @@ FT Measure は、利用者の顔で表情ごとにトラッキング値を測り
 
 ![記録を読ませた Devices タブ（VR の記録、mouth_smile の顔）](images/devices-recorded.png)
 
+画像の記録は、作者が 2026-11-16 に VR の機器とデスクトップで測ったものです。
+
 3. Preview タブの **Device** に **VR (records)** と **Desktop (records)** が出ます。選ぶと、スライダーの下にその機器の値の幅が出ます。幅の外では黄色、機器が送らないトラッキング値はオレンジです
 
 ![Device を VR (records) にした Preview タブ](images/preview-records.png)
 
-画像の記録は作者が 2026-11-16 に VR の機器とデスクトップで測ったもので、**Avatar in scene** の欄は隠しています。
+画像では、**Avatar in scene** の欄のアバターの名前を隠しています。
 
 ## State Machine の詳しい設定
 
