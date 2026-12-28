@@ -32,14 +32,34 @@ namespace Kmnk.FaceTrackingGenerator
                     var parts = st.Regions.Values.SelectMany(x => x.Rows).Where(r => r.Part != null).Select(r => (r.Part, r.Key)).ToList();
                     foreach (var (part, key) in parts) if (!U(part).Inputs.Contains(key)) U(part).Inputs.Add(key);
                     foreach (var part in parts.Select(x => x.Part).Concat(st.Fixed.Keys).Distinct().Where(p => !inNeutral.Contains(p)))
-                    {
-                        var u = U(part);
-                        var w = u.When.FindIndex(x => x.sw == sm.Name);
-                        if (w < 0) u.When.Add((sm.Name, new List<string> { st.Name }));
-                        else if (!u.When[w].states.Contains(st.Name)) u.When[w].states.Add(st.Name);
-                    }
+                        AddState(U(part), sm.Name, st.Name);
                 }
             return result;
+        }
+
+        // Of, and the movements that are Not set (the model has no rows of them): what moves them once a blendshape is
+        // chosen. For the Avatar tab's list.
+        public static Dictionary<string, Usage> WithUnset(TableModel m)
+        {
+            var result = Of(m);
+            foreach (var uses in m.UnsetUses.GroupBy(x => x.Part))
+            {
+                var u = result[uses.Key] = new Usage();
+                var inNeutral = uses.Any(x => x.StateMachine == null);
+                foreach (var x in uses)
+                {
+                    if (x.Key != null && !u.Inputs.Contains(x.Key)) u.Inputs.Add(x.Key);
+                    if (!inNeutral) AddState(u, x.StateMachine, x.State);
+                }
+            }
+            return result;
+        }
+
+        static void AddState(Usage u, string stateMachine, string state)
+        {
+            var w = u.When.FindIndex(x => x.sw == stateMachine);
+            if (w < 0) u.When.Add((stateMachine, new List<string> { state }));
+            else if (!u.When[w].states.Contains(state)) u.When[w].states.Add(state);
         }
 
         // "EyeLidLeft で動く（EyelidSmileLeft が smile のとき）" / "Moves with EyeLidLeft (when EyelidSmileLeft is smile)"
@@ -62,6 +82,21 @@ namespace Kmnk.FaceTrackingGenerator
             var d = EditorText.InputDescription(input);
             return d == null ? input : (EditorText.Current == EditorText.Language.Japanese ? $"{d}（{input}）" : $"{d} ({input})");
         }
+    }
+
+    // The perfect sync movements: those the template's neutral has. The settings do not record which rows came from the
+    // template, so they are told by their names.
+    public static class PerfectSync
+    {
+        static HashSet<string> template;
+
+        // The template's names, read once until the scripts reload.
+        public static HashSet<string> Template => template ??= new HashSet<string>(
+            PartNames.InNeutral(TableLoader.Read(Paths.Templates + "/expression.template.jsonc")), StringComparer.Ordinal);
+
+        // The ones the expression layer's neutral still uses.
+        public static HashSet<string> In(JObject expression) =>
+            new HashSet<string>(PartNames.InNeutral(expression).Where(Template.Contains), StringComparer.Ordinal);
     }
 
     // Face movements of the same region and side that are strong at the same time (they can add up and break the shape).

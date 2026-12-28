@@ -48,6 +48,13 @@ namespace Kmnk.FaceTrackingGenerator
         public bool On(bool desktop) => Device == null || Device == Kmnk.FaceTrackingGenerator.Device.Of(desktop);
     }
 
+    // A row or a fixed amount of a face movement that is Not set. StateMachine and State are null for a neutral row; Key is
+    // null for a fixed amount.
+    public sealed class UnsetUse
+    {
+        public string Part, Key, StateMachine, State;
+    }
+
     // A row of a Blendshapes Set: a tracking key moves a part (its blendshape) by key value x Strength x the part's
     // scale, or by its curve at the key value x the part's scale. Part null: "Don't move" (a state's override row that
     // takes the key out of the region).
@@ -193,6 +200,9 @@ namespace Kmnk.FaceTrackingGenerator
         public List<string> Dropped = new List<string>();
         // Face movements the expression layer uses that have no blendshape or property in the avatar layer (Not set).
         public SortedSet<string> UnsetParts = new SortedSet<string>(StringComparer.Ordinal);
+        // Where the expression layer uses the UnsetParts, in table order. Only the settings editor reads it, to show what
+        // would move them: neither the generator nor the checks do.
+        public List<UnsetUse> UnsetUses = new List<UnsetUse>();
         // Notes for the generation log that are not problems (e.g. a table key that is no longer used)
         public List<string> Notes = new List<string>();
         // Problems found while loading that do not stop loading

@@ -45,14 +45,18 @@ namespace Kmnk.FaceTrackingGenerator
             return names;
         }
 
+        static IEnumerable<string> Rows(JToken rows) =>
+            rows is JObject o ? o.Properties().Select(p => p.Value.Type == JTokenType.String ? (string)p.Value : (p.Value as JObject)?["part"]?.Value<string>()).Where(x => x != null)
+                              : Enumerable.Empty<string>();
+
+        // The part names the expression layer's neutral rows use.
+        public static IEnumerable<string> InNeutral(JObject expression) =>
+            expression?["neutral"] is JObject neutral ? neutral.Properties().SelectMany(r => Rows(r.Value)) : Enumerable.Empty<string>();
+
         // The part names the expression layer uses.
         public static IEnumerable<string> InExpression(JObject expression)
         {
-            IEnumerable<string> Rows(JToken rows) =>
-                rows is JObject o ? o.Properties().Select(p => p.Value.Type == JTokenType.String ? (string)p.Value : (p.Value as JObject)?["part"]?.Value<string>()).Where(x => x != null)
-                                  : Enumerable.Empty<string>();
-            if (expression?["neutral"] is JObject neutral)
-                foreach (var r in neutral.Properties()) foreach (var n in Rows(r.Value)) yield return n;
+            foreach (var n in InNeutral(expression)) yield return n;
             if (expression?["stateMachines"] is JObject sms)
                 foreach (var sm in sms.Properties())
                     if (sm.Value["states"] is JObject states)

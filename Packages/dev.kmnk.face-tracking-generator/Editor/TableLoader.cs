@@ -468,10 +468,15 @@ namespace Kmnk.FaceTrackingGenerator
                 m.PropertyPartsInRows.Add(part);
                 return false;
             }
-            void Filter(List<TrackRow> rows, string where, bool overrides)
+            void Unset(string part, string key, string sm, string state)
+            {
+                if (part != null && !m.Parts.ContainsKey(part)) m.UnsetUses.Add(new UnsetUse { Part = part, Key = key, StateMachine = sm, State = state });
+            }
+            void Filter(List<TrackRow> rows, string where, bool overrides, string sm = null, string state = null)
             {
                 foreach (var r in rows.ToList())
                 {
+                    Unset(r.Part, r.Key, sm, state);
                     if (KeepRow(where, r.Part)) continue;
                     if (overrides) r.Part = null; else rows.Remove(r);
                 }
@@ -480,9 +485,10 @@ namespace Kmnk.FaceTrackingGenerator
             foreach (var sm in m.StateMachines)
                 foreach (var st in sm.States)
                 {
-                    foreach (var kv in st.Regions.Where(x => !x.Value.Off)) Filter(kv.Value.Rows, $"{sm.Name}/{st.Name} {kv.Key}", true);
+                    foreach (var kv in st.Regions.Where(x => !x.Value.Off)) Filter(kv.Value.Rows, $"{sm.Name}/{st.Name} {kv.Key}", true, sm.Name, st.Name);
                     foreach (var part in st.Fixed.Keys.ToList())
                     {
+                        Unset(part, null, sm.Name, st.Name);
                         if (!Keep($"{sm.Name}/{st.Name} fixed", part)) { st.Fixed.Remove(part); continue; }
                         st.Fixed[part] *= m.Parts[part].Scale;
                     }

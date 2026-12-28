@@ -752,7 +752,24 @@ namespace Kmnk.FaceTrackingGenerator
                 .Select(p => (p, used.Contains(p))).ToList();
         }
 
-        static GUIStyle regionBand, regionFold, middleTag;
+        static GUIStyle regionBand, regionFold, middleTag, afterTag;
+        const string UsageIndent = "    ";
+
+        // What moves a perfect sync movement, after a "Perfect Sync" tag at the indent of the other rows' lines. A text
+        // longer than the window wraps under its own start. how is null for a movement that neutral cannot move.
+        static void PerfectSyncLine(string how)
+        {
+            var tag = new GUIContent("Perfect Sync", EditorText.Get("tip.perfectSync"));
+            var size = middleTag.CalcSize(tag);
+            var indent = PartsStyle.CalcSize(new GUIContent(UsageIndent + "|")).x - PartsStyle.CalcSize(new GUIContent("|")).x + PartsStyle.padding.left;
+            if (afterTag == null) afterTag = new GUIStyle(PartsStyle);
+            afterTag.padding = new RectOffset(Mathf.RoundToInt(indent + size.x + 6), PartsStyle.padding.right, PartsStyle.padding.top, PartsStyle.padding.bottom);
+            EditorGUILayout.LabelField(how ?? " ", afterTag);
+            var line = GUILayoutUtility.GetLastRect();
+            var rect = new Rect(line.x + indent, line.y + 1, size.x, size.y);
+            if (Event.current.type == EventType.Repaint) EditorGUI.DrawRect(rect, new Color(70 / 255f, 130 / 255f, 190 / 255f, 0.35f));
+            GUI.Label(rect, tag, middleTag);
+        }
 
         // The folded regions of Face movements, per project and settings file. Kept in EditorPrefs (on this PC, outside
         // the project), so it is never in the table or in the project's git, whatever the project's .gitignore says.
@@ -812,7 +829,8 @@ namespace Kmnk.FaceTrackingGenerator
             }
             var shapeCache = new Dictionary<string, List<string>>();
             var propertyCache = new Dictionary<string, List<(string material, List<string> properties)>>();
-            var partUsage = model != null ? PartUsage.Of(model) : null;
+            var partUsage = model != null ? PartUsage.WithUnset(model) : null;
+            var perfectSync = model != null ? PerfectSync.In(doc.Json(TableDocument.Expression)) : null;
             var i = 0;
             if (regionBand == null)
             {
@@ -961,9 +979,11 @@ namespace Kmnk.FaceTrackingGenerator
                 // What moves it, on the full width under the row.
                 var how = partUsage != null && partUsage.TryGetValue(part, out var pu) ? PartUsage.Text(pu) : null;
                 if (how == null && pendingParts.Contains(part)) how = EditorText.Get("part.new");
-                if (how != null)
+                var tagged = perfectSync != null && perfectSync.Contains(part);
+                if (how != null || tagged)
                 {
-                    PartsLine("    " + how);
+                    if (tagged) PerfectSyncLine(how);
+                    else PartsLine(UsageIndent + how);
                     RowBackground(i);
                 }
                 i++;

@@ -134,6 +134,7 @@ namespace Kmnk.FaceTrackingGenerator
             ["tip.fill"] = ("Fills the face mesh, the menu, the face movements whose blendshape has the same name, and the empty AFK animations from the prefab. Undo puts them back.", "prefab から、顔のメッシュ・メニュー・同じ名前のシェイプキー・空いている AFK のアニメーションを埋めます。Undo で戻せます。"),
             ["tip.movement"] = ("Names are \"region.movement\" or \"region.state.movement\". A state's movements are used only while in that state.", "名前は「Region.名前」か「Region.State.名前」です。State を含む Face movement は、その State の間だけ使います。"),
             ["tip.blendshape"] = ("Not set: nothing is chosen yet. not in mesh: the avatar has no shape with that name; choose again. Material values (Float, Range) can be chosen too: they move only in a state's fixed amounts, and amount 100 gives the property's largest value.", "Not set: まだ選んでいません。not in mesh: アバターに無い名前です。選び直してください。マテリアルの値（Float・Range）も選べます。State の Fixed face movements でだけ動き、量 100 でプロパティの最大の値になります。"),
+            ["tip.perfectSync"] = ("A perfect sync movement. The template's neutral has it from the start.", "パーフェクトシンクの動き。テンプレートの neutral に最初から入っています。"),
             ["tip.scale"] = ("Corrects how much this avatar's blendshape moves. Change how much it moves per state in State Machine.", "このアバターのシェイプキーを動かす量の補正です。State ごとの量は State Machine で直します。"),
             ["sm.empty"] = ("Select a state or a transition to edit it here.", "State か Transition を選ぶと、ここに設定が出ます。"),
             ["overlap.none"] = ("Overlaps: none", "重なり: なし"),
