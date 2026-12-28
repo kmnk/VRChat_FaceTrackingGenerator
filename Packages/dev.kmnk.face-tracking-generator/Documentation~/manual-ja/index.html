@@ -146,6 +146,7 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 </ol>
 <p><img src="images/first-parts.png" alt="まばたきと口の開きの行"></p>
 <p>画像のアバターでは、まばたきは自動で入り、口の開きは <em>Not set</em> のまま残っています。ほかの行は <em>Not set</em> のままでかまいません。選んだ行だけが動きます。</p>
+<p>行の下の小さな文字は、自分の顔のどの動きで動く行かを表します（<code>JawOpen で動く</code> は、口を開けると動きます）。<em>Not set</em> の行にも出ますが、シェイプキーを選ぶまでは動きません。青い <strong>Perfect Sync</strong> は、FTG が最初から持っている基本の動きに付く印です。シェイプキーを選んだかどうかとは関係が無いので、この章では気にしなくてかまいません。</p>
 <h3 id="5-保存してunity-の中で動きを見る">5. 保存して、Unity の中で動きを見る</h3>
 <ol>
 <li>① <strong>Save</strong> を押します。押すまで、選んだものはファイルに保存されません</li>
@@ -280,10 +281,12 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 <h3 id="build--test-で確認する">Build &amp; Test で確認する</h3>
 <p>設定を変えたら、「<a href="#7-vrchat-%E3%81%A7%E8%A9%A6%E3%81%99">7. VRChat で試す</a>」と同じ手順でアバターをビルドし、VRChat で確認します。Transition の条件に合う顔をするとその State に入り、上書きした Region と Fixed face movements がその State の顔になることを見ます。Expressions Menu の State Machine のサブメニューでその State を選んだときにも、同じ顔になります。</p>
 <h2 id="パーフェクトシンクでないアバター">パーフェクトシンクでないアバター</h2>
-<p>アバターのシェイプキーの名前が ARKit の名前と違うときは、Avatar タブで Face movement ごとにシェイプキーを選びます。</p>
+<p>パーフェクトシンクは、ARKit（iPhone などで顔の動きを読む Apple の仕組み）が決めた 52 の名前のシェイプキーをアバターに用意して、顔を動かすやり方です。アバターのシェイプキーの名前が ARKit の名前と違うときは、Avatar タブで Face movement ごとにシェイプキーを選びます。</p>
 <ul>
 <li>Face movement の行を押すと、検索できるシェイプキーの一覧が開きます。一覧を動かす間、Face view にそのシェイプキーを 100 にした顔が出ます</li>
 <li>選ばなかった Face movement は <em>Not set</em> のままで、使われません。その数は一覧の見出し（<strong>Face movements</strong>）の右に出ます</li>
+<li>行の下の小さな文字は、その Face movement を動かすトラッキング値です（<code>EyeClosedLeft で動く</code> など）。<em>Not set</em> の行では、シェイプキーを選ぶと何で動くようになるかを表します</li>
+<li>青い <strong>Perfect Sync</strong> の印は、テンプレートの neutral に最初から入っているパーフェクトシンクの 52 の動きに付きます。<code>eye.joy.eyeBlinkLeft</code> のような State 用の動きや、自分で追加した動きには付きません</li>
 <li><strong><a href="#%E7%94%A8%E8%AA%9E%E9%9B%86">Scale</a></strong>（0〜1、既定は 1）で、このアバターで強すぎるシェイプキーを弱められます。表情の設定は変わらないので、他のアバターに持っていっても影響しません</li>
 <li><strong>+ Add Face Movement</strong> で Face movement を追加できます。Region の見出しの右の <strong>+</strong> でも同じです</li>
 <li>Face movement を右クリックして <strong>Rename…</strong> で、2 つの設定の両方で名前を変えられます。どの State も使わない Face movement は、ゴミ箱のボタン（画像を出せないときは <strong>Del</strong>）で消せます</li>
@@ -520,6 +523,14 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 <tr>
 <td>Not set</td>
 <td>シェイプキーを選んでいない Face movement</td>
+</tr>
+<tr>
+<td>行の下の「〜 で動く」「固定」</td>
+<td>その Face movement を動かすトラッキング値。State の間だけ動くものには「（Emotion が joy のとき）」のように State が付き、Fixed face movements で出すものは「固定」と出ます。Not set の行にも出ます</td>
+</tr>
+<tr>
+<td>Perfect Sync</td>
+<td>テンプレートの neutral に最初から入っているパーフェクトシンクの動きに付く印。neutral から外した動きには付きません</td>
 </tr>
 <tr>
 <td>unused</td>

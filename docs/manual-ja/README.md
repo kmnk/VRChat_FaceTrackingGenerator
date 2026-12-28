@@ -62,6 +62,8 @@ FTG のウィンドウの上の **Help** で、ウィンドウの説明を日本
 
 画像のアバターでは、まばたきは自動で入り、口の開きは *Not set* のまま残っています。ほかの行は *Not set* のままでかまいません。選んだ行だけが動きます。
 
+行の下の小さな文字は、自分の顔のどの動きで動く行かを表します（`JawOpen で動く` は、口を開けると動きます）。*Not set* の行にも出ますが、シェイプキーを選ぶまでは動きません。青い **Perfect Sync** は、FTG が最初から持っている基本の動きに付く印です。シェイプキーを選んだかどうかとは関係が無いので、この章では気にしなくてかまいません。
+
 ### 5. 保存して、Unity の中で動きを見る
 
 1. ① **Save** を押します。押すまで、選んだものはファイルに保存されません
@@ -234,10 +236,12 @@ VR の機器を持っているときは、Preview タブの **Live input** で�
 
 ## パーフェクトシンクでないアバター
 
-アバターのシェイプキーの名前が ARKit の名前と違うときは、Avatar タブで Face movement ごとにシェイプキーを選びます。
+パーフェクトシンクは、ARKit（iPhone などで顔の動きを読む Apple の仕組み）が決めた 52 の名前のシェイプキーをアバターに用意して、顔を動かすやり方です。アバターのシェイプキーの名前が ARKit の名前と違うときは、Avatar タブで Face movement ごとにシェイプキーを選びます。
 
 - Face movement の行を押すと、検索できるシェイプキーの一覧が開きます。一覧を動かす間、Face view にそのシェイプキーを 100 にした顔が出ます
 - 選ばなかった Face movement は *Not set* のままで、使われません。その数は一覧の見出し（**Face movements**）の右に出ます
+- 行の下の小さな文字は、その Face movement を動かすトラッキング値です（`EyeClosedLeft で動く` など）。*Not set* の行では、シェイプキーを選ぶと何で動くようになるかを表します
+- 青い **Perfect Sync** の印は、テンプレートの neutral に最初から入っているパーフェクトシンクの 52 の動きに付きます。`eye.joy.eyeBlinkLeft` のような State 用の動きや、自分で追加した動きには付きません
 - **[Scale](#用語集)**（0〜1、既定は 1）で、このアバターで強すぎるシェイプキーを弱められます。表情の設定は変わらないので、他のアバターに持っていっても影響しません
 - **+ Add Face Movement** で Face movement を追加できます。Region の見出しの右の **+** でも同じです
 - Face movement を右クリックして **Rename…** で、2 つの設定の両方で名前を変えられます。どの State も使わない Face movement は、ゴミ箱のボタン（画像を出せないときは **Del**）で消せます
@@ -399,6 +403,8 @@ State Machine は複数並べられます。たとえば表情の `Emotion` と�
 | Submenu name (optional) | トグルと State Machine のサブメニューを入れるサブメニューの名前。テンプレートの既定は `Face Tracking`。空にすると、アバターの Expressions Menu の直下に並び、元の項目と混ざります |
 | AFK animation (optional) | AFK の間に再生するクリップ。**Action Intro**・**Action Loop**・**Action Outro**・**FX Intro**・**FX Loop**・**FX Outro** の 6 つで、Loop の 2 つだけが必須です |
 | Not set | シェイプキーを選んでいない Face movement |
+| 行の下の「〜 で動く」「固定」 | その Face movement を動かすトラッキング値。State の間だけ動くものには「（Emotion が joy のとき）」のように State が付き、Fixed face movements で出すものは「固定」と出ます。Not set の行にも出ます |
+| Perfect Sync | テンプレートの neutral に最初から入っているパーフェクトシンクの動きに付く印。neutral から外した動きには付きません |
 | unused | どの State も使わない Face movement に付く印 |
 | Scale | このアバターで Face movement を動かす量の補正（0〜1） |
 | + Add Face Movement | Face movement を追加します。開く小さなウィンドウ（見出しは **New face movement**）の **Name** に `Region.名前` を入れ、**Add** で追加し、**Cancel** でやめます |

@@ -33,6 +33,6 @@ The five images of the first chapter (`first-*.png`) are captures with numbered 
 | --- | --- | --- | --- |
 | `first-create.png` | `-ftWindow generator -ftTable <table> -ftHelp ja -ftAvatarName MyAvatar -ftChooseAvatar none -ftSize 560x900` | 560x120 | none |
 | `first-prefab.png` | `-ftTable <table> -ftTab avatar -ftHelp ja -ftSize 560x1000 -ftOpenScene <scene> -ftAvatarPrefab <avatar in the scene>` (before the fill) | 560x165 | the Prefab and Face mesh fields |
-| `first-parts.png` | `-ftTable <table> -ftTab avatar -ftHelp ja -ftSize 560x1000 -ftScroll 560` | 560x770 (from y=100) | every assigned Blendshape / Property cell |
+| `first-parts.png` | two captures, `-ftTable <table> -ftTab avatar -ftHelp ja -ftSize 560x1000` with `-ftScroll 830` (the eye rows, `raw/first-parts.png`) and `-ftScroll 1720` (the jaw rows, `raw/first-parts-jaw.png`); the HTML joins them and leaves out the rows between | 560x414 | every assigned Blendshape / Property cell |
 | `first-preview.png` | `-ftTable <table> -ftTab preview -ftHelp ja -ftSize 560x1000 -ftOpenScene <scene> -ftChooseAvatar <avatar in the scene>`, with the Live input port at 9000 (as for `preview-tab.png`) | 560x250 | the Avatar in scene field |
 | `first-attach.png` | `-ftWindow generator -ftTable <table> -ftHelp ja -ftAvatarName MyAvatar -ftOpenScene <scene> -ftChooseAvatar <avatar in the scene> -ftGenPress check -ftSize 560x900` | 560x345 | the Avatar in scene field |
