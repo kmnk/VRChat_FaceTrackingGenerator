@@ -144,7 +144,11 @@
         },
         "angry": {
           "menu": true, "position": [320, 0],
-          "regions": { "eye": { "EyeClosedLeft": "eye.angry.eyeBlinkLeft", "EyeClosedRight": "eye.angry.eyeBlinkRight" } },
+          "regions": {
+            "eye": { "EyeClosedLeft": "eye.angry.eyeBlinkLeft", "EyeClosedRight": "eye.angry.eyeBlinkRight" },
+            // The fixed movements below hold the brows down, so your own brows do not move the same blendshapes.
+            "brow": { "BrowLowererLeft": null, "BrowPinchLeft": null, "BrowLowererRight": null, "BrowPinchRight": null }
+          },
           "fixed": { "brow.angry.browDownLeft": 100, "brow.angry.browDownRight": 100 }
         },
         "sad": {

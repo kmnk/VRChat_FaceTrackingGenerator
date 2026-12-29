@@ -236,6 +236,11 @@ namespace Kmnk.FaceTrackingGenerator
                 return names;
             }
 
+            // The tracking keys the device sends that nothing in the settings uses, for the Preview. Listed values made from
+            // several keys (EyeLidLeft) are left out: no row or condition can use them.
+            public List<(string key, float min, float max)> Unused(TableModel m) =>
+                Keys.Where(k => FtExpression.IsKey(NameOf(k.key)) && !UsedBy(m, k.key)).ToList();
+
             // Whether an input of the model uses the listed value or key: by its key (a tracking key of a row or a
             // condition, or a condition's value), or in its expression.
             public static bool UsedBy(TableModel m, string key)

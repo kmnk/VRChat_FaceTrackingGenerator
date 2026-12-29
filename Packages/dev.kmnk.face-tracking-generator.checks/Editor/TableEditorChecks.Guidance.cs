@@ -12,7 +12,8 @@ namespace Kmnk.FaceTrackingGenerator
         //   [FTG] overlap <preset>: <message on one line> | none
         //   [FTG] device <id>: keys=<n> settings-inputs-sent=<a>/<b> not-sent=<names> unused=<n>
         //   [FTG] device <id> unused: <names> | none     (the Preview's "Values no expression uses yet")
-        // Exit 1 when a value listed as unused is a tracking key of the settings, which has its own slider above the list.
+        // Exit 1 when a value listed as unused is a tracking key of the settings, which has its own slider above the list,
+        // or is not a tracking key, which no row or condition can use.
         public static void Guidance() => Cli.Run(() =>
         {
             EditorText.Override = CliArgs.Get("-ftHelp") == "en" ? EditorText.Language.English : EditorText.Language.Japanese;
@@ -43,7 +44,7 @@ namespace Kmnk.FaceTrackingGenerator
                 var direct = model.Inputs.Where(i => !i.IsTrack).ToList();
                 var sent = direct.Where(i => d.Sends(i.Key, i.Expression)).ToList();
                 var notSent = direct.Where(i => !d.Sends(i.Key, i.Expression)).Select(i => i.Name).ToList();
-                var unused = d.Keys.Where(k => !Devices.Device.UsedBy(model, k.key)).Select(k => Devices.NameOf(k.key)).ToList();
+                var unused = d.Unused(model).Select(k => Devices.NameOf(k.key)).ToList();
                 Debug.Log($"[FTG] device {d.Id}: keys={d.Keys.Count} settings-inputs-sent={sent.Count}/{direct.Count} not-sent={string.Join(",", notSent)} unused={unused.Count} tongue-xy={d.Has("v2/TongueX") && d.Has("v2/TongueY")}");
                 Debug.Log($"[FTG] device {d.Id} unused: {(unused.Count == 0 ? "none" : string.Join(",", unused))}");
                 var used = unused.Where(tracked.Contains).ToList();
@@ -51,6 +52,12 @@ namespace Kmnk.FaceTrackingGenerator
                 {
                     failed++;
                     Debug.Log($"[FTG] device {d.Id} failed: used by the settings but listed as unused: {string.Join(",", used)}");
+                }
+                var notKeys = unused.Where(n => !FtExpression.IsKey(n)).ToList();
+                if (notKeys.Count > 0)
+                {
+                    failed++;
+                    Debug.Log($"[FTG] device {d.Id} failed: not a tracking key but listed as unused: {string.Join(",", notKeys)}");
                 }
                 string F(float v) => v.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture);
                 foreach (var i in model.Inputs)

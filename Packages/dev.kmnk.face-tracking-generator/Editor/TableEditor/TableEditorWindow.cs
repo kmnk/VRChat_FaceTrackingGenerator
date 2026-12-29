@@ -1244,7 +1244,7 @@ namespace Kmnk.FaceTrackingGenerator
 
             if (device != null)
             {
-                var unused = device.Keys.Where(k => !Devices.Device.UsedBy(model, k.key)).ToList();
+                var unused = device.Unused(model);
                 showUnusedInputs = EditorGUILayout.Foldout(showUnusedInputs, string.Format(EditorText.Get("device.unused"), unused.Count), true);
                 if (showUnusedInputs)
                     foreach (var k in unused)
