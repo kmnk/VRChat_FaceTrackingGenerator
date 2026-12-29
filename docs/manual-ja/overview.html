@@ -12,13 +12,13 @@ h2{font-size:30px;text-align:center;margin:40px 0 50px}
 </style></head><body>
 <h2>トラッキング値がシェイプキーを動かすまで</h2>
 <div class="row">
-<div class="box" style="width:300px"><div class="t">FT の入力</div><div class="s" style="white-space:nowrap;font-size:15px">VR の機器（VRCFaceTracking）か<br>Web カメラ（Selfie Expression）</div></div><div class="ar">→</div>
+<div class="box" style="width:300px"><div class="t">自分の顔の動き</div><div class="s" style="white-space:nowrap;font-size:15px">VR 用の FT の機器か<br>Web カメラで読み取る</div></div><div class="ar">→</div>
 <div class="box"><div class="t">トラッキング値</div><div class="s">EyeClosedLeft など<br>値は 0〜1</div></div><div class="ar">→</div>
 <div class="box"><div class="t">Face movement</div><div class="s">eye.eyeBlinkLeft など</div></div><div class="ar">→</div>
-<div class="box"><div class="t">シェイプキー</div><div class="s">アバターの顔</div></div>
+<div class="box"><div class="t">シェイプキー</div><div class="s">アバターの顔を動かす</div></div>
 </div>
 <div class="files">
-<div class="file"><b>表情の設定 expression.jsonc</b><br>トラッキング値 → Face movement、<br>State と Transition<br>（アバターによらない）</div>
-<div class="file"><b>アバターの設定 avatar.jsonc</b><br>Face movement → シェイプキー<br>（アバターごと）</div>
+<div class="file"><b>表情の設定 expression.jsonc</b><br>トラッキング値 → Face movement<br>State と Transition<br>（別のアバターでも使える）</div>
+<div class="file"><b>アバターの設定 avatar.jsonc</b><br>Face movement → シェイプキー<br>（アバターごとに作る）</div>
 </div>
 </body></html>

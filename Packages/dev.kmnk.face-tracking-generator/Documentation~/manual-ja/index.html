@@ -40,18 +40,18 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 <div class="page">
 <main>
 <h1 id="face-tracking-generator-マニュアル">Face Tracking Generator マニュアル</h1>
-<p>Face Tracking Generator（FTG）は、VRChat のアバターの顔を、自分の顔の動きに合わせて動かす設定を作るツールです。この仕組みを、フェイストラッキング（FT）と呼びます。</p>
-<p>FTG は Unity の中で使います。デスクトップの VRChat なら、Web カメラだけで動きます。VR の FT の機器が無くても使えます。</p>
+<p>Face Tracking Generator（FTG）は、VRChat のアバター用に、フェイストラッキング（FT）の設定を作るツールです。フェイストラッキングは、自分の顔の動きに合わせて、アバターの顔を動かす仕組みです。</p>
+<p>FTG は Unity の中で使います。VRChat をデスクトップで使う場合は、Web カメラでアバターの顔を動かせます。VR 用の FT の機器は無くてもかまいません。</p>
 <nav class="toc" aria-label="目次">
 <strong>目次</strong>
 <ul>
 <li class="toc-2"><a href="#%E3%81%AF%E3%81%98%E3%82%81%E3%81%A6%E3%81%AE-ft%E9%A1%94%E3%82%92%E5%8B%95%E3%81%8B%E3%81%99%E3%81%BE%E3%81%A7">はじめての FT（顔を動かすまで）</a></li>
 <li class="toc-3"><a href="#1-ftg-%E3%82%92%E5%85%A5%E3%82%8C%E3%82%8B">1. FTG を入れる</a></li>
 <li class="toc-3"><a href="#2-ft-%E3%81%AE%E8%A8%AD%E5%AE%9A%E3%82%92%E4%BD%9C%E3%82%8B">2. FT の設定を作る</a></li>
-<li class="toc-3"><a href="#3-%E3%82%A2%E3%83%90%E3%82%BF%E3%83%BC%E3%82%92%E5%85%A5%E3%82%8C%E3%81%A6%E8%87%AA%E5%8B%95%E3%81%A7%E5%9F%8B%E3%82%81%E3%82%8B">3. アバターを入れて、自動で埋める</a></li>
+<li class="toc-3"><a href="#3-%E3%82%A2%E3%83%90%E3%82%BF%E3%83%BC%E3%82%92%E5%85%A5%E3%82%8C%E3%81%A6%E8%A8%AD%E5%AE%9A%E3%82%92%E8%87%AA%E5%8B%95%E3%81%A7%E5%9F%8B%E3%82%81%E3%82%8B">3. アバターを入れて、設定を自動で埋める</a></li>
 <li class="toc-3"><a href="#4-%E3%81%BE%E3%81%B0%E3%81%9F%E3%81%8D%E3%81%A8%E5%8F%A3%E3%81%AE%E9%96%8B%E3%81%8D%E3%82%92%E7%A2%BA%E3%81%8B%E3%82%81%E3%82%8B">4. まばたきと口の開きを確かめる</a></li>
 <li class="toc-3"><a href="#5-%E4%BF%9D%E5%AD%98%E3%81%97%E3%81%A6unity-%E3%81%AE%E4%B8%AD%E3%81%A7%E5%8B%95%E3%81%8D%E3%82%92%E8%A6%8B%E3%82%8B">5. 保存して、Unity の中で動きを見る</a></li>
-<li class="toc-3"><a href="#6-%E3%82%A2%E3%83%90%E3%82%BF%E3%83%BC%E3%81%AB%E4%BB%98%E3%81%91%E3%82%8B">6. アバターに付ける</a></li>
+<li class="toc-3"><a href="#6-%E3%82%A2%E3%83%90%E3%82%BF%E3%83%BC%E3%81%AB%E8%A8%AD%E5%AE%9A%E3%82%92%E4%BB%98%E3%81%91%E3%82%8B">6. アバターに設定を付ける</a></li>
 <li class="toc-3"><a href="#7-vrchat-%E3%81%A7%E8%A9%A6%E3%81%99">7. VRChat で試す</a></li>
 <li class="toc-2"><a href="#%E4%BB%95%E7%B5%84%E3%81%BF">仕組み</a></li>
 <li class="toc-3"><a href="#%E3%81%A7%E3%81%8D%E3%82%8B%E3%81%93%E3%81%A8">できること</a></li>
@@ -60,28 +60,28 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 <li class="toc-3"><a href="#vr-%E3%81%A8%E3%83%87%E3%82%B9%E3%82%AF%E3%83%88%E3%83%83%E3%83%97">VR とデスクトップ</a></li>
 <li class="toc-3"><a href="#%E8%A9%B3%E3%81%97%E3%81%84%E8%B3%87%E6%96%99">詳しい資料</a></li>
 <li class="toc-2"><a href="#%E3%82%B7%E3%82%A7%E3%82%A4%E3%83%97%E3%82%AD%E3%83%BC%E3%82%92%E8%87%AA%E5%88%86%E3%81%A7%E9%81%B8%E3%81%B6">シェイプキーを自分で選ぶ</a></li>
-<li class="toc-3"><a href="#%E3%82%A2%E3%83%90%E3%82%BF%E3%83%BC%E3%81%AE%E5%85%83%E3%81%AE%E3%83%AC%E3%82%A4%E3%83%A4%E3%83%BC">アバターの元のレイヤー</a></li>
+<li class="toc-3"><a href="#%E3%82%A2%E3%83%90%E3%82%BF%E3%83%BC%E3%81%AB%E5%85%83%E3%81%8B%E3%82%89%E3%81%82%E3%82%8B%E3%83%AC%E3%82%A4%E3%83%A4%E3%83%BC">アバターに元からあるレイヤー</a></li>
 <li class="toc-2"><a href="#%E8%A1%A8%E6%83%85%E3%82%92%E4%BD%9C%E3%82%8B">表情を作る</a></li>
 <li class="toc-3"><a href="#state-machine-%E3%81%AE%E3%82%A6%E3%82%A3%E3%83%B3%E3%83%89%E3%82%A6%E3%82%92%E9%96%8B%E3%81%8F">State Machine のウィンドウを開く</a></li>
 <li class="toc-3"><a href="#state-%E3%81%AE%E9%A1%94%E3%82%92%E4%BD%9C%E3%82%8B">State の顔を作る</a></li>
 <li class="toc-3"><a href="#transition-%E3%81%AE%E6%9D%A1%E4%BB%B6%E3%82%92%E5%A4%89%E3%81%88%E3%82%8B">Transition の条件を変える</a></li>
 <li class="toc-3"><a href="#preview-%E3%81%A7%E7%A2%BA%E8%AA%8D%E3%81%99%E3%82%8B">Preview で確認する</a></li>
-<li class="toc-3"><a href="#live-input-%E3%81%A7%E8%87%AA%E5%88%86%E3%81%AE%E9%A1%94%E3%81%A7%E7%A2%BA%E8%AA%8D%E3%81%99%E3%82%8B">Live input で自分の顔で確認する</a></li>
+<li class="toc-3"><a href="#live-input-%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%A6%E8%87%AA%E5%88%86%E3%81%AE%E9%A1%94%E3%81%A7%E7%A2%BA%E8%AA%8D%E3%81%99%E3%82%8B">Live input を使って自分の顔で確認する</a></li>
 <li class="toc-3"><a href="#build--test-%E3%81%A7%E7%A2%BA%E8%AA%8D%E3%81%99%E3%82%8B">Build &amp; Test で確認する</a></li>
 <li class="toc-2"><a href="#afk-%E3%81%AE%E3%82%A2%E3%83%8B%E3%83%A1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3">AFK のアニメーション</a></li>
 <li class="toc-2"><a href="#%E3%83%87%E3%82%B9%E3%82%AF%E3%83%88%E3%83%83%E3%83%97selfie-expression%E3%81%A7%E4%BD%BF%E3%81%86">デスクトップ（Selfie Expression）で使う</a></li>
-<li class="toc-3"><a href="#%E6%9C%89%E5%8A%B9%E3%81%AB%E3%81%99%E3%82%8B">有効にする</a></li>
+<li class="toc-3"><a href="#selfie-expression-%E3%82%92%E6%9C%89%E5%8A%B9%E3%81%AB%E3%81%99%E3%82%8B">Selfie Expression を有効にする</a></li>
 <li class="toc-3"><a href="#%E5%8B%95%E3%81%8F%E3%82%82%E3%81%AE%E3%81%A8%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%82%82%E3%81%AE">動くものと動かないもの</a></li>
 <li class="toc-3"><a href="#state-%E3%81%AB%E5%85%A5%E3%82%8A%E3%81%AB%E3%81%8F%E3%81%84%E3%81%A8%E3%81%8D">State に入りにくいとき</a></li>
 <li class="toc-2"><a href="#vr-%E3%81%A8%E3%83%87%E3%82%B9%E3%82%AF%E3%83%88%E3%83%83%E3%83%97%E3%81%A7%E5%88%86%E3%81%91%E3%82%8B">VR とデスクトップで分ける</a></li>
-<li class="toc-3"><a href="#%E6%A9%9F%E5%99%A8%E3%82%92%E5%88%87%E3%82%8A%E6%9B%BF%E3%81%88%E3%81%A6%E6%9B%B8%E3%81%8F">機器を切り替えて書く</a></li>
-<li class="toc-3"><a href="#ft-measure-%E3%81%A7%E5%80%A4%E3%81%AE%E5%B9%85%E3%82%92%E8%A6%8B%E3%82%8B">FT Measure で値の幅を見る</a></li>
+<li class="toc-3"><a href="#%E6%A9%9F%E5%99%A8%E3%82%92%E5%88%87%E3%82%8A%E6%9B%BF%E3%81%88%E3%81%A6%E8%A8%AD%E5%AE%9A%E3%81%99%E3%82%8B">機器を切り替えて設定する</a></li>
+<li class="toc-3"><a href="#ft-measure-%E3%81%A7%E5%80%A4%E3%81%AE%E7%AF%84%E5%9B%B2%E3%82%92%E8%A6%8B%E3%82%8B">FT Measure で値の範囲を見る</a></li>
 <li class="toc-2"><a href="#state-machine-%E3%81%AE%E8%A9%B3%E3%81%97%E3%81%84%E8%A8%AD%E5%AE%9A">State Machine の詳しい設定</a></li>
 <li class="toc-3"><a href="#state-%E3%81%A8-transition-%E3%82%92%E8%BF%BD%E5%8A%A0%E3%81%99%E3%82%8B">State と Transition を追加する</a></li>
 <li class="toc-3"><a href="#expressions-menu-%E3%81%8B%E3%82%89%E9%81%B8%E3%81%B9%E3%82%8B-state">Expressions Menu から選べる State</a></li>
 <li class="toc-3"><a href="#stop-visemes">Stop visemes</a></li>
 <li class="toc-3"><a href="#curve">Curve</a></li>
-<li class="toc-3"><a href="#%E5%88%A5%E3%81%AE-state-machine-%E3%82%92%E4%B8%A6%E3%81%B9%E3%82%8B">別の State Machine を並べる</a></li>
+<li class="toc-3"><a href="#state-machine-%E3%82%92%E8%BF%BD%E5%8A%A0%E3%81%99%E3%82%8B">State Machine を追加する</a></li>
 <li class="toc-2"><a href="#%E7%94%BB%E9%9D%A2%E3%81%94%E3%81%A8%E3%81%AE%E8%AA%AC%E6%98%8E">画面ごとの説明</a></li>
 <li class="toc-3"><a href="#ftg-%E3%81%AE%E3%82%A6%E3%82%A3%E3%83%B3%E3%83%89%E3%82%A6">FTG のウィンドウ</a></li>
 <li class="toc-3"><a href="#%E8%A8%AD%E5%AE%9A%E3%82%A8%E3%83%87%E3%82%A3%E3%82%BF">設定エディタ</a></li>
@@ -102,7 +102,7 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 <li class="toc-3"><a href="#excellent-%E3%81%A7%E3%81%AA%E3%81%8F%E3%81%AA%E3%82%8B">Excellent でなくなる</a></li>
 <li class="toc-3"><a href="#%E7%9B%AE%E7%B7%9A%E3%81%8C%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84">目線が動かない</a></li>
 <li class="toc-3"><a href="#%E3%82%A6%E3%82%A3%E3%83%B3%E3%83%89%E3%82%A6%E3%81%8C%E6%AD%A2%E3%81%BE%E3%81%A3%E3%81%9F%E3%81%BE%E3%81%BE">ウィンドウが止まったまま</a></li>
-<li class="toc-3"><a href="#ndmf-%E3%81%AE-manual-bake-%E3%81%A7-ft-%E3%81%8C%E7%84%A1%E3%81%84">NDMF の Manual Bake で FT が無い</a></li>
+<li class="toc-3"><a href="#ndmf-%E3%81%AE-manual-bake-%E3%81%A7-ft-%E3%81%AE%E8%A8%AD%E5%AE%9A%E3%81%8C%E7%B5%84%E3%81%BF%E8%BE%BC%E3%81%BE%E3%82%8C%E3%81%AA%E3%81%84">NDMF の Manual Bake で FT の設定が組み込まれない</a></li>
 <li class="toc-3"><a href="#live-input-%E3%81%AE%E5%BE%8C%E3%81%AB-vrchat-%E3%81%A7%E9%A1%94%E3%81%8C%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84">Live input の後に VRChat で顔が動かない</a></li>
 <li class="toc-2"><a href="#%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%A8%E3%83%A9%E3%82%A4%E3%82%BB%E3%83%B3%E3%82%B9">問い合わせとライセンス</a></li>
 <li class="toc-3"><a href="#%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B">問い合わせ</a></li>
@@ -111,88 +111,88 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 </ul>
 </nav>
 <h2 id="はじめての-ft顔を動かすまで">はじめての FT（顔を動かすまで）</h2>
-<p>手順を上から順に進めると、VRChat の中で、アバターのまばたきと口が自分の顔に合わせて動くようになります。笑いながら目を閉じたときに、<code>^ ^</code> の形で閉じるようにもできます。この形を持っているアバターだけです。</p>
+<p>この章の手順を上から順に進めると、VRChat の中で、アバターの目と口が自分の顔に合わせて動くようになります。<code>^ ^</code> の形の目が用意されているアバターなら、笑いながら目を閉じたときに、アバターの目を <code>^ ^</code> の形にすることもできます。</p>
 <p>必要なもの:</p>
 <ul>
-<li>VRChat にアップロードしたことのあるアバターの、Unity のプロジェクト（VCC か ALCOM で作ったもの）</li>
+<li>VRChat にアップロードしたことのあるアバターの、Unity のプロジェクト（VRChat Creator Companion（VCC）か ALCOM で作ったもの）</li>
 <li>VRChat SDK - Avatars 3.10.6 以上（手順 1 で確認します）</li>
 <li>PC 版の VRChat</li>
-<li>顔の動きを読む機器。次のどちらか
+<li>顔の動きを読み取る機器（次のどちらか）
 <ul>
-<li>デスクトップで試すとき: Web カメラ（VRC+ は要りません）</li>
-<li>VR で試すとき: FT の機器と、PC のアプリ VRCFaceTracking（機器の値を VRChat に送るアプリ。Steam で配布されています）</li>
+<li>デスクトップで試すとき: Web カメラ（カメラで顔を動かす機能は、VRChat の有料プラン VRC+ に入っていなくても使えます）</li>
+<li>VR で試すとき: VR 用の FT の機器と、PC のアプリ VRCFaceTracking（機器が読み取った顔の動きを VRChat に送るアプリ。Steam で配布されています）</li>
 </ul>
 </li>
 </ul>
-<p>FTG と、FTG が使う NDMF は、手順 1 で入れます。詳しい条件は「<a href="#%E5%8B%95%E4%BD%9C%E7%92%B0%E5%A2%83">動作環境</a>」にあります。</p>
+<p>FTG と、FTG を動かすのに必要な NDMF というツールは、手順 1 で入れます。対応するバージョンなどの詳しい条件は「<a href="#%E5%8B%95%E4%BD%9C%E7%92%B0%E5%A2%83">動作環境</a>」にあります。</p>
 <h3 id="1-ftg-を入れる">1. FTG を入れる</h3>
-<p>VCC（か ALCOM）で、アバターのプロジェクトに FTG を入れます。NDMF も一緒に入ります。</p>
-<p>まず、リポジトリ（パッケージの配り元）を 2 つ追加します。</p>
+<p>VCC か ALCOM で、アバターのプロジェクトに FTG を入れます。NDMF も一緒に入ります。ここでは、VCC の画面で説明します。</p>
+<p>まず、リポジトリ（FTG などのパッケージの配布元）を 2 つ追加します。</p>
 <ul>
 <li>1 つ目（NDMF）: <code>https://vpm.nadena.dev/vpm.json</code></li>
 <li>2 つ目（FTG）: <code>https://kmnk.github.io/vpm-repos/index.json</code></li>
 </ul>
-<p>画像の赤い枠と番号は、手順の中の同じ番号の所です。この後の画像でも同じです。</p>
+<p>画像の赤い枠に付いている番号は、手順に書いた ①、② などの番号と対応しています。この後の画像でも同じです。</p>
 <ol>
-<li>VCC の <strong>Settings</strong> の画面を開き、上の ① <strong>Packages</strong> を押します。</li>
+<li>VCC の <strong>Settings</strong> の画面を開き、画面の上の方にある ① <strong>Packages</strong> を押します。</li>
 <li>② <strong>Add Repository</strong> を押します。</li>
 <li>出てきた ③ <strong>Repository Listing URL</strong> の欄に、1 つ目の URL を入れます。</li>
 <li>④ <strong>Add</strong> を押します。</li>
 <li>確認の画面が出たら、<strong>I Understand, Add Repository</strong> を押します。<strong>Installed Repositories</strong> の一覧に、追加したリポジトリが出ます。</li>
-<li>2 つ目の URL でも、② から同じことをします。</li>
+<li>2 つ目の URL も、② から同じ手順で追加します。</li>
 </ol>
-<p><img src="images/first-vcc.png" alt="VCC の Settings の Packages でリポジトリを追加する"></p>
-<p>画像は、2 つ目の URL を入れて、<strong>Add</strong> を押す前の画面です（VCC 2.4.5）。</p>
+<p><img src="images/first-vcc.png" alt="VCC の Settings にある Packages の画面（リポジトリを追加するところ）"></p>
+<p>画像は、2 つ目の URL を入力して、これから <strong>Add</strong> を押すところです（VCC 2.4.5）。</p>
 <p>次に、プロジェクトに FTG を入れます。</p>
 <ol>
-<li>Unity でプロジェクトを開いていたら閉じます。</li>
+<li>Unity でプロジェクトを開いている場合は閉じます。</li>
 <li>VCC のプロジェクトの一覧（<strong>Projects</strong>）で、アバターのプロジェクトの <strong>Manage Project</strong> を押します。パッケージの一覧が出ます。</li>
-<li><strong>VRChat SDK - Avatars</strong> の行のバージョンを見ます。3.10.6 より古ければ、その行に出ている新しいバージョンを選んで更新します。</li>
+<li><strong>VRChat SDK - Avatars</strong> の行のバージョンを確認します。3.10.6 より古ければ、その行で新しいバージョンを選んで更新します。</li>
 <li><strong>Face Tracking Generator</strong> の行の右の <strong>+</strong> を押します。</li>
-<li>Unity でプロジェクトを開きます。メニューバーの <strong>Tools</strong> に <strong>Kmnk</strong> があれば、FTG が入っています。</li>
+<li>Unity でプロジェクトを開きます。メニューバーの <strong>Tools</strong> の中に <strong>Kmnk</strong> があれば、FTG が入っています。</li>
 </ol>
 <p>リポジトリを追加できないときは「<a href="#%E4%BB%98%E9%8C%B2-zip-%E3%81%8B%E3%82%89%E5%85%A5%E3%82%8C%E3%82%8B">付録: zip から入れる</a>」を見てください。</p>
 <h3 id="2-ft-の設定を作る">2. FT の設定を作る</h3>
 <ol>
 <li>Unity のメニューバーの <strong>Tools</strong> → <strong>Kmnk</strong> → <strong>Face Tracking Generator</strong> を押します。FTG のウィンドウが開きます。</li>
-<li>ウィンドウの説明が英語なら、右上の <strong>Help</strong> で <strong>日本語</strong> を選びます。この後の手順に書いた画面の文は、日本語のときのものです。</li>
+<li>ウィンドウの説明が英語なら、右上の <strong>Help</strong> で <strong>日本語</strong> を選びます。この後の手順では、日本語を選んだときの画面で説明します。</li>
 <li>① <strong>Avatar name</strong> に、設定の名前（アバターの名前など）を入れます。</li>
-<li>② <strong>Create</strong> を押します。<strong>Settings file</strong> に <code>avatar</code> と出れば、設定ができています。</li>
+<li>② <strong>Create</strong> を押します。<strong>Settings file</strong> に <code>avatar</code> と出れば、設定が作成されています。</li>
 </ol>
-<p><img src="images/first-create.png" alt="FTG のウィンドウで設定を作る"></p>
-<h3 id="3-アバターを入れて自動で埋める">3. アバターを入れて、自動で埋める</h3>
+<p><img src="images/first-create.png" alt="設定を作るときの FTG のウィンドウ"></p>
+<h3 id="3-アバターを入れて設定を自動で埋める">3. アバターを入れて、設定を自動で埋める</h3>
+<p>シェイプキーは、アバターの顔などの形を変える仕組みです。まばたき・口の開き・笑った目などが、それぞれ 1 つのシェイプキーになっています。FTG は、よく使われている名前のシェイプキーをアバターから探して、自動で設定に入れます。</p>
 <ol>
-<li>アップロードのときに使ったシーンを開きます。Hierarchy（シーンに置いたものの一覧のウィンドウ）に、アバターの名前があることを見ます。</li>
+<li>アップロードのときに使ったシーン（アバターを置いた Unity のファイル）を開きます。Hierarchy（シーンに置いたものの一覧が出るウィンドウ）に、アバターの名前があることを確認します。</li>
 <li>FTG のウィンドウの「2. 設定を編集する」にある <strong>Open Settings Editor</strong> を押します。設定エディタが開きます。この後の操作は、設定エディタの <strong>Avatar</strong> タブで行います。</li>
-<li>Hierarchy にあるアバターを、設定エディタの ① <strong>Prefab</strong> の欄へドラッグします。アバターの元のファイル（<code>.prefab</code>）が欄に入ります。</li>
-<li>② <strong>Fill from Prefab</strong> を押します。<strong>Face mesh</strong> の欄に顔の部品の名前が、下の一覧の一部にシェイプキーの名前が入ります。</li>
+<li>Hierarchy にあるアバターを、設定エディタの ① <strong>Prefab</strong> の欄へドラッグします。すると、そのアバターの元になっているファイル（<code>.prefab</code>）が欄に入ります。</li>
+<li>② <strong>Fill from Prefab</strong> を押します。<strong>Face mesh</strong> の欄に顔の部品の名前が入り、その下の一覧には、見つかったシェイプキーの名前が入ります。</li>
 </ol>
 <p><img src="images/first-prefab.png" alt="設定エディタの Prefab と Fill from Prefab"></p>
 <p>画像では、アバターの名前と顔の部品の名前を灰色で隠しています。この後の画像でも同じです。</p>
-<p>シェイプキーは、アバターの顔の形を少しずつ変える仕組みです。まばたき・口の開き・笑った目などが、それぞれ 1 つのシェイプキーになっています。名前が FTG の知っている名前と合えば、自動で入ります。</p>
-<p>欄の下に「Prefab に入れられませんでした。」と出たときは、アバターの <code>.prefab</code> のファイルを自分で入れます。</p>
+<p><strong>Prefab</strong> の欄の下に「Prefab に入れられませんでした。」と出たときは、アバターの <code>.prefab</code> のファイルを自分で入れます。</p>
 <ol>
-<li>Project ウィンドウ（プロジェクトのファイルの一覧）で、アバターを Hierarchy に置いたときに使った <code>.prefab</code> のファイルを探します。</li>
-<li>そのファイルを、① <strong>Prefab</strong> の欄へドラッグします。</li>
+<li>Project ウィンドウ（プロジェクトのファイルの一覧が出るウィンドウ）で、アバターを Hierarchy に置いたときに使った <code>.prefab</code> のファイルを探します。</li>
+<li>そのファイルを、① <strong>Prefab</strong> の欄へドラッグします。その後は、上の手順の ② <strong>Fill from Prefab</strong> から続けます。</li>
 </ol>
 <h3 id="4-まばたきと口の開きを確かめる">4. まばたきと口の開きを確かめる</h3>
-<p>設定エディタの一覧（<strong>Face movements</strong>）で、まばたきと口の開きにシェイプキーが入っているかを見ます。行の左が顔の動きの名前、右がその動きに使うシェイプキーです。</p>
+<p>設定エディタの一覧（<strong>Face movements</strong>）で、まばたきと口の開きにシェイプキーが入っているかを確認します。一覧の左側には顔の動きの名前が、右側の欄にはその動きに使うシェイプキーの名前が出ます。</p>
 <ol>
 <li>設定エディタの左上の <strong>Face view</strong> のボタンを押します。アバターの顔だけを映すウィンドウが開くので、設定エディタと並べておきます。</li>
-<li>一覧を下へ見ていき、① まばたき（<code>eye.eyeBlinkLeft</code>・<code>eye.eyeBlinkRight</code>）と ② 口の開き（<code>jaw.jawOpen</code>）の右の欄を見ます。<em>Not set</em> は、まだ選んでいないという意味です。</li>
+<li>一覧を下へたどり、① まばたき（<code>eye.eyeBlinkLeft</code>・<code>eye.eyeBlinkRight</code>）と ② 口の開き（<code>jaw.jawOpen</code>）の右の欄を見ます。<em>Not set</em> と出ている欄は、使うシェイプキーがまだ選ばれていません。</li>
 </ol>
 <p><img src="images/first-parts.png" alt="まばたきと口の開きの行"></p>
-<p>画像のアバターでは、まばたきは自動で入り（名前は隠しています）、口の開きは <em>Not set</em> のまま残っています。</p>
-<p>① と ② のほかの行は、<em>Not set</em> のままでかまいません。エラーではなく、選んだ行だけが動きます。行の下の小さな文字と、青い <strong>Perfect Sync</strong> の印も、この章では気にしなくてかまいません。</p>
-<p><strong>① か ② が <em>Not set</em> なら</strong>、次のように自分で選びます。どれも入っていれば、この手順の後ろにある「<code>^ ^</code> の形を確かめる」へ進みます。</p>
+<p>画像のアバターでは、まばたきのシェイプキーは自動で入り、口の開きは <em>Not set</em> のままです。まばたきのシェイプキーの名前は、灰色で隠しています。</p>
+<p>① と ② のほかの行は、<em>Not set</em> のままでかまいません。<em>Not set</em> はエラーではなく、その動きを使わないという意味です。行の下の小さな文字と、青い <strong>Perfect Sync</strong> の印も、この章では気にしなくてかまいません。</p>
+<p><strong>① か ② に <em>Not set</em> の行があれば</strong>、次の手順でシェイプキーを選びます。① と ② のどの行にもシェイプキーが入っていれば、この下の「笑って目を閉じたときのシェイプキーを確認する」へ進みます。</p>
 <ol>
 <li><em>Not set</em> の欄を押します。シェイプキーの一覧が開きます。</li>
-<li>一覧の上でマウスを動かします。指しているシェイプキーを動かした顔が、Face view に出ます。一覧の上の欄に文字を入れると、絞り込めます。</li>
-<li>Face view の顔を見て、行に合うものを選びます。<code>eye.eyeBlinkLeft</code> は左目、<code>eye.eyeBlinkRight</code> は右目を閉じるもの、<code>jaw.jawOpen</code> は口を開けるものです。左右はアバターから見た向きなので、左目は画面の右側に見えます。</li>
-<li>まばたきを選んだときは、<strong>Fill from Prefab</strong> をもう一度押します。笑った顔・怒った顔・悲しい顔のときの目にも、同じまばたきが入ります。押さないと、笑っている間などに目が閉じません。自分で選んだものは残ります。</li>
+<li>一覧にあるシェイプキーにマウスを重ねると、そのシェイプキーを動かした顔が Face view に出ます。一覧の上にある入力欄に文字を入れると、名前で絞り込めます。</li>
+<li>Face view の顔を見ながら、行に合うシェイプキーを選びます。<code>eye.eyeBlinkLeft</code> には左目を閉じるもの、<code>eye.eyeBlinkRight</code> には右目を閉じるもの、<code>jaw.jawOpen</code> には口を開けるものを選びます。左右はアバターから見た向きなので、左目は画面の右側に見えます。</li>
+<li>まばたきのシェイプキーを選んだときは、<strong>Fill from Prefab</strong> をもう一度押します。笑った顔・怒った顔・悲しい顔のときのまばたきの行にも、同じシェイプキーが入ります。押さないままだと、笑っている間などは、自分が目を閉じてもアバターの目が閉じません。もう一度押しても、自分で選んだシェイプキーはそのまま残ります。</li>
 </ol>
-<p>片目ずつのシェイプキーが無いアバターでは、両目を閉じるものを左右の両方に選びます。片目を閉じても、両目が動きます。</p>
-<p><strong><code>^ ^</code> の形を確かめる</strong>には、① と同じ <strong>eye</strong> のまとまりの、① より下にある <code>eye.joy.eyeBlinkLeft</code>・<code>eye.joy.eyeBlinkRight</code> の行を見ます。笑いながら目を閉じたときの目です。右の欄に入っているシェイプキーを、① のふだんのまばたきと見比べます。</p>
+<p>片目ずつ閉じるシェイプキーが無いアバターでは、左目と右目のどちらの行にも、両目を閉じるシェイプキーを選びます。この場合は、自分が片目だけを閉じても、アバターは両目を閉じます。</p>
+<p><strong>笑って目を閉じたときのシェイプキーを確認する</strong>には、① の行より下にある <code>eye.joy.eyeBlinkLeft</code>・<code>eye.joy.eyeBlinkRight</code> の行（同じ <strong>eye</strong> のまとまりの中にあります）を見ます。右の欄に入っているシェイプキーを、① の行に入っている普段のまばたきのシェイプキーと見比べてください。</p>
 <table>
 <thead>
 <tr>
@@ -202,73 +202,73 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 </thead>
 <tbody>
 <tr>
-<td>ふだんのまばたきと違うもの</td>
-<td>FTG が <code>^ ^</code> の形を見つけています。このまま「5. 保存して、Unity の中で動きを見る」へ進みます。</td>
+<td>普段のまばたきと違うもの</td>
+<td><code>^ ^</code> の形のシェイプキーが自動で入っています。このまま「5. 保存して、Unity の中で動きを見る」へ進みます。</td>
 </tr>
 <tr>
-<td>ふだんのまばたきと同じもの</td>
-<td>欄を押し、一覧でマウスを動かして <code>^ ^</code> の形を探して選びます。片目ずつのものが無ければ、同じものを左右の両方に選びます。<code>^ ^</code> の形が無いアバターでは、そのままでかまいません。</td>
+<td>普段のまばたきと同じもの</td>
+<td>欄を押して、一覧から <code>^ ^</code> の形のシェイプキーを探して選びます。片目ずつに分かれていなければ、左目と右目の両方の行で、同じシェイプキーを選びます。<code>^ ^</code> の形のシェイプキーが無いアバターでは、普段のまばたきのままでかまいません。</td>
 </tr>
 </tbody>
 </table>
-<p>ほかの動きも選びたくなったら「<a href="#%E3%82%B7%E3%82%A7%E3%82%A4%E3%83%97%E3%82%AD%E3%83%BC%E3%82%92%E8%87%AA%E5%88%86%E3%81%A7%E9%81%B8%E3%81%B6">シェイプキーを自分で選ぶ</a>」を見てください。</p>
+<p>ほかの動きのシェイプキーも選びたくなったら「<a href="#%E3%82%B7%E3%82%A7%E3%82%A4%E3%83%97%E3%82%AD%E3%83%BC%E3%82%92%E8%87%AA%E5%88%86%E3%81%A7%E9%81%B8%E3%81%B6">シェイプキーを自分で選ぶ</a>」を見てください。</p>
 <h3 id="5-保存してunity-の中で動きを見る">5. 保存して、Unity の中で動きを見る</h3>
 <ol>
-<li>① <strong>Save</strong> を押します。押すまで、選んだものは保存されません。保存すると、<strong>Save</strong> のボタンが灰色になります。</li>
+<li>① <strong>Save</strong> を押します。選んだシェイプキーは、<strong>Save</strong> を押すまで保存されません。保存すると、<strong>Save</strong> のボタンが灰色になります。</li>
 <li>② <strong>Preview</strong> タブを開きます。</li>
 <li>③ <strong>Avatar in scene</strong> の欄に、Hierarchy のアバターをドラッグします。</li>
 <li>④ <strong>Start preview</strong> を押します。ボタンが <strong>Stop preview</strong> に変わります。</li>
-<li>⑤ <strong>Try expressions</strong> の「笑って目を閉じる」を押し、Face view の顔を見ます。目が閉じれば、合っています。<code>^ ^</code> の形が入ったアバターでは、その形で閉じます。</li>
-<li>「口を開けて笑う」を押します。口が開けば、合っています。</li>
-<li>「ふつうの顔」を押します。</li>
-<li>ボタンより下の <strong>Inputs</strong> にある <code>EyeClosedLeft</code> のスライダーを、右へ動かします。アバターの左目（正面から見て右側）が閉じれば、合っています。<code>EyeClosedRight</code> は右目です。</li>
-<li>見終わったら <strong>Stop preview</strong> を押します。アバターが元に戻ります。</li>
+<li>⑤ <strong>Try expressions</strong> の「笑って目を閉じる」を押し、Face view で目が閉じることを確認します。<code>^ ^</code> の形のシェイプキーが入っていれば、目がその形になります。</li>
+<li>「口を開けて笑う」を押し、口が開くことを確認します。</li>
+<li>「ふつうの顔」を押して、普段の顔に戻します。</li>
+<li>ボタンより下の <strong>Inputs</strong> にある <code>EyeClosedLeft</code> のスライダーを右へ動かし、アバターの左目（正面から見て右側）が閉じることを確認します。<code>EyeClosedRight</code> のスライダーでは、右目が閉じます。</li>
+<li>確認が終わったら <strong>Stop preview</strong> を押します。アバターが元に戻ります。</li>
 </ol>
 <p><img src="images/first-preview.png" alt="設定エディタの Preview タブ"></p>
-<p>画像は、保存した後の画面です。<strong>Try expressions</strong> のボタンの数は、シェイプキーを選んだ動きによって変わります。画像より多くてもかまいません。</p>
-<p>まばたきに、両目を閉じるものを左右の両方に選んだアバターでは、どちらのスライダーでも両目が閉じます。</p>
-<p>動かない所や、違う動きをする所があれば、次のように直します。</p>
+<p>画像は、保存した後の画面です。<strong>Try expressions</strong> のボタンの数は、どの動きにシェイプキーを選んだかによって変わるので、画像より多いこともあります。</p>
+<p>左目の行でも右目の行でも、両目を閉じるシェイプキーを選んだアバターでは、どちらのスライダーを動かしても両目が閉じます。</p>
+<p>動かない所や、思ったのと違う動きをする所があれば、次の手順で直します。</p>
 <ol>
 <li><strong>Stop preview</strong> を押します。</li>
-<li><strong>Avatar</strong> タブで、「<a href="#4-%E3%81%BE%E3%81%B0%E3%81%9F%E3%81%8D%E3%81%A8%E5%8F%A3%E3%81%AE%E9%96%8B%E3%81%8D%E3%82%92%E7%A2%BA%E3%81%8B%E3%82%81%E3%82%8B">4. まばたきと口の開きを確かめる</a>」の行のシェイプキーを選び直します。</li>
-<li>まばたきを選び直したときは、<code>eye.joy</code>・<code>eye.angry</code>・<code>eye.sad</code> で始まるまばたきの行も見ます。前のまばたきが残っていれば、新しく選んだものに替えます。<code>^ ^</code> の形が入った行は、そのままにします。</li>
+<li><strong>Avatar</strong> タブで、うまく動かなかった行のシェイプキーを、「<a href="#4-%E3%81%BE%E3%81%B0%E3%81%9F%E3%81%8D%E3%81%A8%E5%8F%A3%E3%81%AE%E9%96%8B%E3%81%8D%E3%82%92%E7%A2%BA%E3%81%8B%E3%82%81%E3%82%8B">4. まばたきと口の開きを確かめる</a>」と同じやり方で選び直します。</li>
+<li>まばたきのシェイプキーを選び直したときは、<code>eye.joy</code>・<code>eye.angry</code>・<code>eye.sad</code> で始まるまばたきの行も見ます。選び直す前のシェイプキーが残っていれば、新しく選んだものに替えます。<code>^ ^</code> の形のシェイプキーが入っている行は、そのままにします。</li>
 <li>もう一度 <strong>Save</strong> を押します。</li>
-<li><strong>Preview</strong> タブに戻り、④ <strong>Start preview</strong> から、もう一度動きを見ます。</li>
+<li><strong>Preview</strong> タブに戻り、④ <strong>Start preview</strong> を押して、もう一度動きを確認します。</li>
 </ol>
-<p>自分の顔で動くことは、手順 7 の VRChat の中で見ます。</p>
-<h3 id="6-アバターに付ける">6. アバターに付ける</h3>
+<p>自分の顔に合わせてアバターの顔が動くかどうかは、「<a href="#7-vrchat-%E3%81%A7%E8%A9%A6%E3%81%99">7. VRChat で試す</a>」で確認します。</p>
+<h3 id="6-アバターに設定を付ける">6. アバターに設定を付ける</h3>
 <ol>
 <li>FTG のウィンドウに戻り、① <strong>Check</strong> を押します。「Check: 指摘はありません。」と出れば、次へ進みます。指摘が出たら「<a href="#check-%E3%81%A7%E6%8C%87%E6%91%98%E3%81%8C%E5%87%BA%E3%81%9F">Check で指摘が出た</a>」を見てください。</li>
-<li>Hierarchy でアバターを選びます。② <strong>Avatar in scene</strong> に、そのアバターが入ります。</li>
+<li>Hierarchy でアバターを選びます。すると、② <strong>Avatar in scene</strong> に、そのアバターが自動で入ります。</li>
 <li>③ <strong>Add Settings Component</strong> を押します。ボタンの下に「（アバターの名前）に設定のコンポーネントを付けました。」と出ます。</li>
 <li>Unity のメニューバーの <strong>File</strong> → <strong>Save</strong> で、シーンを保存します。</li>
 </ol>
-<p><img src="images/first-attach.png" alt="FTG のウィンドウで Check とアバターに付ける"></p>
-<p>コンポーネントは、Unity でアバターなどに付ける部品のことです。付いたかどうかは、Inspector（Hierarchy で選んだものの中身を見るウィンドウ）で見られます。<strong>Face Tracking Generator Settings</strong> があれば、付いています。</p>
-<p>FT は、アップロードと Build &amp; Test のときに、このコンポーネントが付いたアバターにだけ作られます。付け忘れても、エラーは出ず、顔が動かないだけです。</p>
+<p><img src="images/first-attach.png" alt="Check のボタンと、アバターに設定のコンポーネントを付ける欄"></p>
+<p>コンポーネントは、Unity でアバターなどに付ける部品のことです。設定のコンポーネントが付いたかどうかを確認するには、Hierarchy でアバターを選び、Inspector（選んだものの中身が出るウィンドウ）を見ます。<strong>Face Tracking Generator Settings</strong> があれば、付いています。</p>
+<p>FT の設定は、アップロードするときと、次の手順 7 で Build &amp; Test をするときに、このコンポーネントが付いたアバターにだけ組み込まれます。付け忘れてもエラーは出ず、アバターの顔が動かないだけなので、注意してください。</p>
 <h3 id="7-vrchat-で試す">7. VRChat で試す</h3>
-<p>VR の FT の機器で試すときは、VRChat を起動する前に VRCFaceTracking を動かしておきます。</p>
-<p>まず、試すアバターに着替えます。</p>
+<p>VR 用の FT の機器で試すときは、VRChat より先に VRCFaceTracking を起動しておきます。</p>
+<p>まず、試すためのアバターを作り、VRChat の中でそのアバターに着替えます。</p>
 <ol>
 <li>アップロードのときと同じ VRChat SDK のウィンドウ（<strong>VRChat SDK</strong> → <strong>Show Control Panel</strong>）を開きます。</li>
-<li><strong>Builder</strong> タブの <strong>Build &amp; Test</strong> を押します。アップロードせずに、自分の PC だけでアバターを試すためのボタンです。</li>
+<li><strong>Builder</strong> タブの <strong>Build &amp; Test</strong> を押します。アップロードせずに、自分の PC の中だけでアバターを試すためのボタンです。</li>
 <li>ビルドが終わったら、VRChat を起動します。Web カメラで試すときは、VR ではなくデスクトップのモードで起動します。</li>
 <li>Esc キーでメニュー（Quick Menu）を開き、大きなメニュー（Main Menu）に広げます。</li>
-<li><strong>Avatars</strong> の <strong>SDK Test Avatars</strong> にあるアバターに着替えます。前にアップロードしたアバターとは別に並びます。このアバターは、自分にだけ見えます。</li>
+<li><strong>Avatars</strong> の <strong>SDK Test Avatars</strong> に、Build &amp; Test で作ったアバターが出ます。前にアップロードしたアバターとは別のもので、自分にだけ見えます。このアバターに着替えます。</li>
 </ol>
 <p>Web カメラで試すときは、カメラを使う設定をオンにします。</p>
 <ol>
 <li>Main Menu の <strong>Settings</strong> の <strong>Tracking &amp; IK</strong> を開きます。</li>
 <li><strong>Enable Selfie Expression</strong> をオンにします。</li>
-<li>Web カメラが複数あるときは、同じ所の <strong>Current Webcam Device</strong> で選びます。</li>
+<li>Web カメラが複数あるときは、同じ画面の <strong>Current Webcam Device</strong> で、使うカメラを選びます。</li>
 </ol>
-<p>顔が動くことを見ます。</p>
+<p>最後に、アバターの顔が動くことを確認します。</p>
 <ol>
 <li>ワールドの鏡の前に立ち、アバターの顔を見ます。</li>
-<li>声を出さずに、目を閉じたり、口を開けたりします。アバターのまばたきと口が同じように動けば、FT は動いています。</li>
-<li>口角を上げて笑ったまま、目を閉じます。<code>^ ^</code> の形のシェイプキーが入ったアバターでは、目がその形で閉じます。</li>
+<li>声を出さずに、目を閉じたり、口を開けたりします。アバターの目と口が同じように動けば、FT は動いています。</li>
+<li>口角を上げて笑ったまま、目を閉じます。<code>^ ^</code> の形のシェイプキーが入っていれば、目がその形になります。</li>
 </ol>
-<p>声を出している間は、口は FT ではなく、声に合わせて動きます。目を開けて笑ったときは、アバターの目も開いたままです。</p>
+<p>声を出している間は、アバターの口は、自分の口の形ではなく声に合わせて動きます。また、目が <code>^ ^</code> の形になるのは目を閉じたときだけなので、目を開けて笑ったときは、アバターの目も開いたままです。</p>
 <p>うまく動かないときは、次を見てください。</p>
 <table>
 <thead>
@@ -283,93 +283,93 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 <td>「<a href="#%E9%A1%94%E3%81%8C%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84">顔が動かない</a>」</td>
 </tr>
 <tr>
-<td>まばたきと口は動くのに、<code>^ ^</code> の形にならない</td>
+<td>まばたきと口は動くのに、笑って目を閉じても <code>^ ^</code> の形にならない</td>
 <td>「<a href="#%E7%AC%91%E3%81%A3%E3%81%A6%E7%9B%AE%E3%82%92%E9%96%89%E3%81%98%E3%81%A6%E3%82%82%E5%BD%A2%E3%81%8C%E5%A4%89%E3%82%8F%E3%82%89%E3%81%AA%E3%81%84">笑って目を閉じても形が変わらない</a>」</td>
 </tr>
 </tbody>
 </table>
-<p>FT は、アバターのメニュー（Expressions Menu。デスクトップでは R キー）の <strong>Face Tracking</strong> で、オン・オフできます。最初はオンです。</p>
-<p>試して良ければ、いつもと同じ <strong>Build &amp; Publish</strong> でアップロードします。ふだん使うアバターでも顔が動くようになります。</p>
-<p>ここまでで、FT の最初の設定は終わりです。笑った顔や怒った顔をもっと作り込むときは、次の「仕組み」を読んでから「<a href="#%E8%A1%A8%E6%83%85%E3%82%92%E4%BD%9C%E3%82%8B">表情を作る</a>」へ進みます。</p>
+<p>FT は、アバターのメニュー（Expressions Menu。デスクトップでは R キーで開きます）にある <strong>Face Tracking</strong> で、オン・オフできます。最初はオンになっています。</p>
+<p>試して問題が無ければ、いつもと同じように <strong>Build &amp; Publish</strong> でアップロードします。これで、普段使うアバターでも顔が動くようになります。</p>
+<p>FT の最初の設定は、ここまでで終わりです。笑った顔や怒った顔をもっと作り込みたいときは、次の「仕組み」を読んでから「<a href="#%E8%A1%A8%E6%83%85%E3%82%92%E4%BD%9C%E3%82%8B">表情を作る</a>」へ進みます。</p>
 <h2 id="仕組み">仕組み</h2>
-<p>この章では、カメラや機器が読んだ顔の動きが、アバターの顔に届くまでを説明します。</p>
+<p>この章では、カメラや機器が読み取った顔の動きが、アバターの顔に伝わるまでを説明します。</p>
 <h3 id="できること">できること</h3>
 <ul>
-<li>デスクトップでは Web カメラ、VR では FT の機器で、アバターの顔を動かせます（「<a href="#%E3%83%87%E3%82%B9%E3%82%AF%E3%83%88%E3%83%83%E3%83%97selfie-expression%E3%81%A7%E4%BD%BF%E3%81%86">デスクトップ（Selfie Expression）で使う</a>」）。</li>
+<li>デスクトップでは Web カメラ、VR では VR 用の FT の機器を使って、アバターの顔を動かせます（「<a href="#%E3%83%87%E3%82%B9%E3%82%AF%E3%83%88%E3%83%83%E3%83%97selfie-expression%E3%81%A7%E4%BD%BF%E3%81%86">デスクトップ（Selfie Expression）で使う</a>」）。</li>
 <li>まばたき・口の開き・口角などの動きごとに、使うシェイプキーを選べます。</li>
-<li><code>joy</code>・<code>angry</code>・<code>sad</code> のような <a href="#%E7%94%A8%E8%AA%9E%E9%9B%86">State</a>（顔の切り替え先）を作れます。</li>
-<li>State ごとに、目や口の動きを替えられます。涙や頬の赤らみを、その State の間だけ出しておくこともできます。</li>
-<li>State が切り替わる条件（<a href="#%E7%94%A8%E8%AA%9E%E9%9B%86">Transition</a>）を、Unity の Animator に似たグラフで書けます。</li>
-<li>Expressions Menu から、State を選べるようにできます。</li>
-<li>条件や動かす量を、VR の機器とデスクトップで分けて書けます。</li>
+<li>笑顔の <code>joy</code>、怒った顔の <code>angry</code>、悲しい顔の <code>sad</code> のような <a href="#%E7%94%A8%E8%AA%9E%E9%9B%86">State</a>（切り替えて使う、顔の状態）を作れます。</li>
+<li>State ごとに、目や口の動き方を変えられます。涙や頬の赤らみを、その State の間だけ出しておくこともできます。</li>
+<li>State が切り替わる条件（<a href="#%E7%94%A8%E8%AA%9E%E9%9B%86">Transition</a>）を、State どうしを線でつないだ図の上で設定できます（Unity の Animator を使ったことがあれば、それに似た画面です）。</li>
+<li>Expressions Menu に、State を選ぶ項目を出せます。</li>
+<li>State が切り替わる条件や、顔を動かす量を、VR 用の機器とデスクトップで別々に設定できます。</li>
 </ul>
-<p>FT の設定は、アップロードと Play Mode のときに自動で作成されます。元のアバターのコントローラー、Expressions Menu、Expression Parameters は書き換えません。</p>
+<p>FTG は、アップロードするときと、Unity の Play Mode（再生ボタンを押して動かすモード）に入るときに、アバターへ FT の設定を自動で組み込みます。アバターに元からある、動きやメニューの設定のファイル（Animator のコントローラー、Expressions Menu、Expression Parameters）は書き換えません。</p>
 <h3 id="トラッキング値とシェイプキー">トラッキング値とシェイプキー</h3>
 <p><img src="images/overview.png" alt="トラッキング値がシェイプキーを動かすまでの流れ"></p>
-<p>VRChat は、顔の各部分がどのくらい動いているかを、VR の機器や Web カメラから 0〜1 の値で受け取ります。この値を<a href="#%E7%94%A8%E8%AA%9E%E9%9B%86">トラッキング値</a>と呼びます。</p>
-<p>トラッキング値は 102 個あり、名前は VRChat が決めています。たとえば左目を閉じると、<code>EyeClosedLeft</code>（左目の閉じ具合）が 1 に近づきます。FTG の画面では、<strong>Key</strong> の列がこの名前です。VRChat の Avatar Descriptor では Tracking Keys と呼びます。</p>
-<p>FTG は、トラッキング値を <a href="#%E7%94%A8%E8%AA%9E%E9%9B%86">Face movement</a> に当て、Face movement をアバターのシェイプキーに当てます。Face movement は、トラッキング値とシェイプキーの間に置く動きです。</p>
-<p>Face movement の名前は、<code>eye.eyeBlinkLeft</code> のように「<a href="#%E7%94%A8%E8%AA%9E%E9%9B%86">Region</a>.名前」の形で、自分で付けられます。テンプレートには、<a href="#%E3%82%B7%E3%82%A7%E3%82%A4%E3%83%97%E3%82%AD%E3%83%BC%E3%82%92%E8%87%AA%E5%88%86%E3%81%A7%E9%81%B8%E3%81%B6">パーフェクトシンク</a>の 52 の名前で入っています。</p>
-<p>この対応を、2 つの設定ファイルに分けて持ちます。</p>
+<p>VRChat は、顔の各部分がどのくらい動いているかを、VR 用の FT の機器や Web カメラから 0〜1 の値で受け取ります。この値を<a href="#%E7%94%A8%E8%AA%9E%E9%9B%86">トラッキング値</a>と呼びます。</p>
+<p>トラッキング値は 102 個あり、名前は VRChat が決めています。たとえば左目を閉じると、<code>EyeClosedLeft</code>（左目の閉じ具合）が 1 に近づきます。この名前は、FTG の画面では <strong>Key</strong> の列に出ます。VRChat の Avatar Descriptor（アバターの基本の設定をするコンポーネント）では、トラッキング値は Tracking Keys と呼ばれています。</p>
+<p>トラッキング値とシェイプキーは、直接は結び付けません。FTG では、間に <a href="#%E7%94%A8%E8%AA%9E%E9%9B%86">Face movement</a> を挟みます。Face movement は、「左目のまばたき」のような顔の動き 1 つずつに名前を付けたものです。その動きをどのトラッキング値で起こすかと、その動きにどのシェイプキーを使うかを、別々に決められます。</p>
+<p>Face movement の名前は、<code>eye.eyeBlinkLeft</code> のように「<a href="#%E7%94%A8%E8%AA%9E%E9%9B%86">Region</a>.名前」の形で、自分で付けられます。Region は、目や口など、顔を分けた部分のことです。<strong>Create</strong> で設定を作るときに元になる設定（テンプレート）には、<a href="#%E3%82%B7%E3%82%A7%E3%82%A4%E3%83%97%E3%82%AD%E3%83%BC%E3%82%92%E8%87%AA%E5%88%86%E3%81%A7%E9%81%B8%E3%81%B6">パーフェクトシンク</a>で決められている 52 個の名前の Face movement が入っています。</p>
+<p>トラッキング値・Face movement・シェイプキーの対応は、次の 2 つの設定ファイルに分けて保存されます。</p>
 <ul>
-<li>表情の設定（<code>expression.jsonc</code>）: どのトラッキング値でどの Face movement を動かすか、どんな State があるか。別のアバターに持っていけます。</li>
-<li>アバターの設定（<code>avatar.jsonc</code>）: Face movement ごとに、このアバターのどのシェイプキーを動かすか</li>
+<li>表情の設定（<code>expression.jsonc</code>）: どのトラッキング値でどの Face movement を動かすかと、どんな State があるかを決めます。別のアバターでも使えます。</li>
+<li>アバターの設定（<code>avatar.jsonc</code>）: このアバターで、Face movement ごとにどのシェイプキーを動かすかを決めます。</li>
 </ul>
 <p><img src="images/value-flow.png" alt="左目を閉じたときに、トラッキング値がシェイプキーに届くまでの例"></p>
-<p>左目を閉じて <code>EyeClosedLeft</code> が 0.9 になったときの例です。</p>
+<p>上の図と次の表は、左目を閉じて <code>EyeClosedLeft</code> が 0.9 になったときの例です。</p>
 <table>
 <thead>
 <tr>
 <th>State</th>
-<th>通る Face movement</th>
+<th>使われる Face movement</th>
 <th>動くシェイプキー</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><a href="#%E7%94%A8%E8%AA%9E%E9%9B%86">neutral</a>（ふだん）</td>
+<td><a href="#%E7%94%A8%E8%AA%9E%E9%9B%86">neutral</a>（普段の顔）</td>
 <td><code>eye.eyeBlinkLeft</code></td>
-<td>ふだんのまばたき（90 動く）</td>
+<td>普段のまばたきのシェイプキー（最大 100 のうち 90 まで動きます）</td>
 </tr>
 <tr>
-<td><code>joy</code>（目の Region を上書きしているとき）</td>
+<td><code>joy</code>（目の動き方を <code>joy</code> 用に変えてあるとき）</td>
 <td><code>eye.joy.eyeBlinkLeft</code></td>
-<td>別のシェイプキー（目を弧の形にして閉じるものなど）</td>
+<td><code>joy</code> 用に選んだシェイプキー（<code>^ ^</code> の形のものなど。同じく 90 まで動きます）</td>
 </tr>
 </tbody>
 </table>
-<p>動く量は、行の <a href="#%E7%94%A8%E8%AA%9E%E9%9B%86">Curve</a> と、アバターの設定の <a href="#%E7%94%A8%E8%AA%9E%E9%9B%86">Scale</a> で変えられます。</p>
+<p>シェイプキーが動く量は、表情の設定の <a href="#%E7%94%A8%E8%AA%9E%E9%9B%86">Curve</a> と、アバターの設定の <a href="#%E7%94%A8%E8%AA%9E%E9%9B%86">Scale</a> で変えられます。</p>
 <h3 id="neutral-と-state">neutral と State</h3>
-<p><a href="#%E7%94%A8%E8%AA%9E%E9%9B%86">neutral</a> は最初の State で、ほかの State に入っていないときの、ふだんの顔です。目・口などの <a href="#%E7%94%A8%E8%AA%9E%E9%9B%86">Region</a> ごとに、トラッキング値が Face movement を動かします。</p>
-<p><code>joy</code> などの State に入ると、その State が上書きする Region だけ、動き方が替わります。上書きしない Region は、neutral のまま動きます。たとえば <code>joy</code> で目を上書きすると、<code>joy</code> の間は、まばたきで動くシェイプキーを、目を弧の形にして閉じるものに替えられます。</p>
-<p>State は <a href="#%E7%94%A8%E8%AA%9E%E9%9B%86">State Machine</a> の中にあり、Transition の条件で切り替わります。「左右の口角を上げる値がどちらも 0.8 を超えたら <code>joy</code> に入る」が、条件の例です。State Machine は複数並べられます。</p>
-<p>声を出している間は、あご（jaw）・唇（lip）・舌（tongue）の Region の FT が止まり、VRChat のリップシンクで口が動きます。止める Region は、<code>expression.jsonc</code> の <code>stopWhileTalking</code> で決まっています。</p>
+<p><a href="#%E7%94%A8%E8%AA%9E%E9%9B%86">neutral</a> は最初の State で、ほかの State に切り替わっていないときの、普段の顔です。neutral では、どのトラッキング値でどの Face movement を動かすかが、目（eye）や唇（lip）などの <a href="#%E7%94%A8%E8%AA%9E%E9%9B%86">Region</a> ごとに決まっています。</p>
+<p><code>joy</code> などの State に切り替わることを、「State に入る」と言います。State に入ると、その State 用の動き方を設定してある Region だけ、動き方が変わります。State 用の動き方を設定することを「上書きする」と言い、上書きしていない Region は、neutral と同じように動きます。たとえば <code>joy</code> で目の Region を上書きすると、<code>joy</code> の間だけ、まばたきで動くシェイプキーを <code>^ ^</code> の形のものに替えられます。</p>
+<p>State と Transition をまとめたものを、<a href="#%E7%94%A8%E8%AA%9E%E9%9B%86">State Machine</a> と呼びます。State は、Transition の条件を満たすと切り替わります。たとえば、「左右の口角の上がり具合を表すトラッキング値が、どちらも 0.8 を超えたら <code>joy</code> に入る」という条件を設定できます。State Machine は複数作って、同時に使えます。</p>
+<p>声を出している間は、あご（jaw）・唇（lip）・舌（tongue）の Region の FT が止まり、代わりに VRChat のリップシンク（声に合わせて口を動かす機能）で口が動きます。どの Region を止めるかは、<code>expression.jsonc</code> の <code>stopWhileTalking</code> で決まっています。</p>
 <h3 id="vr-とデスクトップ">VR とデスクトップ</h3>
-<p>VR の機器とデスクトップの Selfie Expression では、同じ顔をしても値の出方が違うことがあります。FTG は、Transition・Curve・<a href="#stop-visemes">Stop visemes</a> を機器ごとに書けます。書かなければ両方で同じです。書き方は「<a href="#vr-%E3%81%A8%E3%83%87%E3%82%B9%E3%82%AF%E3%83%88%E3%83%83%E3%83%97%E3%81%A7%E5%88%86%E3%81%91%E3%82%8B">VR とデスクトップで分ける</a>」にあります。</p>
+<p>VR 用の機器と、デスクトップの Selfie Expression（Web カメラで顔の動きを読み取る VRChat の機能）では、同じ顔をしてもトラッキング値が違うことがあります。そのため FTG では、Transition・Curve・<a href="#stop-visemes">Stop visemes</a>（声に合わせた口の動きを止める設定）を機器ごとに設定できます。分けて設定しなければ、どちらの機器でも同じ設定が使われます。設定のしかたは「<a href="#vr-%E3%81%A8%E3%83%87%E3%82%B9%E3%82%AF%E3%83%88%E3%83%83%E3%83%97%E3%81%A7%E5%88%86%E3%81%91%E3%82%8B">VR とデスクトップで分ける</a>」にあります。</p>
 <h3 id="詳しい資料">詳しい資料</h3>
 <ul>
-<li>設定ファイルの書き方や内部の振る舞い（英語）: リポジトリの README（<a href="https://github.com/kmnk/VRChat_FaceTrackingGenerator">https://github.com/kmnk/VRChat_FaceTrackingGenerator</a> ）</li>
-<li>トラッキング値を表情ごとに測るアプリ FT Measure: FT Measure のマニュアル（<a href="https://github.com/kmnk/ft-measure/blob/master/docs/manual-ja/README.md">https://github.com/kmnk/ft-measure/blob/master/docs/manual-ja/README.md</a> ）</li>
+<li>設定ファイルの書き方と、内部の動き（英語）: リポジトリの README（<a href="https://github.com/kmnk/VRChat_FaceTrackingGenerator">https://github.com/kmnk/VRChat_FaceTrackingGenerator</a> ）</li>
+<li>FT Measure（トラッキング値を表情ごとに測るアプリ）の使い方: FT Measure のマニュアル（<a href="https://github.com/kmnk/ft-measure/blob/master/docs/manual-ja/README.md">https://github.com/kmnk/ft-measure/blob/master/docs/manual-ja/README.md</a> ）</li>
 </ul>
-<p>内部の仕組みを知りたい人向けの補足です。設定するだけなら、読まなくてかまいません。</p>
+<p>次の 3 つは、内部の仕組みを知りたい人向けの補足です。設定するだけなら、読まなくてかまいません。</p>
 <ul>
-<li>Face movement とシェイプキーの対応は、アバターの Avatar Descriptor の Face Tracking（VRChat のネイティブ FT）に、<a href="#%E7%94%A8%E8%AA%9E%E9%9B%86">Blendshapes Set</a> として書かれます。</li>
-<li>VRChat がシェイプキーを直接動かすので、トラッキング値をパラメータで同期しません。</li>
-<li>Transition の条件に使うトラッキング値だけは、VRChat の <a href="#%E7%94%A8%E8%AA%9E%E9%9B%86">Forward to Animator</a> で Animator に渡します。</li>
+<li>Face movement とシェイプキーの対応は、アバターの Avatar Descriptor にある Face Tracking（VRChat が標準で備えている FT の機能）に、<a href="#%E7%94%A8%E8%AA%9E%E9%9B%86">Blendshapes Set</a> として書き込まれます。</li>
+<li>シェイプキーは VRChat が直接動かします。そのため FTG は、トラッキング値を Expression Parameters で同期しません。</li>
+<li>Transition の条件に使うトラッキング値だけは、VRChat の <a href="#%E7%94%A8%E8%AA%9E%E9%9B%86">Forward to Animator</a> という機能で Animator に渡します。</li>
 </ul>
 <h2 id="シェイプキーを自分で選ぶ">シェイプキーを自分で選ぶ</h2>
-<p>自動で入らなかった動きや、別の形にしたい動きは、Face movement ごとにシェイプキーを選びます。設定エディタの <strong>Avatar</strong> タブで行います。</p>
+<p>シェイプキーが自動で入らなかった Face movement や、別の形にしたい Face movement には、設定エディタの <strong>Avatar</strong> タブで、使うシェイプキーを自分で選びます。</p>
 <ol>
 <li><strong>Face view</strong> を開いておきます。</li>
-<li>Face movement の行の右の欄を押します。検索できるシェイプキーの一覧が開きます。</li>
-<li>一覧の上でマウスを動かします。指しているシェイプキーを 100 にした顔が、Face view に出ます。</li>
+<li>Face movement の行の右の欄を押します。シェイプキーの一覧が開きます。一覧は、名前で検索できます。</li>
+<li>一覧にあるシェイプキーにマウスを重ねます。そのシェイプキーを 100 にした顔が、Face view に出ます。</li>
 <li>使うシェイプキーを選びます。</li>
 <li><strong>Save</strong> を押します。</li>
 </ol>
-<p>選ばなかった Face movement は <em>Not set</em> のままで、使われません。その数は、一覧の見出し（<strong>Face movements</strong>）の右に出ます。</p>
-<p>行の下の小さな文字は、その Face movement を動かすトラッキング値です（<code>EyeClosedLeft で動く</code> など）。<em>Not set</em> の行では、シェイプキーを選ぶと何で動くようになるかを表します。</p>
-<p><strong>強すぎるシェイプキーを弱める</strong>には、行の <strong><a href="#%E7%94%A8%E8%AA%9E%E9%9B%86">Scale</a></strong>（0〜1、既定は 1）を下げます。このアバターの設定だけが変わります。</p>
-<p><strong>Face movement を追加・変更する</strong>には、次のようにします。</p>
+<p>シェイプキーを選んでいない Face movement には <em>Not set</em> と出ます。その Face movement は使われません。<em>Not set</em> の数は、一覧の見出し（<strong>Face movements</strong>）の右に出ます。</p>
+<p>行の下の小さな文字は、「<code>EyeClosedLeft</code> で動く」のように、その Face movement を動かすトラッキング値を表しています。<em>Not set</em> の行でも、シェイプキーを選ぶとどのトラッキング値で動くようになるかが分かります。</p>
+<p><strong>シェイプキーの動きが強すぎるとき</strong>は、行の <strong><a href="#%E7%94%A8%E8%AA%9E%E9%9B%86">Scale</a></strong>（0〜1、既定は 1）を下げると弱められます。変わるのは、このアバターの設定だけです。</p>
+<p><strong>Face movement を追加・変更するとき</strong>は、次のように操作します。</p>
 <table>
 <thead>
 <tr>
@@ -380,28 +380,28 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 <tbody>
 <tr>
 <td>追加する</td>
-<td><strong>+ Add Face Movement</strong> を押します。Region の見出しの右の <strong>+</strong> でも同じです。</td>
+<td><strong>+ Add Face Movement</strong> を押します。Region の見出しの右にある <strong>+</strong> からも追加できます。</td>
 </tr>
 <tr>
 <td>名前を変える</td>
-<td>右クリックして <strong>Rename…</strong> を選びます。2 つの設定の両方で変わります。</td>
+<td>Face movement の行を右クリックして <strong>Rename…</strong> を選びます。表情の設定とアバターの設定の両方で、名前が変わります。</td>
 </tr>
 <tr>
 <td>消す</td>
-<td>ゴミ箱のボタン（画像を出せないときは <strong>Del</strong>）を押します。消せるのは、どの State も使わない Face movement です。</td>
+<td>ゴミ箱のボタン（ゴミ箱の絵を表示できないときは <strong>Del</strong>）を押します。消せるのは、どの State でも使っていない Face movement だけです。</td>
 </tr>
 </tbody>
 </table>
-<p><strong>パーフェクトシンク</strong>は、ARKit が決めた 52 の名前のシェイプキーをアバターに用意して、顔を動かすやり方です。ARKit は、iPhone などで顔の動きを読む Apple の仕組みです。この 52 の名前が無いアバターでも、FTG は使えます。</p>
-<p>青い <strong>Perfect Sync</strong> の印は、テンプレートの neutral に最初から入っている、この 52 の動きに付きます。State 用の動き（<code>eye.joy.eyeBlinkLeft</code> など）や、自分で追加した動きには付きません。</p>
-<p><strong>シェーダーで顔を描くアバター</strong>では、一覧にある、顔のメッシュのマテリアルのプロパティ（Float と Range）も選べます。State に合わせて、目や口を描き替えるのに使えます。</p>
+<p><strong>パーフェクトシンク</strong>は、名前の決まった 52 個のシェイプキーをアバターに用意して、顔を動かすやり方です。52 個の名前は、iPhone などで顔の動きを読み取る Apple の仕組み（ARKit）で決められています。この 52 個のシェイプキーが無いアバターでも、FTG は使えます。</p>
+<p>青い <strong>Perfect Sync</strong> の印は、テンプレートの neutral に最初から入っている、パーフェクトシンクの 52 個の名前の Face movement に付きます。State 用の動き（<code>eye.joy.eyeBlinkLeft</code> など）や、自分で追加した動きには付きません。</p>
+<p><strong>シェーダー（表面の見え方を決めるプログラム）で目や口を描いているアバター</strong>では、シェイプキーの代わりに、マテリアルのプロパティ（シェーダーの設定値。Float と Range のもの）も一覧から選べます。選べるのは、<strong>Face mesh</strong> の欄に入っている顔の部品に使われているマテリアルのものです。State に合わせて、目や口の絵を変えたいときに使います。</p>
 <ul>
-<li>使えるのは、State の Fixed face movements だけです。</li>
-<li>プロパティを指しても、Face view の顔は変わりません。</li>
+<li>プロパティを選んだ Face movement は、State の <strong>Fixed face movements</strong>（State の間ずっと出しておく動き）でだけ使えます。</li>
+<li>一覧でプロパティにマウスを重ねても、Face view の顔は変わりません。</li>
 </ul>
-<h3 id="アバターの元のレイヤー">アバターの元のレイヤー</h3>
-<p>アバターには、元から顔を動かす仕組み（FX のコントローラーのレイヤー）が入っていることがあります。それを、FT の間どうするか決めます。</p>
-<p>設定エディタの Avatar タブの <strong>Layers</strong> に、アバターのレイヤーが並びます。列のチェックを入れて、<strong>Save</strong> を押します。</p>
+<h3 id="アバターに元からあるレイヤー">アバターに元からあるレイヤー</h3>
+<p>アバターには、手のジェスチャーで表情を変えるものなど、顔を動かす仕組みが元から入っていることがあります。こうした仕組みは、FX という Animator のコントローラーの中に、レイヤーという単位で入っています。FT が動いている間に止めるかどうかを、レイヤーごとに決めます。</p>
+<p>設定エディタの Avatar タブの <strong>Layers</strong> に、アバターのレイヤーが並びます。次の表を見て当てはまる列にチェックを入れ、<strong>Save</strong> を押します。</p>
 <table>
 <thead>
 <tr>
@@ -415,73 +415,73 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 <td><strong>Stop while FT</strong></td>
 </tr>
 <tr>
-<td>何もしなくても顔を動かすレイヤー（ずっとまばたきさせるものなど）</td>
+<td>何もしなくても顔を動かすレイヤー（自動でまばたきさせるものなど）</td>
 <td><strong>Mute while FT</strong></td>
 </tr>
 <tr>
-<td>Expressions Menu からだけ動かすレイヤー</td>
+<td>Expressions Menu で操作したときだけ動くレイヤー</td>
 <td>無し（そのままでかまいません）</td>
 </tr>
 </tbody>
 </table>
-<p><code>Left Hand</code> と <code>Right Hand</code> という名前のレイヤーには、最初から <strong>Stop while FT</strong> が入っています。</p>
-<p>ずっとまばたきさせるレイヤーを止めないと、FT のまぶたの上にまばたきが重なります。</p>
+<p><code>Left Hand</code> と <code>Right Hand</code> という名前のレイヤーでは、最初から <strong>Stop while FT</strong> にチェックが入っています。</p>
+<p>自動でまばたきさせるレイヤーを止めないと、自分の目に合わせて動くまぶたに、そのレイヤーのまばたきが重なってしまいます。</p>
 <h2 id="表情を作る">表情を作る</h2>
-<p>「はじめての FT」で作った設定には、<code>joy</code>・<code>angry</code>・<code>sad</code> の 3 つの State が入っています。どの State でも、目は自分の目に合わせて開け閉めしたままで、閉じるときの形だけが替わります。<code>angry</code> と <code>sad</code> では、眉も動いたままになります。</p>
+<p>「はじめての FT」で作った設定には、<code>joy</code>・<code>angry</code>・<code>sad</code> の 3 つの State が入っています。どの State でも、アバターの目は自分の目に合わせて開いたり閉じたりし、閉じたときの形だけが State ごとに変わります。<code>angry</code> と <code>sad</code> では、その State の間、眉の形も変わります。</p>
 <table>
 <thead>
 <tr>
 <th>State</th>
 <th>目を閉じる動き</th>
-<th>出し続ける眉の動き</th>
+<th>State の間の眉</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>joy</code></td>
-<td><code>eye.joy.eyeBlinkLeft</code>・<code>Right</code></td>
-<td>無し</td>
+<td><code>eye.joy.eyeBlinkLeft</code>・<code>eye.joy.eyeBlinkRight</code></td>
+<td>普段と同じ</td>
 </tr>
 <tr>
 <td><code>angry</code></td>
-<td><code>eye.angry.eyeBlinkLeft</code>・<code>Right</code></td>
-<td>下げて寄せる（<code>brow.angry.browDownLeft</code>・<code>Right</code>）</td>
+<td><code>eye.angry.eyeBlinkLeft</code>・<code>eye.angry.eyeBlinkRight</code></td>
+<td>下げて寄せる（<code>brow.angry.browDownLeft</code>・<code>brow.angry.browDownRight</code>）</td>
 </tr>
 <tr>
 <td><code>sad</code></td>
-<td><code>eye.sad.eyeBlinkLeft</code>・<code>Right</code></td>
-<td>内側を上げる（<code>brow.sad.browInnerUpLeft</code>・<code>Right</code>）</td>
+<td><code>eye.sad.eyeBlinkLeft</code>・<code>eye.sad.eyeBlinkRight</code></td>
+<td>内側を上げる（<code>brow.sad.browInnerUpLeft</code>・<code>brow.sad.browInnerUpRight</code>）</td>
 </tr>
 </tbody>
 </table>
-<p>表の名前は Face movement です。シェイプキーを当てると、その動きが出ます。Fill from Prefab は、次のように入れます。</p>
+<p>表に書いた <code>eye.joy.eyeBlinkLeft</code> などは、Face movement の名前です。それぞれにシェイプキーを選んでおくと、その State の間、選んだシェイプキーでアバターの顔が動きます。<strong>Fill from Prefab</strong> を押したときは、次のようにシェイプキーが自動で入ります。</p>
 <ul>
-<li><code>joy</code> の目: 目を弧の形にして閉じるシェイプキーを、<code>笑い</code>・<code>Fcl_EYE_Joy</code> などの名前で探します。見つからなければ、ふだんのまばたきと同じものを入れます。</li>
-<li>ほかの動き: 合う名前のシェイプキーを探します。見つからなければ、ふだんの動きと同じものを入れます。それも無ければ、自分で選ぶまで <em>Not set</em> のままです。</li>
+<li><code>joy</code> の目: <code>^ ^</code> の形のシェイプキーを、<code>笑い</code>・<code>Fcl_EYE_Joy</code> などの名前で探して入れます。見つからなければ、普段のまばたきと同じものを入れます。</li>
+<li>ほかの動き: 合う名前のシェイプキーを探して入れます。見つからなければ、普段の動きと同じものを入れます。普段の動きにも入っていなければ、自分で選ぶまで <em>Not set</em> のままです。</li>
 </ul>
 <p>ここでは <code>joy</code> を例に、State の顔の作り方と直し方を説明します。</p>
 <h3 id="state-machine-のウィンドウを開く">State Machine のウィンドウを開く</h3>
-<p>設定エディタの <strong>State Machine</strong> のボタンを押すと、State Machine のウィンドウが開きます。<code>Tools/Kmnk/Face Tracking State Machine</code> でも開けます。</p>
+<p>設定エディタの <strong>State Machine</strong> のボタンを押すと、State Machine のウィンドウが開きます。Unity のメニューバーの <strong>Tools</strong> → <strong>Kmnk</strong> → <strong>Face Tracking State Machine</strong> からも開けます。</p>
 <p><img src="images/state-machine.png" alt="State Machine のウィンドウ"></p>
-<p>オレンジの State が、最初の State（neutral）です。画像では <code>joy</code> を選んでいて、右側にその設定が出ています。</p>
+<p>オレンジ色の箱が、最初の State（neutral）です。画像では <code>joy</code> を選んでいるので、右側に <code>joy</code> の設定が出ています。</p>
 <h3 id="state-の顔を作る">State の顔を作る</h3>
-<p><code>joy</code> の、閉じた目の形を替える手順です。</p>
+<p>ここでは、<code>joy</code> の間に目を閉じたときの、目の形を変えます。</p>
 <ol>
 <li>設定エディタの <strong>Face view</strong> のボタンで、顔を映すウィンドウを開いておきます。</li>
 <li>設定エディタの <strong>Avatar</strong> タブで、<code>eye.joy.eyeBlinkLeft</code>・<code>eye.joy.eyeBlinkRight</code> の右の欄を押します。</li>
-<li>目を弧の形にして閉じるシェイプキーなど、使いたいものを選びます。</li>
+<li><code>^ ^</code> の形のものなど、使いたいシェイプキーを選びます。</li>
 <li>設定エディタの <strong>Save</strong> を押します。保存していない変更があるときは、State Machine のウィンドウの上にも <strong>Save</strong> が出ます。</li>
 </ol>
-<p>State Machine のウィンドウのグラフで <strong>joy</strong> を選ぶと、右に State の設定が出ます。上の画像の、右側の <strong>eye</strong> の下にある 2 行が、閉じた目の設定です。</p>
+<p>State Machine のウィンドウのグラフ（State を線でつないだ図）で <strong>joy</strong> を選ぶと、右側に <code>joy</code> の設定が出ます。上の画像では、右側の <strong>eye</strong> の下にある 2 行が、目を閉じたときの設定です。</p>
 <ul>
-<li>行は「トラッキング値 → Face movement」です。</li>
-<li>「<code>EyeClosedLeft</code> → <code>eye.joy.eyeBlinkLeft</code>」の行があるので、<code>joy</code> の間に左目を閉じると、<code>eye.joy.eyeBlinkLeft</code> に当てたシェイプキーが動きます。</li>
+<li>1 つの行が、「どのトラッキング値で、どの Face movement を動かすか」を表しています。</li>
+<li>「<code>EyeClosedLeft</code> → <code>eye.joy.eyeBlinkLeft</code>」の行があるので、<code>joy</code> の間に左目を閉じると、<code>eye.joy.eyeBlinkLeft</code> に選んだシェイプキーが動きます。</li>
 </ul>
-<p>State を選ぶと、Face view にその State の顔が出ます。テンプレートの <code>joy</code> は、目を開けている間はふだんと同じ顔に見えます。</p>
+<p>State を選ぶと、Face view にその State の顔が出ます。テンプレートの <code>joy</code> で変わるのは目を閉じたときの形だけなので、Face view に出る目を開けた顔は、普段と同じに見えます。</p>
 <p><img src="images/face-view-joy.png" alt="Face view の joy の顔"></p>
 <p>画像のアバターは、ぽんでろさんの「しなの」ちゃん（<a href="https://booth.pm/ja/items/6106863">https://booth.pm/ja/items/6106863</a> ）です。</p>
-<p>目を閉じた顔は「<a href="#preview-%E3%81%A7%E7%A2%BA%E8%AA%8D%E3%81%99%E3%82%8B">Preview で確認する</a>」の「笑って目を閉じる」で見られます。</p>
-<p><strong>Region ごとの動かし方</strong>は、次の 3 つから選びます。</p>
+<p>目を閉じた顔を見るには、「<a href="#preview-%E3%81%A7%E7%A2%BA%E8%AA%8D%E3%81%99%E3%82%8B">Preview で確認する</a>」の手順で「笑って目を閉じる」を押します。</p>
+<p><strong>Region ごとの動かし方</strong>は、State を選ぶと右側に出る <strong>Regions</strong> で、次の 3 つから選びます。</p>
 <table>
 <thead>
 <tr>
@@ -492,40 +492,40 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 <tbody>
 <tr>
 <td><strong>Neutral</strong></td>
-<td>ふだん（neutral）と同じように動きます。</td>
+<td>普段の顔（neutral）と同じように動きます。</td>
 </tr>
 <tr>
 <td><strong>Override</strong></td>
-<td>その State 用の行で動きます。テンプレートの <code>joy</code> では、目の Region（eye）がこれです。</td>
+<td>その State のために追加した行の設定で動きます。テンプレートの <code>joy</code> では、目の Region（eye）が <strong>Override</strong> になっています。</td>
 </tr>
 <tr>
 <td><strong>Off</strong></td>
-<td>neutral の動きを止めます。<code>joy</code> で口の Region（lip）を Off にすると、<code>joy</code> の間は FT で口角や唇が動きません。</td>
+<td>neutral の動きを止めます。たとえば <code>joy</code> で唇の Region（lip）を <strong>Off</strong> にすると、<code>joy</code> の間は、FT で口角や唇が動かなくなります。</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Override の行を追加する</strong>には、<strong>+ Add Row</strong> を押します。</p>
+<p><strong>Override</strong> にした Region には、<strong>+ Add Row</strong> で行を追加します。</p>
 <ul>
-<li>別の State の行を写すときは、<strong>Copy from</strong> で State を選び、<strong>Copy</strong> を押します。</li>
-<li>行の Movement で <strong>Don't move</strong> を選ぶと、そのトラッキング値で何も動かしません。</li>
-<li>行の Movement で選べるのは、その行と同じ Region の Face movement だけです。</li>
+<li>別の State から、同じ Region の行をコピーするときは、<strong>Copy from</strong> でその State を選び、<strong>Copy</strong> を押します。</li>
+<li>行の <strong>Movement</strong> で <strong>Don't move</strong> を選ぶと、その行のトラッキング値では何も動かなくなります。</li>
+<li>行の <strong>Movement</strong> で選べるのは、その行と同じ Region の Face movement だけです。</li>
 </ul>
-<p><code>joy</code> の間だけ使う Face movement は、先に作っておきます。</p>
+<p><code>joy</code> の間だけ使う Face movement が要るときは、行で選ぶ前に、次の手順で作っておきます。</p>
 <ol>
 <li>設定エディタの Avatar タブの <strong>+ Add Face Movement</strong> を押します。</li>
-<li><code>lip.joy.mouthSmileLeft</code> のように、「Region.State.名前」の形で名前を入れて追加します。</li>
+<li><code>lip.joy.mouthSmileLeft</code> のように、「Region.State.名前」の形で入力して追加します。</li>
 <li>追加した行で、シェイプキーを選びます。</li>
 </ol>
-<p><strong>頬の赤らみなどを、State の間ずっと出す</strong>には、State Machine のウィンドウの <strong>Fixed face movements</strong> を使います。テンプレートの <code>joy</code> には、何も入っていません。</p>
+<p><strong>頬の赤らみなどを、State の間ずっと出しておきたいとき</strong>は、State Machine のウィンドウの <strong>Fixed face movements</strong> を使います。テンプレートの <code>joy</code> では、ここには何も入っていません。</p>
 <ol>
-<li>この欄の <strong>+ Add Face Movement</strong> で、<code>cheek.joy.blush</code> のような Face movement を追加します。</li>
-<li>出す量を 0〜100 で決めます。</li>
-<li>設定エディタの Avatar タブで、その Face movement にシェイプキーを当てます。</li>
+<li><strong>Fixed face movements</strong> の <strong>+ Add Face Movement</strong> で、<code>cheek.joy.blush</code> のような Face movement を追加します。</li>
+<li>どのくらい出すかを、0〜100 で決めます。</li>
+<li>設定エディタの Avatar タブで、その Face movement に使うシェイプキーを選びます。</li>
 <li><strong>Save</strong> を押します。</li>
 </ol>
-<p><code>angry</code>・<code>sad</code> も同じ形です。目の Region を上書きし、眉を Fixed face movements で出しています。</p>
+<p><code>angry</code> と <code>sad</code> も同じ仕組みで作ってあります。目の Region を上書きし、眉の形は <strong>Fixed face movements</strong> で決めています。</p>
 <h3 id="transition-の条件を変える">Transition の条件を変える</h3>
-<p>テンプレートの Transition は、入り方の 3 つの見本になっています。</p>
+<p>テンプレートの 3 つの State は、それぞれ違う方法で切り替わります。自分で State の切り替え方を決めるときの見本にしてください。</p>
 <table>
 <thead>
 <tr>
@@ -538,76 +538,76 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 <tbody>
 <tr>
 <td><code>joy</code></td>
-<td><code>MouthCornerPullLeft</code>・<code>Right</code></td>
+<td><code>MouthCornerPullLeft</code>・<code>MouthCornerPullRight</code></td>
 <td>両方が 0.8 を超える</td>
 <td>どちらかが 0.6 を下回る</td>
 </tr>
 <tr>
 <td><code>sad</code>（VR）</td>
-<td><code>MouthFrownLeft</code>・<code>Right</code></td>
+<td><code>MouthFrownLeft</code>・<code>MouthFrownRight</code></td>
 <td>両方が 0.6 を超える</td>
 <td>どちらかが 0.4 を下回る</td>
 </tr>
 <tr>
 <td><code>sad</code>（デスクトップ）</td>
-<td><code>MouthFrownLeft</code>・<code>Right</code></td>
+<td><code>MouthFrownLeft</code>・<code>MouthFrownRight</code></td>
 <td>両方が 0.2 を超える</td>
 <td>どちらかが 0.1 を下回る</td>
 </tr>
 <tr>
 <td><code>angry</code></td>
-<td>無し（Transition を持ちません）</td>
-<td>Expressions Menu で選ぶ</td>
-<td>Expressions Menu で切る</td>
+<td>無し（Transition がありません）</td>
+<td>Expressions Menu でオンにする</td>
+<td>Expressions Menu でオフにする</td>
 </tr>
 </tbody>
 </table>
-<p>値は目安です。まず、次の手順で変えて試します。</p>
+<p>表の値は目安です。State に入りにくいときや、意図しないときに入ってしまうときは、次の手順で値を変えて試してください。</p>
 <ol>
-<li>State Machine のウィンドウの右上の <strong>Input</strong> で、使う機器を選びます。Web カメラなら <strong>Desktop</strong>、VR の機器なら <strong>VR</strong> です。変えた値は、選んだ機器だけに使われます。</li>
-<li>Transition（State の間の線）を選びます。<code>joy</code> に入る条件なら、neutral から joy へ向かう矢印の線です。右に <strong>Conditions</strong> と条件の値が出ます。</li>
+<li>State Machine のウィンドウの右上の <strong>Input</strong> で、使う機器を選びます。Web カメラなら <strong>Desktop</strong>、VR 用の機器なら <strong>VR</strong> です。この後で変える値は、選んだ機器でだけ使われます。</li>
+<li>Transition（State の間の線）を選びます。<code>joy</code> に入る条件を変えるなら、neutral から joy へ向かう矢印の線です。右側の <strong>Conditions</strong> に、条件の値が出ます。</li>
 </ol>
 <p><img src="images/state-machine-transition.png" alt="Transition を選んだ State Machine のウィンドウ"></p>
 <ol start="3">
-<li>条件の値（<a href="#%E7%94%A8%E8%AA%9E%E9%9B%86">しきい値</a>）を変えます。入りにくければ下げ、入りすぎるなら上げます。</li>
-<li>入る値を下げたときは、出る条件の値（joy から neutral へ向かう線）も、それより低くします。</li>
+<li>条件の値（<a href="#%E7%94%A8%E8%AA%9E%E9%9B%86">しきい値</a>）を変えます。State に入りにくければ下げ、意図しないときに入ってしまうなら上げます。</li>
+<li>入る条件の値を下げたときは、出る条件の値（joy から neutral へ向かう線を選ぶと出ます）も、それより低くします。</li>
 <li><strong>Save</strong> を押します。</li>
 </ol>
-<p>値の決め方に迷うときは、FT Measure で自分の顔を測る方法もあります（「<a href="#ft-measure-%E3%81%A7%E5%80%A4%E3%81%AE%E5%B9%85%E3%82%92%E8%A6%8B%E3%82%8B">FT Measure で値の幅を見る</a>」）。</p>
-<p>条件が 2 つ以上あるときの動きは、次のとおりです。</p>
+<p>どのくらいの値にすればよいか迷うときは、FT Measure で自分の顔を測って決める方法もあります（「<a href="#ft-measure-%E3%81%A7%E5%80%A4%E3%81%AE%E7%AF%84%E5%9B%B2%E3%82%92%E8%A6%8B%E3%82%8B">FT Measure で値の範囲を見る</a>」）。</p>
+<p>条件が 2 つ以上あるときは、条件の置き方で、切り替わり方が変わります。</p>
 <ul>
-<li>1 本の Transition に条件を並べると、すべて満たしたときに移ります（テンプレートの joy の入り方）。</li>
-<li>どれか 1 つで移るようにするには、同じ State の間に、Transition を条件ごとに作ります（テンプレートの joy の出方）。</li>
+<li>すべての条件を満たしたときに切り替えるには、1 本の Transition に条件を並べます。テンプレートの、<code>joy</code> に入るときの条件がこの形です。</li>
+<li>条件のどれか 1 つを満たしたときに切り替えるには、同じ 2 つの State をつなぐ Transition を、条件の数だけ作ります。テンプレートの、<code>joy</code> から出るときの条件がこの形です。</li>
 </ul>
 <h3 id="preview-で確認する">Preview で確認する</h3>
 <ol>
-<li>設定エディタの <strong>Preview</strong> タブの <strong>Avatar in scene</strong> に、シーンのアバターを入れます。</li>
+<li>設定エディタの <strong>Preview</strong> タブの <strong>Avatar in scene</strong> に、Hierarchy のアバターを入れます。</li>
 <li>デスクトップの動きを見るときは、<strong>Device</strong> で <strong>Selfie Expression</strong> を選びます。<strong>None</strong> のままだと、VR として動きます。</li>
 <li><strong>Start preview</strong> を押します。</li>
-<li>スライダー（トラッキング値）を動かします。顔と State が変わります。</li>
-<li><strong>Try expressions</strong> のボタンを押します。崩れやすい表情に、スライダーが動きます。</li>
-<li><strong>Stop preview</strong> でアバターを元に戻します。</li>
+<li><strong>Inputs</strong> のスライダー（トラッキング値）を動かすと、それに合わせて顔と State が変わります。</li>
+<li><strong>Try expressions</strong> のボタンを押すと、スライダーがまとめて動き、顔が崩れやすい表情を試せます。</li>
+<li>確認が終わったら、<strong>Stop preview</strong> を押してアバターを元に戻します。</li>
 </ol>
 <p><img src="images/preview-tab.png" alt="Preview タブ"></p>
-<p>同じ所を動かす Face movement が重なると、ボタンの下に重なりの数が、スライダーの下に警告が出ます。顔が崩れて見えるときは、警告のボタンで、シェイプキーを選び直すか、使わないようにします。</p>
-<p>Play Mode は要りません。アバターは書き換えません。</p>
-<h3 id="live-input-で自分の顔で確認する">Live input で自分の顔で確認する</h3>
-<p>VR の機器があれば、Preview タブの <strong>Live input</strong> で、自分の顔でスライダーを動かせます。Web カメラ（Selfie Expression）では使えません。</p>
+<p>2 つ以上の Face movement が、顔の同じ所を同時に強く動かしていると、<strong>Try expressions</strong> のボタンの下に重なりの数が出て、スライダーの下に警告が出ます。顔が崩れて見えるときは、警告に付いているボタンで、重なっている Face movement のどれかのシェイプキーを選び直すか、どれかを使わないようにします。</p>
+<p>Preview は、Play Mode に入らずに使います（Play Mode の間は使えません）。Preview で顔を動かしても、アバターは書き換わりません。</p>
+<h3 id="live-input-を使って自分の顔で確認する">Live input を使って自分の顔で確認する</h3>
+<p>VR 用の FT の機器があれば、Preview タブの <strong>Live input</strong> を使って、自分の顔の動きでスライダーを動かせます。Web カメラ（Selfie Expression）では使えません。</p>
 <ol>
 <li>VRChat を閉じます。</li>
-<li>VRCFaceTracking を機器と一緒に動かします。</li>
-<li>VRCFaceTracking の <strong>Send Port</strong> を、Live input の欄のポートに合わせます。どちらも、既定は 9000 です。</li>
+<li>VR 用の FT の機器を使える状態にして、VRCFaceTracking を起動します。</li>
+<li>VRCFaceTracking の <strong>Send Port</strong> の番号を、Live input の <strong>Port</strong> の番号と同じにします。どちらも、既定は 9000 です。</li>
 <li>アバターの顔も動かすときは、<strong>Start preview</strong> を押しておきます。</li>
-<li>Live input の <strong>Start</strong> を押します。値が届き始めると、ボタンの下にそのことが出て、スライダーが顔に合わせて動きます。</li>
-<li><strong>Stop</strong> で止めます。</li>
+<li>Live input の <strong>Start</strong> を押します。値が届くと、ボタンの下に「受信中」と出て、スライダーが自分の顔に合わせて動きます。</li>
+<li>確認が終わったら、<strong>Stop</strong> を押します。</li>
 </ol>
-<p>Send Port を変えたときは、VRChat を起動する前に戻してください。</p>
+<p><strong>Send Port</strong> を変えたときは、元の値に戻してから VRChat を起動してください。</p>
 <h3 id="build--test-で確認する">Build &amp; Test で確認する</h3>
 <p>設定を変えたら、「<a href="#7-vrchat-%E3%81%A7%E8%A9%A6%E3%81%99">7. VRChat で試す</a>」と同じ手順でビルドし、VRChat で確認します。</p>
-<p>Transition の条件に合う顔をすると、その State に入り、上書きした Region と Fixed face movements がその State の顔になります。Expressions Menu の State Machine のサブメニューでその State を選んだときにも、同じ顔になります。</p>
+<p>Transition の条件に合う顔をすると、その State に入ります。State に入っている間は、上書きした Region の動きと <strong>Fixed face movements</strong> が、その State のものになります。Expressions Menu にある State Machine のサブメニューから State を選んだときも同じです。</p>
 <h2 id="afk-のアニメーション">AFK のアニメーション</h2>
-<p>AFK（VRChat で席を外している状態）の間に再生する、アニメーションのクリップを決めます。設定エディタの Avatar タブの <strong>AFK animation (optional)</strong> にあります。</p>
-<p>Fill from Prefab で埋まっていれば、することはありません。空いている枠は、アバター自身の AFK のレイヤーのクリップで埋まります。</p>
+<p>AFK（VRChat で席を外している状態）の間に再生する、アニメーションのファイル（クリップ）を選べます。クリップは、設定エディタの Avatar タブにある <strong>AFK animation (optional)</strong> の枠に入れます。</p>
+<p><strong>Fill from Prefab</strong> を押すと、空いている枠に、アバターに元からある AFK のレイヤーのクリップが入ります。それで枠が埋まっていれば、ここでの操作は要りません。</p>
 <p>枠は 6 つあります。</p>
 <table>
 <thead>
@@ -619,28 +619,28 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 <tbody>
 <tr>
 <td><strong>Action Loop</strong>・<strong>FX Loop</strong></td>
-<td>AFK は作成されません。</td>
+<td>AFK のアニメーションが作成されません。</td>
 </tr>
 <tr>
 <td><strong>Action Intro</strong>・<strong>Action Outro</strong>・<strong>FX Intro</strong>・<strong>FX Outro</strong></td>
-<td>その部分を飛ばします。</td>
+<td>始まり（Intro）や終わり（Outro）のアニメーションを飛ばします。</td>
 </tr>
 </tbody>
 </table>
-<p>Loop の 2 つがあれば AFK が作成され、AFK のトグルも Expressions Menu に入ります。AFK が要らないときは、Loop の枠を空にします。</p>
+<p>2 つの Loop の枠にクリップが入っていれば、AFK のアニメーションが作成され、それを流すトグル（押すたびにオンとオフが切り替わる項目）も Expressions Menu に入ります。要らないときは、Loop の枠を空にします。</p>
 <h2 id="デスクトップselfie-expressionで使う">デスクトップ（Selfie Expression）で使う</h2>
-<p>Selfie Expression は、PC の Web カメラで顔の動きを読む VRChat の機能です。VR の機器が無くても、デスクトップのモードで FTG の表情を動かせます。</p>
-<h3 id="有効にする">有効にする</h3>
+<p>Selfie Expression は、PC の Web カメラで顔の動きを読み取る VRChat の機能です。VR 用の機器が無くても、デスクトップのモードで、FTG で作った表情を動かせます。</p>
+<h3 id="selfie-expression-を有効にする">Selfie Expression を有効にする</h3>
 <ol>
 <li>VRChat をデスクトップのモードで起動します。</li>
 <li>Main Menu の <strong>Settings</strong> の <strong>Tracking &amp; IK</strong> を開きます。</li>
 <li><strong>Enable Selfie Expression</strong> をオンにします。</li>
 <li><strong>Current Webcam Device</strong> で、使う Web カメラを選びます。</li>
 </ol>
-<p>重いときは、同じ所の <strong>Selfie Expression Quality Level</strong> で、読み取りの品質を下げます。</p>
+<p>VRChat の動作が重いときは、同じ画面の <strong>Selfie Expression Quality Level</strong> で、読み取りの品質を下げます。</p>
 <p>Web カメラの映像は PC の中で処理され、VRChat には送られません。</p>
 <h3 id="動くものと動かないもの">動くものと動かないもの</h3>
-<p>VRChat は、Selfie Expression がどのトラッキング値を送るかを公開していません。作者が 2026-11-16 に FT Measure で測った記録では、次のようでした。</p>
+<p>VRChat は、Selfie Expression がどのトラッキング値を送るかを公開していません。作者が 2026-11-16 に FT Measure で測った結果は、次のとおりです。</p>
 <table>
 <thead>
 <tr>
@@ -659,51 +659,51 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 </tr>
 <tr>
 <td>舌</td>
-<td>届きませんでした。</td>
+<td>トラッキング値が届きませんでした。</td>
 </tr>
 <tr>
 <td>目線</td>
-<td>0 のままでした。目線は、アバターの Eye Look の設定で動きます。</td>
+<td>トラッキング値が 0 のまま変わりませんでした。目線は、アバターの Avatar Descriptor にある Eye Look（目の動きの設定）で動きます。</td>
 </tr>
 </tbody>
 </table>
 <h3 id="state-に入りにくいとき">State に入りにくいとき</h3>
-<p>笑っても <code>joy</code> に入らないときを例に説明します。テンプレートの <code>joy</code> は、左右の口角の値がどちらも 0.8 を超えると入ります。Web カメラでは、笑っても 0.8 まで届かないことがあります。</p>
+<p>笑っても <code>joy</code> に入らないときを例に説明します。テンプレートの <code>joy</code> には、左右の口角のトラッキング値がどちらも 0.8 を超えると入ります。Web カメラでは、笑っても 0.8 まで届かないことがあります。</p>
 <ol>
 <li>設定エディタの <strong>State Machine</strong> のボタンで、State Machine のウィンドウを開きます。</li>
 <li>右上の <strong>Input</strong> を <strong>Desktop</strong> にします。</li>
 <li>グラフで、neutral から joy へ向かう矢印の線を押します。</li>
 <li>右の <strong>Conditions</strong> の 2 つの 0.8 を、少し下げます（0.7 など）。</li>
-<li>0.6 以下まで下げるときは、joy から neutral へ向かう 2 本の線の 0.6 も、入る値より低くします。</li>
+<li>0.6 以下まで下げるときは、joy から neutral へ向かう 2 本の線の 0.6 も、<code>joy</code> に入る値より低くします。</li>
 <li><strong>Save</strong> を押します。</li>
 <li>「<a href="#7-vrchat-%E3%81%A7%E8%A9%A6%E3%81%99">7. VRChat で試す</a>」と同じ手順で、もう一度試します。</li>
 </ol>
-<p>ふつうに話しているだけで <code>joy</code> に入るようになったら、下げすぎです。</p>
-<p>FT Measure で、デスクトップで自分の顔を測ると、値の幅を見て決められます（「<a href="#ft-measure-%E3%81%A7%E5%80%A4%E3%81%AE%E5%B9%85%E3%82%92%E8%A6%8B%E3%82%8B">FT Measure で値の幅を見る</a>」）。</p>
+<p>ふつうに話しているだけで <code>joy</code> に入ってしまうときは、下げすぎです。</p>
+<p>Web カメラを使ったときのトラッキング値を FT Measure で測っておくと、その範囲を見ながら、条件の値を決められます（「<a href="#ft-measure-%E3%81%A7%E5%80%A4%E3%81%AE%E7%AF%84%E5%9B%B2%E3%82%92%E8%A6%8B%E3%82%8B">FT Measure で値の範囲を見る</a>」）。</p>
 <h2 id="vr-とデスクトップで分ける">VR とデスクトップで分ける</h2>
-<p>VR の機器とデスクトップの Selfie Expression では、同じ顔でもトラッキング値の幅が違うことがあります。</p>
-<p>機器ごとに書けるもの:</p>
+<p>VR 用の機器とデスクトップの Selfie Expression では、同じ顔をしても、トラッキング値の範囲が違うことがあります。そのため、一部の設定は機器ごとに分けられます。</p>
+<p>機器ごとに設定できるもの:</p>
 <ul>
 <li>Transition（条件にするトラッキング値と、比べる値）</li>
-<li>行の <a href="#%E7%94%A8%E8%AA%9E%E9%9B%86">Curve</a></li>
+<li>State の設定の各行にある <a href="#%E7%94%A8%E8%AA%9E%E9%9B%86">Curve</a>（トラッキング値に対して、どのくらい動かすか）</li>
 <li>State の Stop visemes</li>
 </ul>
-<p>両方の機器で共有するもの:</p>
+<p>どちらの機器でも同じになるもの:</p>
 <ul>
 <li>State の一覧</li>
 <li>Expressions Menu</li>
-<li>行のトラッキング値と Face movement</li>
+<li>State の設定の各行にある、トラッキング値と Face movement の組み合わせ</li>
 <li>Fixed face movements</li>
 </ul>
-<h3 id="機器を切り替えて書く">機器を切り替えて書く</h3>
+<h3 id="機器を切り替えて設定する">機器を切り替えて設定する</h3>
 <ol>
-<li>State Machine のウィンドウの右上の <strong>Input</strong> で、書く機器（<strong>VR</strong> か <strong>Desktop</strong>）を選びます。ツールバーの下の帯に、どちらを書いているかが出ます。グラフには、その機器の Transition が出ます。</li>
+<li>State Machine のウィンドウの右上の <strong>Input</strong> で、設定を変える機器（<strong>VR</strong> か <strong>Desktop</strong>）を選びます。ツールバーの下の帯に、どちらの機器の設定を編集しているかが出ます。グラフには、その機器で使う Transition が出ます。</li>
 </ol>
 <p><img src="images/state-machine-desktop.png" alt="Input を Desktop にした State Machine のウィンドウ"></p>
 <ol start="2">
-<li>Transition を追加したり、条件を変えたりします。選んだ機器だけが変わります。</li>
+<li>Transition を追加したり、条件を変えたりします。変わるのは、選んだ機器の設定だけです。</li>
 </ol>
-<p>両方の機器で共通の Transition を変えると、2 つに分かれます。もう片方の機器は、元のまま残ります。</p>
+<p>両方の機器で共通の Transition を変えると、VR 用とデスクトップ用の 2 つに分かれます。選んでいない機器の Transition は、元のまま残ります。</p>
 <p>Preview がどちらの機器として動くかは、Preview タブの <strong>Device</strong> で決まります。</p>
 <table>
 <thead>
@@ -718,30 +718,30 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 <td>デスクトップのもの</td>
 </tr>
 <tr>
-<td>上の 2 つのほかの機器・<strong>None</strong></td>
+<td>それ以外の機器と <strong>None</strong></td>
 <td>VR のもの</td>
 </tr>
 </tbody>
 </table>
-<p>Live input の間は、<strong>Device</strong> の選択によらず VR として動きます。</p>
-<h3 id="ft-measure-で値の幅を見る">FT Measure で値の幅を見る</h3>
-<p>FT Measure は、自分の顔で、表情ごとにトラッキング値を測るアプリです。測った記録を FTG に読ませると、どのトラッキング値がどのくらい動くかを見て、しきい値を選べます。</p>
-<p>FT Measure を使わなくても、FTG は使えます。記録は参考に見るだけで、FTG が作る設定は変わりません。</p>
-<p>測り方は FT Measure のマニュアル（<a href="https://github.com/kmnk/ft-measure/blob/master/docs/manual-ja/README.md">https://github.com/kmnk/ft-measure/blob/master/docs/manual-ja/README.md</a> ）にあります。測った後は、次のように読ませます。</p>
+<p><strong>Live input</strong> を使っている間は、<strong>Device</strong> で何を選んでいても VR として動きます。</p>
+<h3 id="ft-measure-で値の範囲を見る">FT Measure で値の範囲を見る</h3>
+<p>FT Measure は、いろいろな表情をしたときの、自分の顔のトラッキング値を測るアプリです。測った結果の記録を FTG に読み込むと、どのトラッキング値がどのくらい動くかを見ながら、しきい値を決められます。</p>
+<p>FT Measure を使わなくても、FTG は使えます。読み込んだ記録は参考として表示するだけなので、FTG で作られる設定は変わりません。</p>
+<p>測り方は FT Measure のマニュアル（<a href="https://github.com/kmnk/ft-measure/blob/master/docs/manual-ja/README.md">https://github.com/kmnk/ft-measure/blob/master/docs/manual-ja/README.md</a> ）にあります。測った後は、次の手順で記録を読み込みます。</p>
 <ol>
 <li>設定エディタの <strong>Devices</strong> タブを開きます。</li>
-<li><strong>Add VR recording</strong> か <strong>Add Desktop recording</strong> を押し、記録のファイル（<code>.jsonl</code>）を選びます。<code>avatar.jsonc</code> の隣の <code>Measurements/</code> に写されます。</li>
+<li><strong>Add VR recording</strong> か <strong>Add Desktop recording</strong> を押し、記録のファイル（<code>.jsonl</code>）を選びます。ファイルは、<code>avatar.jsonc</code> と同じ場所にある <code>Measurements/</code> フォルダにコピーされます。</li>
 <li><strong>Save</strong> を押します。記録が設定に登録されます。</li>
 </ol>
 <p><img src="images/devices-tab.png" alt="記録が無いときの Devices タブ"></p>
 <ol start="4">
-<li><strong>Recorded faces</strong> で、測った顔（<strong>Face</strong>）を選びます。トラッキング値ごとに、値の幅が出ます。</li>
+<li><strong>Recorded faces</strong> の <strong>Face</strong> で、見たい表情を選びます。その表情をしたときの、トラッキング値ごとの範囲が出ます。</li>
 </ol>
-<p><img src="images/devices-recorded.png" alt="記録を読ませた Devices タブ（VR の記録、mouth_smile の顔）"></p>
-<p>列は、<strong>真顔</strong>・<strong>真顔で喋る</strong>・<strong>笑顔で喋る</strong>・選んだ顔（見出しは顔の id）の順です。真顔より大きく動くトラッキング値が上に並び、ほとんど動かないものは薄く出ます。</p>
-<p>画像の記録は、作者が 2026-11-16 に測ったものです。この記録では、<code>MouthCornerPullLeft</code> は、真顔で喋ると 0.57 まで、笑顔（mouth_smile）では 1.00 です。しきい値をこの間（0.8 など）にすると、真顔で喋っても入らず、笑うと入ります。</p>
+<p><img src="images/devices-recorded.png" alt="記録を読み込んだ Devices タブ（VR の記録、mouth_smile の表情）"></p>
+<p>表の列は、左から <strong>真顔</strong>・<strong>真顔で喋る</strong>・<strong>笑顔で喋る</strong>・<strong>Face</strong> で選んだ表情の順です。選んだ表情の列の見出しには、<code>mouth_smile</code> のような名前が出ます。真顔のときより大きく動くトラッキング値が上に並び、ほとんど動かないものは薄く出ます。</p>
+<p>画像の記録は、作者が 2026-11-16 に測ったものです。この記録の <code>MouthCornerPullLeft</code> は、真顔で喋っている間は 0.57 までしか上がらず、笑顔（mouth_smile）では 1.00 まで上がっています。<code>joy</code> に入るしきい値を、この 2 つの値の間（0.8 など）にすると、真顔で喋っても <code>joy</code> に入らず、笑うと入るようになります。</p>
 <ol start="5">
-<li>Preview タブの <strong>Device</strong> で、<strong>VR (records)</strong> か <strong>Desktop (records)</strong> を選びます。記録を読ませると出る選択肢です。スライダーの下に、その機器の値の幅が出ます。幅の外では黄色、機器が送らないトラッキング値はオレンジです。</li>
+<li>Preview タブの <strong>Device</strong> で、<strong>VR (records)</strong> か <strong>Desktop (records)</strong> を選びます（記録を読み込むと選べるようになります）。スライダーの下に、その機器の値の範囲が出ます。スライダーの値が範囲の外にあるときは、数字とスライダーの下の文字が黄色になります。その機器が送らないトラッキング値では、スライダーの下の文字がオレンジ色になります。</li>
 </ol>
 <p><img src="images/preview-records.png" alt="Device を VR (records) にした Preview タブ"></p>
 <h2 id="state-machine-の詳しい設定">State Machine の詳しい設定</h2>
@@ -757,7 +757,7 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 <tbody>
 <tr>
 <td>State を追加する</td>
-<td>空いた所を右クリックします。</td>
+<td>空いた所を右クリックして <strong>Create State</strong> を選びます。</td>
 </tr>
 <tr>
 <td>Transition を追加する</td>
@@ -772,31 +772,31 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 <td>State を右クリックして <strong>Delete State</strong> を選びます。</td>
 </tr>
 <tr>
-<td>State を動かす</td>
-<td>ドラッグします。</td>
+<td>State の位置を変える</td>
+<td>State をドラッグします。</td>
 </tr>
 <tr>
 <td>拡大・縮小する</td>
 <td>マウスホイールを回します。</td>
 </tr>
 <tr>
-<td>全体を出す</td>
+<td>全体を表示する</td>
 <td><strong>Frame All</strong> を押します。</td>
 </tr>
 <tr>
-<td>選んだ State を中央に出す</td>
-<td><strong>F</strong> キーを押します。何も選んでいなければ全体を出します。</td>
+<td>選んだ State を中央に表示する</td>
+<td><strong>F</strong> キーを押します。State を選んでいなければ、全体が表示されます。</td>
 </tr>
 </tbody>
 </table>
 <h3 id="expressions-menu-から選べる-state">Expressions Menu から選べる State</h3>
-<p>State の <strong>Selectable from menu</strong> を入れると、Expressions Menu の State Machine のサブメニューに、その State のトグルが出ます。Expressions Menu で選んでいる間は、Transition が動きません。トグルを切ると、最初の State に戻ります。</p>
+<p>State の <strong>Selectable from menu</strong> にチェックを入れると、Expressions Menu の State Machine のサブメニューに、その State のトグルが出ます。トグルをオンにしている間は、Transition の条件を満たしても、ほかの State に切り替わりません。トグルをオフにすると、最初の State に戻ります。</p>
 <h3 id="stop-visemes">Stop visemes</h3>
-<p>State の <strong>Stop visemes</strong> を入れると、その State の間は、話しても声に合わせて口が動かなくなります。口の形を決めた State（舌を出すなど）で使います。</p>
-<p>使えるのは、アバターの Avatar Descriptor の Lip Sync が、<strong>Viseme Blend Shape</strong> か <strong>Viseme Blend Shape Face Tracking</strong> のときです。</p>
+<p>State の <strong>Stop visemes</strong> にチェックを入れると、その State の間は、声に合わせた口の動き（リップシンク）が止まります。舌を出した顔のように、口の形を決めてある State で使います。</p>
+<p><strong>Stop visemes</strong> を使えるのは、アバターの Avatar Descriptor にある Lip Sync が、<strong>Viseme Blend Shape</strong> か <strong>Viseme Blend Shape Face Tracking</strong> のときです。</p>
 <h3 id="curve">Curve</h3>
-<p>行の <strong>Curve</strong> は、トラッキング値（横）に対して、Face movement をどのくらい動かすか（縦）を決める曲線です。押すと、Unity の曲線のウィンドウで編集できます。曲線の一番高い所が、その行で動かす最大の量になります。</p>
-<p>Curve の行は、VRChat の Parameter Behavior という機能で動かします。数に上限があります。Curve の行を増やしたときは、<strong>Face tracking cost</strong> を見てください。State Machine のウィンドウで State を選ぶと、右側の一番下に出ます。</p>
+<p>行の <strong>Curve</strong> は、トラッキング値（横）に対して、Face movement をどのくらい動かすか（縦）を決める曲線です。Curve の欄を押すと、Unity の曲線のウィンドウで編集できます。曲線の一番高い所が、その行で動かす最大の量になります。</p>
+<p>Curve を直線から変えた行は、VRChat の Parameter Behavior という機能を使って動きます。この機能は使える数に上限があるので、そうした行を増やしたときは <strong>Face tracking cost</strong> を確認してください。<strong>Face tracking cost</strong> は、State Machine のウィンドウで State を選ぶと、右側の一番下に出ます。</p>
 <table>
 <thead>
 <tr>
@@ -807,27 +807,27 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 <tbody>
 <tr>
 <td>赤</td>
-<td>VRChat の上限を超えています。Curve の行を減らしてください。</td>
+<td>VRChat の上限を超えています。Curve を直線から変えた行を減らしてください。</td>
 </tr>
 <tr>
 <td>黄色</td>
-<td>パフォーマンスランクが、一番良い <a href="#excellent-%E3%81%A7%E3%81%AA%E3%81%8F%E3%81%AA%E3%82%8B">Excellent</a> でなくなります。FT は動きます。</td>
+<td>パフォーマンスランクが、一番良い <a href="#excellent-%E3%81%A7%E3%81%AA%E3%81%8F%E3%81%AA%E3%82%8B">Excellent</a> から下がります。下がっても FT は動きます。</td>
 </tr>
 </tbody>
 </table>
-<h3 id="別の-state-machine-を並べる">別の State Machine を並べる</h3>
-<p>State Machine は複数並べられます。別の State Machine の顔は、組み合わせて出せます。たとえば、表情の <code>Emotion</code> とは別に、頬の <code>Cheek</code> を作ります。<code>Cheek</code> に <code>blush</code>（頬の赤らみ）と <code>pale</code>（青ざめた顔）を置くと、どの表情とも組み合わせられます。</p>
+<h3 id="state-machine-を追加する">State Machine を追加する</h3>
+<p>State Machine を 2 つ以上作ると、それぞれの State を組み合わせて使えます。たとえば、表情を切り替える <code>Emotion</code> とは別に、頬の色を切り替える <code>Cheek</code> を作り、<code>blush</code>（頬の赤らみ）と <code>pale</code>（青ざめた顔）という State を入れておきます。すると、どの表情のときにも、頬を赤くしたり青ざめさせたりできます。</p>
 <ol>
 <li>State Machine のウィンドウの左上の一覧で、<strong>New State Machine…</strong> を選びます。</li>
 <li>名前を入れて <strong>OK</strong> を押します。使えるのは、英字・数字・<code>_</code> です。</li>
 <li>グラフの空いた所を右クリックして、State を追加します。</li>
-<li>追加した State を選び、<strong>Selectable from menu</strong> を入れます。Expressions Menu から、その State を選べるようになります。</li>
+<li>追加した State を選び、<strong>Selectable from menu</strong> にチェックを入れます。Expressions Menu から、その State を選べるようになります。</li>
 </ol>
-<p>2 つの State Machine が、同じ Region を上書きしないようにしてください。上書きすると、<strong>Check</strong> が指摘します。</p>
+<p>2 つの State Machine で、同じ Region を上書きしないようにしてください。同じ Region を上書きしていると、<strong>Check</strong> で指摘が出ます。</p>
 <h2 id="画面ごとの説明">画面ごとの説明</h2>
-<p>画面の名前から、何をするものかを調べるための章です。</p>
+<p>画面に出ている項目の名前から、それが何をするものかを調べるための章です。</p>
 <h3 id="ftg-のウィンドウ">FTG のウィンドウ</h3>
-<p><code>Tools/Kmnk/Face Tracking Generator</code>。</p>
+<p>Unity のメニューバーの <strong>Tools</strong> → <strong>Kmnk</strong> → <strong>Face Tracking Generator</strong> で開きます。</p>
 <table>
 <thead>
 <tr>
@@ -838,11 +838,11 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 <tbody>
 <tr>
 <td>Settings file</td>
-<td>使う設定（<code>avatar.jsonc</code>）。最後に選んだものを、プロジェクトごとに覚えます。</td>
+<td>使う設定（<code>avatar.jsonc</code>）。最後に選んだものがプロジェクトごとに記憶され、次に開いたときも選ばれています。</td>
 </tr>
 <tr>
 <td>Avatar name</td>
-<td><strong>Create</strong> で作成される設定の名前。プロジェクトごとに覚えます。</td>
+<td><strong>Create</strong> で作成される設定の名前。最後に入れたものがプロジェクトごとに記憶されます。</td>
 </tr>
 <tr>
 <td>Manual</td>
@@ -850,15 +850,15 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 </tr>
 <tr>
 <td>Help</td>
-<td>説明を日本語・英語・非表示に切り替えます。</td>
+<td>画面の説明を、日本語・英語・非表示から選びます。</td>
 </tr>
 <tr>
 <td>Create</td>
-<td>入れた名前で、テンプレートから設定を作成します。<code>Assets/Kmnk/FaceTrackingGenerator/Settings/&lt;名前&gt;/</code> に、2 つのファイルができます。</td>
+<td><strong>Avatar name</strong> に入れた名前で、テンプレートから設定を作成します。<code>Assets/Kmnk/FaceTrackingGenerator/Settings/&lt;名前&gt;/</code> に、2 つのファイルが作成されます。</td>
 </tr>
 <tr>
 <td>Create from Folder…</td>
-<td><strong>Share</strong> で書き出したフォルダの表情の設定から、設定を作成します。</td>
+<td>設定エディタの <strong>Share</strong> で書き出したフォルダを選び、その中の表情の設定から、新しい設定を作成します。</td>
 </tr>
 <tr>
 <td>Open Settings Editor</td>
@@ -866,36 +866,36 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 </tr>
 <tr>
 <td>Check</td>
-<td>保存した設定と、生成された FX のコントローラーを確認します。</td>
+<td>保存した設定に問題が無いかを確認します。下の <strong>Generate</strong> で書き出した FX のコントローラーがあれば、それも確認します。</td>
 </tr>
 <tr>
 <td>Avatar in scene</td>
-<td>Settings Component を付けるアバター</td>
+<td>設定のコンポーネントを付けるアバター</td>
 </tr>
 <tr>
 <td>Add Settings Component</td>
-<td>アバターに Settings Component を付けます。</td>
+<td>アバターに設定のコンポーネントを付けます。</td>
 </tr>
 <tr>
 <td>Advanced: Generate files, Scenario check</td>
-<td>開くと、下の 2 つが出ます。</td>
+<td>開くと、次の Generate と Scenario check が出ます。</td>
 </tr>
 <tr>
 <td>Generate（Advanced）</td>
-<td>生成されたコントローラーと Prefab Variant を、<code>Assets/FaceTrackingGeneratorOutput/&lt;名前&gt;/</code> に書きます。アバターは書き換えません。</td>
+<td>生成されたコントローラーと Prefab Variant（アバターのプレハブをもとに作られる、別のプレハブ）を、<code>Assets/FaceTrackingGeneratorOutput/&lt;名前&gt;/</code> に書き出します。元のアバターは書き換えません。</td>
 </tr>
 <tr>
 <td>Scenario check (Play Mode)（Advanced）</td>
-<td>FTG を開発するときの確認に使う機能です。ふだんは使いません。</td>
+<td>FTG を開発するときの確認に使う機能です。普段は使いません。</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Scenario check</strong> は、<strong>scenario .txt</strong> にシナリオのファイルを選び、<strong>Run scenario on the generated prefab</strong> で顔を動かして記録します。</p>
+<p><strong>Scenario check</strong> では、<strong>scenario .txt</strong> でシナリオ（顔の動かし方を書いたファイル）を選び、<strong>Run scenario on the generated prefab</strong> を押します。シナリオのとおりに顔が動き、その結果が記録されます。</p>
 <h3 id="設定エディタ">設定エディタ</h3>
-<p><code>Tools/Kmnk/Face Tracking Settings Editor</code>（ウィンドウのタイトルは <strong>FT Settings Editor</strong>）。</p>
+<p>Unity のメニューバーの <strong>Tools</strong> → <strong>Kmnk</strong> → <strong>Face Tracking Settings Editor</strong> で開きます。ウィンドウのタイトルは <strong>FT Settings Editor</strong> です。</p>
 <ul>
-<li>上の行: <strong>Settings file</strong>・<strong>Reload</strong>・<strong>Save</strong>・<strong>Share</strong></li>
-<li>その下: <strong>Face view</strong> と <strong>State Machine</strong> のボタン</li>
+<li>一番上の行: <strong>Settings file</strong>・<strong>Reload</strong>・<strong>Save</strong>・<strong>Share</strong></li>
+<li>その下の行: <strong>Face view</strong> と <strong>State Machine</strong> のボタン</li>
 </ul>
 <table>
 <thead>
@@ -911,7 +911,7 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 </tr>
 <tr>
 <td>Discard</td>
-<td>変更を捨てます。保存していない変更があるときに別の設定を開くと、確認のウィンドウに出ます。</td>
+<td>保存していない変更を捨てます。変更を保存せずに別の設定を開こうとしたときの、確認のウィンドウに出るボタンです。</td>
 </tr>
 <tr>
 <td>Save</td>
@@ -919,7 +919,7 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 </tr>
 <tr>
 <td>Unsaved changes</td>
-<td>保存していない変更があるときに出ます（State Machine のウィンドウにも出ます）。</td>
+<td>保存していない変更があるときに出る表示です（State Machine のウィンドウにも出ます）。</td>
 </tr>
 <tr>
 <td>Share</td>
@@ -927,11 +927,11 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 </tr>
 <tr>
 <td>Resume</td>
-<td>VRChat SDK のビルドが失敗して止まったままのときに、ウィンドウを再開します。</td>
+<td>VRChat SDK のビルドが失敗した後、設定エディタが止まったままになったときに押すと、また操作できるようになります。</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Share</strong> は、アバターの設定を、書き出しも上書きもしません。保存していない変更があるときは選べません。先に <strong>Save</strong> を押します。</p>
+<p><strong>Share</strong> で書き出したり読み込んだりするのは、表情の設定だけです。アバターの設定は、書き出されず、読み込んでも上書きされません。保存していない変更があると <strong>Share</strong> は使えないので、先に <strong>Save</strong> を押します。</p>
 <h4 id="avatar-タブ">Avatar タブ</h4>
 <table>
 <thead>
@@ -943,31 +943,31 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 <tbody>
 <tr>
 <td>Prefab</td>
-<td>FT を付けるアバターのプレハブ（<code>.prefab</code> のファイル）。Hierarchy のアバターを入れると、元のプレハブが入ります。</td>
+<td>FT の設定を付けるアバターのプレハブ（<code>.prefab</code> のファイル）。Hierarchy にあるアバターを入れると、そのアバターの元になっているプレハブが入ります。</td>
 </tr>
 <tr>
 <td>Fill from Prefab</td>
-<td>プレハブから、設定を自動で埋めます（下の「Fill from Prefab が埋めるもの」）。</td>
+<td>プレハブの中身をもとに、設定を自動で埋めます（下の「Fill from Prefab で埋まるもの」）。</td>
 </tr>
 <tr>
 <td>Face mesh</td>
-<td>顔のメッシュ</td>
+<td>顔のメッシュ（顔の形のデータが入っている部品）</td>
 </tr>
 <tr>
 <td>Face movements</td>
-<td>Face movement の一覧の見出し。右に、シェイプキーを選んだ数と Not set の数が出ます。</td>
+<td>Face movement の一覧の見出し。右に、シェイプキーを選んだ数と <em>Not set</em> の数が出ます。</td>
 </tr>
 <tr>
 <td>Movement</td>
-<td>一覧の列。Face movement の名前</td>
+<td>一覧の列。Face movement の名前が出ます。</td>
 </tr>
 <tr>
 <td>Blendshape / Property</td>
-<td>一覧の列。当てるシェイプキーか、マテリアルのプロパティ</td>
+<td>一覧の列。使うシェイプキーか、マテリアルのプロパティを選びます。</td>
 </tr>
 <tr>
 <td>Menu</td>
-<td>FT と AFK のトグルを入れる Expressions Menu（下の「Menu に入らないとき」）</td>
+<td>FT と AFK のトグルを入れる Expressions Menu（下の「Expressions Menu にトグルが入らないとき」）</td>
 </tr>
 <tr>
 <td>FT toggle name / AFK toggle name</td>
@@ -975,7 +975,7 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 </tr>
 <tr>
 <td>Submenu name (optional)</td>
-<td>トグルと State Machine のサブメニューを入れる、サブメニューの名前。テンプレートの既定は <code>Face Tracking</code>。空にすると、Expressions Menu の直下に並び、元の項目と混ざります。</td>
+<td>トグルと State Machine のサブメニューをまとめて入れる、サブメニューの名前。テンプレートでは <code>Face Tracking</code> です。空にすると、トグルと State Machine のサブメニューが 1 つにまとまらず、元からある項目と一緒に Expressions Menu に並びます。</td>
 </tr>
 <tr>
 <td>AFK animation (optional)</td>
@@ -983,19 +983,19 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 </tr>
 <tr>
 <td>Not set</td>
-<td>シェイプキーを選んでいない Face movement</td>
+<td>シェイプキーをまだ選んでいない Face movement に出る表示</td>
 </tr>
 <tr>
 <td>(not in mesh) / (not in materials)</td>
-<td>選んだものが、アバターに見つからないときに赤く出ます。選び直してください。</td>
+<td>選んだシェイプキーやプロパティが、アバターに見つからないときに赤く出ます。選び直してください。</td>
 </tr>
 <tr>
 <td>行の下の「〜 で動く」</td>
-<td>その Face movement を動かすトラッキング値。State の間だけ動くものには「（Emotion が joy のとき）」のように State が付きます。</td>
+<td>その Face movement を動かすトラッキング値。決まった State の間だけ動くものには、「（Emotion が joy のとき）」のように、State の名前が付きます。</td>
 </tr>
 <tr>
 <td>行の下の「固定」</td>
-<td>State の Fixed face movements で出すもの</td>
+<td>State の <strong>Fixed face movements</strong> で使っている Face movement に付く表示</td>
 </tr>
 <tr>
 <td>Perfect Sync</td>
@@ -1003,58 +1003,58 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 </tr>
 <tr>
 <td>unused</td>
-<td>どの State も使わない Face movement に付く印</td>
+<td>どの State でも使っていない Face movement に付く印</td>
 </tr>
 <tr>
 <td>Scale</td>
-<td>一覧の列。このアバターで Face movement を動かす量の補正（0〜1）</td>
+<td>一覧の列。このアバターで Face movement を動かす量を、0〜1 で弱めます。</td>
 </tr>
 <tr>
 <td>+ Add Face Movement</td>
-<td>Face movement を追加します。小さなウィンドウ（<strong>New face movement</strong>）の <strong>Name</strong> に <code>Region.名前</code> を入れ、<strong>Add</strong> を押します。やめるときは <strong>Cancel</strong> です。</td>
+<td>Face movement を追加します。小さなウィンドウ（<strong>New face movement</strong>）の <strong>Name</strong> に <code>Region.名前</code> の形で名前を入れ、<strong>Add</strong> を押します。やめるときは <strong>Cancel</strong> を押します。</td>
 </tr>
 <tr>
 <td>ゴミ箱 / Del</td>
-<td>どの State も使わない Face movement を消します（ゴミ箱の絵を出せないときは Del と出ます）。</td>
+<td>どの State でも使っていない Face movement を消します（ゴミ箱の絵を表示できないときは Del と出ます）。</td>
 </tr>
 <tr>
 <td>Rename…</td>
-<td>Face movement の名前を、2 つの設定の両方で変えます。小さなウィンドウ（<strong>Rename face movement</strong>）の <strong>Rename</strong> で決めます。</td>
+<td>Face movement の名前を、表情の設定とアバターの設定の両方で変えます。小さなウィンドウ（<strong>Rename face movement</strong>）に新しい名前を入れ、<strong>Rename</strong> を押します。</td>
 </tr>
 <tr>
 <td>Layers</td>
-<td>アバターの元のレイヤーの一覧。上の欄で、見るコントローラー（<strong>FX</strong>・<strong>Gesture</strong>・<strong>Action</strong>）を選びます。</td>
+<td>アバターに元からあるレイヤーの一覧。どのコントローラー（<strong>FX</strong>・<strong>Gesture</strong>・<strong>Action</strong>）のレイヤーを見るかを、上の欄で選びます。</td>
 </tr>
 <tr>
 <td>Stop while FT</td>
-<td>FT の間、そのレイヤーが新しく表情を出し始めないようにします。</td>
+<td>FT が動いている間、そのレイヤーで新しい表情に切り替わらないようにします。</td>
 </tr>
 <tr>
 <td>Mute while FT</td>
-<td>FT の間、そのレイヤーを丸ごと止めます。FX だけにあります。</td>
+<td>FT が動いている間、そのレイヤーを丸ごと止めます。<strong>FX</strong> のレイヤーでだけ選べます。</td>
 </tr>
 <tr>
 <td>Remove</td>
-<td>FT の設定を作るときに、アバターからそのレイヤーを消します。元のコントローラーは変わりません。</td>
+<td>FT の設定をアバターに組み込むときに、そのレイヤーを取り除きます。元のコントローラーのファイルは変わりません。</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Prefab に入らないもの</strong>は、プレハブから外したアバターと、FBX などのモデルのファイルから置いたアバターです。</p>
-<p><strong>Fill from Prefab が埋めるもの</strong>:</p>
+<p><strong>Prefab の欄に入れられないアバター</strong>: プレハブとのつながりを外した（Unpack した）アバターと、FBX などのモデルのファイルを直接シーンに置いたアバターです。</p>
+<p><strong>Fill from Prefab で埋まるもの</strong>:</p>
 <ul>
-<li>顔のメッシュと Expressions Menu: 見つかれば、選んであっても入れ直します。</li>
-<li><em>Not set</em> の Face movement: 同じ名前のシェイプキーを入れます。</li>
-<li><em>Not set</em> のまばたき・口角・<code>joy</code> の目: 多くのアバターに共通の名前（<code>vrc.blink_left</code>・<code>まばたき</code>・<code>笑い</code> など）も探します。</li>
-<li>空いている AFK のアニメーションの枠: アバター自身の AFK のレイヤーのクリップを入れます。</li>
+<li>顔のメッシュと Expressions Menu: アバターから見つけたものを入れます。すでに別のものを選んでいても、入れ替わります。</li>
+<li><em>Not set</em> の Face movement: Face movement と同じ名前のシェイプキーを入れます。</li>
+<li><em>Not set</em> のまばたき・口角・<code>joy</code> の目: 多くのアバターで使われている名前（<code>vrc.blink_left</code>・<code>まばたき</code>・<code>笑い</code> など）のシェイプキーも探して入れます。</li>
+<li>空いている AFK のアニメーションの枠: アバターに元からある AFK のレイヤーのクリップを入れます。</li>
 </ul>
-<p><strong>Menu に入らないとき</strong>:</p>
+<p><strong>Expressions Menu にトグルが入らないとき</strong>:</p>
 <ul>
-<li><strong>Menu</strong> には、アバターの Expressions Menu か、そのサブメニューを選びます。空なら、一番上の階層に入ります。</li>
-<li>アバターに Expressions Menu が無いと、トグルと State Machine のサブメニューは入りません。<strong>Check</strong> が指摘します。</li>
-<li>メニューの項目がいっぱいのときも、入らないことがあります。Console に <code>notice: menu:</code> で始まる文が出ます。空きのあるサブメニューを選んでください。</li>
+<li><strong>Menu</strong> には、アバターの Expressions Menu か、そのサブメニューを選びます。空のままなら、トグルと State Machine のサブメニューは、Expressions Menu の一番上の階層に入ります。</li>
+<li>アバターに Expressions Menu が無いと、トグルと State Machine のサブメニューは入りません。このときは、<strong>Check</strong> で指摘が出ます。</li>
+<li>メニューの項目がいっぱいのときも、入らないことがあります。このときは、Unity の Console ウィンドウ（お知らせやエラーが出るウィンドウ）に <code>notice: menu:</code> で始まる文が出ます。空きのあるサブメニューを <strong>Menu</strong> で選んでください。</li>
 </ul>
-<p><strong>名前が変えられないとき</strong>: 表情の設定の行で使っている Face movement は、Region（最初の <code>.</code> の前）を変えられません。</p>
-<p><strong>Perfect Sync の印</strong>: neutral から外した動きには付きません。</p>
+<p><strong>Face movement の名前のうち、Region の部分を変えられないとき</strong>: neutral やほかの State の行で使っている Face movement では、Region の部分（最初の <code>.</code> より前）を変えられません。</p>
+<p><strong>Perfect Sync の印が付かないとき</strong>: neutral から外した動きには、印が付きません。</p>
 <h4 id="preview-タブ">Preview タブ</h4>
 <table>
 <thead>
@@ -1066,15 +1066,15 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 <tbody>
 <tr>
 <td>Avatar in scene</td>
-<td>顔を試すアバター。Hierarchy から入れます。</td>
+<td>顔を試すアバター。Hierarchy からドラッグして入れます。</td>
 </tr>
 <tr>
 <td>Start preview / Stop preview</td>
-<td>シーンのアバターで顔を試します。止めると元に戻ります。</td>
+<td>シーンにあるアバターで、顔を試します。止めると、アバターが元に戻ります。</td>
 </tr>
 <tr>
 <td>Device</td>
-<td>スライダーの下に値の幅を出す機器（<strong>None</strong> は出しません）。VR とデスクトップのどちらで動くかも決まります（「<a href="#%E6%A9%9F%E5%99%A8%E3%82%92%E5%88%87%E3%82%8A%E6%9B%BF%E3%81%88%E3%81%A6%E6%9B%B8%E3%81%8F">機器を切り替えて書く</a>」）。</td>
+<td>どの機器の値の範囲を、スライダーの下に出すかを選びます（<strong>None</strong> では出ません）。VR とデスクトップのどちらの設定で動くかも、ここで決まります（「<a href="#%E6%A9%9F%E5%99%A8%E3%82%92%E5%88%87%E3%82%8A%E6%9B%BF%E3%81%88%E3%81%A6%E8%A8%AD%E5%AE%9A%E3%81%99%E3%82%8B">機器を切り替えて設定する</a>」）。</td>
 </tr>
 <tr>
 <td>Menu</td>
@@ -1082,7 +1082,7 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 </tr>
 <tr>
 <td>Inputs</td>
-<td>トラッキング値のスライダーの見出し</td>
+<td>トラッキング値のスライダーが並ぶ部分の見出し</td>
 </tr>
 <tr>
 <td>Reset</td>
@@ -1090,31 +1090,31 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 </tr>
 <tr>
 <td>Try expressions</td>
-<td>崩れやすい表情に、スライダーを合わせます。</td>
+<td>スライダーをまとめて動かし、顔が崩れやすい表情を試します。</td>
 </tr>
 <tr>
 <td>重なり</td>
-<td>同じ所を動かす Face movement が重なった数</td>
+<td>顔の同じ所を動かしている Face movement の、重なりの数</td>
 </tr>
 <tr>
 <td>〜 を選び直す / 〜 を使わない</td>
-<td>重なりの警告のボタン。シェイプキーを選び直すか、割り当てを外します。</td>
+<td>重なりの警告に付いているボタン。その Face movement のシェイプキーを選び直すか、<em>Not set</em> に戻します。</td>
 </tr>
 <tr>
 <td>Weights</td>
-<td>各シェイプキーを何が動かしているかを出します。</td>
+<td>各シェイプキーが、何によってどのくらい動いているかの一覧</td>
 </tr>
 <tr>
 <td>Amount / Source</td>
-<td>Weights の列。動いている量と、動かしているもの（トラッキング値か、State の Fixed face movements）</td>
+<td>Weights の列。シェイプキーが動いている量と、動かしているもの（トラッキング値か、State の <strong>Fixed face movements</strong>）が出ます。</td>
 </tr>
 <tr>
 <td>Live input（Start / Stop）</td>
-<td>VRCFaceTracking の値でスライダーを動かします。<strong>Port</strong> は受けるポート</td>
+<td>VRCFaceTracking から届いた値でスライダーを動かします。<strong>Port</strong> には、値を受け取るポートの番号を入れます。</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Try expressions</strong> のボタンは、次のうち、表情の設定で使っている動きに合うものだけが出ます: <strong>ふつうの顔</strong>・<strong>笑って目を閉じる</strong>・<strong>口を開けて笑う</strong>・<strong>口を大きく開ける</strong>・<strong>目を見開く</strong>・<strong>横を見る</strong>。Help が日本語でないときは、英語の名前です。</p>
+<p><strong>Try expressions</strong> には、次のボタンのうち、表情の設定で使っている動きに合うものだけが出ます: <strong>ふつうの顔</strong>・<strong>笑って目を閉じる</strong>・<strong>口を開けて笑う</strong>・<strong>口を大きく開ける</strong>・<strong>目を見開く</strong>・<strong>横を見る</strong>。<strong>Help</strong> で日本語を選んでいないときは、ボタンの名前が英語で出ます。</p>
 <h4 id="devices-タブ">Devices タブ</h4>
 <table>
 <thead>
@@ -1126,32 +1126,32 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 <tbody>
 <tr>
 <td>Recordings</td>
-<td>記録の見出し。記録が無いときは、記録で何が分かるかが出ます。</td>
+<td>読み込んだ記録の一覧の見出し。記録が無いときは、記録を読み込むと何が分かるかの説明が出ます。</td>
 </tr>
 <tr>
 <td>Add VR recording / Add Desktop recording</td>
-<td>FT Measure の記録を <code>Measurements/</code> に写します。<strong>Save</strong> で設定に登録されます。</td>
+<td>FT Measure の記録を <code>Measurements/</code> フォルダにコピーします。<strong>Save</strong> を押すと、設定に登録されます。</td>
 </tr>
 <tr>
 <td>×</td>
-<td>記録を外します。</td>
+<td>記録を設定から外します。<strong>Save</strong> を押すと、<code>Measurements/</code> フォルダにコピーされたファイルも消えます。</td>
 </tr>
 <tr>
 <td>Recorded faces</td>
-<td>測った顔ごとの、トラッキング値の幅</td>
+<td>測ったときの表情ごとの、トラッキング値の範囲</td>
 </tr>
 <tr>
 <td>Face</td>
-<td>見る顔</td>
+<td>どの表情の値を見るかを選びます。</td>
 </tr>
 <tr>
 <td>VR / Desktop</td>
-<td>見る記録の機器。State Machine のウィンドウの Input と一緒に切り替わります。</td>
+<td>どちらの機器の記録を見るかを選びます。State Machine のウィンドウの <strong>Input</strong> も、一緒に切り替わります。</td>
 </tr>
 </tbody>
 </table>
 <h3 id="state-machine-のウィンドウ">State Machine のウィンドウ</h3>
-<p><code>Tools/Kmnk/Face Tracking State Machine</code>（ウィンドウのタイトルは <strong>FT State Machine</strong>）。</p>
+<p>Unity のメニューバーの <strong>Tools</strong> → <strong>Kmnk</strong> → <strong>Face Tracking State Machine</strong> で開きます。ウィンドウのタイトルは <strong>FT State Machine</strong> です。</p>
 <table>
 <thead>
 <tr>
@@ -1162,11 +1162,11 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 <tbody>
 <tr>
 <td>左上の一覧</td>
-<td>表示する State Machine を選びます。追加（<strong>New State Machine…</strong>）・名前の変更（<strong>Rename &quot;&lt;名前&gt;&quot;…</strong>）・削除（<strong>Delete &quot;&lt;名前&gt;&quot;…</strong>）もここです。</td>
+<td>表示する State Machine を選びます。State Machine の追加（<strong>New State Machine…</strong>）・名前の変更（<strong>Rename &quot;&lt;名前&gt;&quot;…</strong>）・削除（<strong>Delete &quot;&lt;名前&gt;&quot;…</strong>）も、この一覧から行います。</td>
 </tr>
 <tr>
 <td>New state machine / Rename state machine</td>
-<td>名前を入れる小さなウィンドウ。<strong>OK</strong> で決めます。</td>
+<td>State Machine の名前を入れる小さなウィンドウ。<strong>OK</strong> を押すと決まります。</td>
 </tr>
 <tr>
 <td>Save</td>
@@ -1178,15 +1178,15 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 </tr>
 <tr>
 <td>+ State Machine</td>
-<td>State Machine が 1 つも無いときに、State Machine を作成します。</td>
+<td>State Machine を作成します。State Machine が 1 つも無いときに出ます。</td>
 </tr>
 <tr>
 <td>+ State</td>
-<td>State を追加します。グラフの空いた所の右クリックの <strong>Create State</strong> でも追加できます。</td>
+<td>State を追加します。グラフの空いた所を右クリックして <strong>Create State</strong> を選んでも追加できます。</td>
 </tr>
 <tr>
 <td>Input</td>
-<td>書く機器（VR か Desktop）</td>
+<td>設定を変える機器（<strong>VR</strong> か <strong>Desktop</strong>）を選びます。</td>
 </tr>
 <tr>
 <td>Frame All</td>
@@ -1194,71 +1194,71 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 </tr>
 <tr>
 <td><strong>F</strong> キー</td>
-<td>選んだ State を中央に出します。何も選んでいなければ、全体を表示します。</td>
+<td>選んだ State を中央に表示します。State を選んでいなければ、全体を表示します。</td>
 </tr>
 <tr>
 <td>State</td>
-<td>選んだ State の名前。書き換えられます。最初の State には <strong>(default)</strong> と出ます。</td>
+<td>選んだ State の名前。ここで書き換えられます。最初の State には <strong>(default)</strong> と出ます。</td>
 </tr>
 <tr>
 <td>Selectable from menu</td>
-<td>Expressions Menu から選べる State にします。</td>
+<td>チェックを入れると、その State を Expressions Menu から選べるようになります。</td>
 </tr>
 <tr>
 <td>Stop visemes</td>
-<td>State の間、声に合わせて口を動かしません（リップシンクを止めます）。</td>
+<td>チェックを入れると、その State の間は、声に合わせた口の動き（リップシンク）が止まります。</td>
 </tr>
 <tr>
 <td>Regions</td>
-<td>State の Region ごとの設定の見出し</td>
+<td>State の、Region ごとの設定の見出し</td>
 </tr>
 <tr>
 <td>Neutral / Override / Off</td>
-<td>Region を neutral のまま・上書き・止める</td>
+<td>Region の動かし方。普段の顔（neutral）と同じに動かすか、この State の行で上書きするか、止めるかを選びます。</td>
 </tr>
 <tr>
 <td>+ Add Row</td>
-<td>上書きする Region に行を追加します。追加できるトラッキング値が無いときは <strong>(every key is written)</strong> と出ます。</td>
+<td><strong>Override</strong> にした Region に、行を追加します。追加できるトラッキング値が無いときは <strong>(every key is written)</strong> と出ます。</td>
 </tr>
 <tr>
 <td>Add Key・Remove Key</td>
-<td>トラッキング値を追加・削除します。最初の State で、Region の見出しを右クリックすると出ます。</td>
+<td>トラッキング値を追加・削除します。最初の State を選び、Region の見出しを右クリックすると出ます。</td>
 </tr>
 <tr>
 <td>Don't move</td>
-<td>その行のトラッキング値で何も動かしません。</td>
+<td>その行のトラッキング値では、何も動かさないようにします。</td>
 </tr>
 <tr>
 <td>Copy from / Copy</td>
-<td>写す元の State を選び、<strong>Copy</strong> で行を写します。</td>
+<td><strong>Copy from</strong> でコピー元の State を選び、<strong>Copy</strong> を押すと、その State の、同じ Region の行がコピーされます。選べるのは、その Region を <strong>Override</strong> にしている State です。</td>
 </tr>
 <tr>
 <td>Key / Movement / Curve</td>
-<td>行の列。トラッキング値の名前、動かす Face movement、Curve</td>
+<td>1 つの行に並ぶ欄。左から、トラッキング値の名前、動かす Face movement、Curve です。</td>
 </tr>
 <tr>
 <td>New face movement…</td>
-<td>Face movement を追加する小さなウィンドウを開きます。Movement の選択肢と、Fixed face movements の <strong>+ Add Face Movement</strong> のメニューにあります。</td>
+<td>Face movement を追加する小さなウィンドウを開きます。行の <strong>Movement</strong> の選択肢と、<strong>Fixed face movements</strong> の <strong>+ Add Face Movement</strong> のメニューにあります。</td>
 </tr>
 <tr>
 <td>Curve</td>
-<td>行の Curve（「<a href="#curve">Curve</a>」）</td>
+<td>トラッキング値に対して、Face movement をどのくらい動かすか（「<a href="#curve">Curve</a>」）</td>
 </tr>
 <tr>
 <td>Fixed face movements</td>
-<td>State の間ずっと出す Face movement（0〜100）</td>
+<td>State の間ずっと出しておく Face movement と、その量（0〜100）</td>
 </tr>
 <tr>
 <td>Make Transition / Set as Default / Delete State</td>
-<td>State の右クリックのメニュー</td>
+<td>State を右クリックすると出るメニュー。順に、Transition を追加する、最初の State にする、State を消すための項目です。</td>
 </tr>
 <tr>
 <td>Duration</td>
-<td>選んだ Transition の移り変わりの秒数</td>
+<td>選んだ Transition で、State が切り替わるのにかかる秒数</td>
 </tr>
 <tr>
 <td>Transition</td>
-<td>選んだ Transition（どこからどこへ）</td>
+<td>選んだ Transition が、どの State からどの State への切り替えかを表示します。</td>
 </tr>
 <tr>
 <td>Conditions</td>
@@ -1270,7 +1270,7 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 </tr>
 <tr>
 <td>Face tracking cost</td>
-<td>この設定から生成されるものの数と、パフォーマンスランク。State を選ぶと、右側の一番下に出ます。</td>
+<td>この設定から生成されるもの（下の表の 3 つ）の数と、パフォーマンスランク。State を選ぶと、右側の一番下に出ます。</td>
 </tr>
 <tr>
 <td>Open Settings Editor</td>
@@ -1278,7 +1278,7 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 </tr>
 </tbody>
 </table>
-<p><strong>Face tracking cost</strong> の数の上限です。</p>
+<p><strong>Face tracking cost</strong> に出る数の上限は、次のとおりです。</p>
 <table>
 <thead>
 <tr>
@@ -1297,12 +1297,12 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 </tr>
 <tr>
 <td>Face Tracking Operations</td>
-<td>2000（超えると、<a href="#excellent-%E3%81%A7%E3%81%AA%E3%81%8F%E3%81%AA%E3%82%8B">Excellent</a> でなくなります）</td>
+<td>2000（超えると、パフォーマンスランクが <a href="#excellent-%E3%81%A7%E3%81%AA%E3%81%8F%E3%81%AA%E3%82%8B">Excellent</a> から下がります）</td>
 </tr>
 </tbody>
 </table>
 <h3 id="face-view">Face view</h3>
-<p><code>Tools/Kmnk/Face Tracking Face View</code>（ウィンドウのタイトルは <strong>FT Face View</strong>）。プレハブの顔を、シーンとは別に表示します。</p>
+<p>Unity のメニューバーの <strong>Tools</strong> → <strong>Kmnk</strong> → <strong>Face Tracking Face View</strong> か、設定エディタの <strong>Face view</strong> のボタンで開きます。ウィンドウのタイトルは <strong>FT Face View</strong> です。プレハブの顔が、シーンとは別に表示されます。</p>
 <table>
 <thead>
 <tr>
@@ -1312,12 +1312,12 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 </thead>
 <tbody>
 <tr>
-<td>シェイプキーの一覧でマウスを動かしている間</td>
-<td>指しているシェイプキーを 100 にした顔</td>
+<td>シェイプキーの一覧でマウスを重ねている間</td>
+<td>そのシェイプキーを 100 にした顔</td>
 </tr>
 <tr>
-<td>Preview の間</td>
-<td>Preview の顔</td>
+<td>Preview を動かしている間</td>
+<td>Preview で動かしている顔</td>
 </tr>
 <tr>
 <td>State を選んだとき</td>
@@ -1349,7 +1349,7 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 </tbody>
 </table>
 <h3 id="settings-component">Settings Component</h3>
-<p>アバターに付くコンポーネントです。Inspector では <strong>Face Tracking Generator Settings</strong> と出ます。そこに、使う設定のファイルが出て、設定エディタで開けます。右上の <strong>?</strong> は、このマニュアルの GitHub のページを開きます。</p>
+<p><strong>Add Settings Component</strong> でアバターに付く、設定のコンポーネントです。Inspector には <strong>Face Tracking Generator Settings</strong> という名前で出ます。使っている設定のファイルが表示され、ここから設定エディタで開くこともできます。右上の <strong>?</strong> を押すと、このマニュアルの GitHub のページが開きます。</p>
 <h2 id="用語集">用語集</h2>
 <table>
 <thead>
@@ -1365,27 +1365,27 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 </tr>
 <tr>
 <td>Face movement</td>
-<td>表情の設定の中の動きの名前。<code>eye.eyeBlinkLeft</code> のように「Region.名前」。アバターの設定で、シェイプキーに当てます。</td>
+<td>表情の設定で使う、顔の動き 1 つずつの名前。<code>eye.eyeBlinkLeft</code> のように「Region.名前」の形で付けます。どのシェイプキーを使うかは、アバターの設定で選びます。</td>
 </tr>
 <tr>
 <td>Region</td>
-<td>目（eye）・口（lip）など、State が上書きする単位</td>
+<td>目（eye）・唇（lip）など、顔を分けた部分。State では、この単位で動き方を上書きできます。</td>
 </tr>
 <tr>
 <td>neutral</td>
-<td>最初の State。ほかの State に入っていないときの、Region ごとの動き</td>
+<td>最初の State。ほかの State に入っていないときの、普段の顔です。</td>
 </tr>
 <tr>
 <td>State</td>
-<td><code>joy</code> などの、顔の切り替え先。Region の上書きと、Fixed face movements を持ちます。</td>
+<td><code>joy</code> などの、切り替えて使う顔の状態。Region の上書きと、<strong>Fixed face movements</strong> を設定できます。</td>
 </tr>
 <tr>
 <td>State Machine</td>
-<td>State と Transition のまとまり。複数並べられます。</td>
+<td>State と Transition をまとめたもの。複数作って、同時に使えます。</td>
 </tr>
 <tr>
 <td>Transition</td>
-<td>State から State への切り替え。トラッキング値の条件を持ちます。</td>
+<td>State から別の State への切り替え。どのトラッキング値がいくつになったら切り替えるかの条件を設定します。</td>
 </tr>
 <tr>
 <td>しきい値</td>
@@ -1393,27 +1393,27 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 </tr>
 <tr>
 <td>Curve</td>
-<td>トラッキング値に対する、Face movement を動かす量の曲線。一番高い所が最大の量（0〜1）</td>
+<td>トラッキング値に対して、Face movement をどのくらい動かすかを決める曲線。一番高い所が、動かす最大の量（0〜1）になります。</td>
 </tr>
 <tr>
 <td>Scale</td>
-<td>アバターごとの、Face movement を動かす量の補正</td>
+<td>Face movement を動かす量を、アバターごとに弱めるための値</td>
 </tr>
 <tr>
 <td>Blendshapes Set</td>
-<td>VRChat のネイティブ FT の、シェイプキーの組。FTG は Region と State ごとに生成します。</td>
+<td>VRChat が標準で備えている FT の機能で使う、シェイプキーの組。FTG では、Region と State ごとに生成されます。</td>
 </tr>
 <tr>
 <td>Forward to Animator</td>
-<td>トラッキング値を Animator のパラメータに渡す VRChat の機能。FTG は Transition の条件に使うトラッキング値だけを渡します。</td>
+<td>トラッキング値を Animator のパラメータに渡す VRChat の機能。FTG では、Transition の条件に使うトラッキング値だけを渡します。</td>
 </tr>
 <tr>
 <td>Forwarded Parameters</td>
-<td>Forward to Animator で渡すパラメータの数。10 を超えると Excellent でなくなります。</td>
+<td>Forward to Animator で渡すパラメータの数。10 を超えると、パフォーマンスランクが Excellent から下がります。</td>
 </tr>
 <tr>
 <td>Excellent</td>
-<td>VRChat のパフォーマンスランク（アバターの重さの評価）の一番良いランク</td>
+<td>VRChat のパフォーマンスランク（アバターの重さの評価）で、一番良いランク</td>
 </tr>
 <tr>
 <td>シェイプキー</td>
@@ -1425,19 +1425,19 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 </tr>
 <tr>
 <td>Hierarchy</td>
-<td>シーンに置いたものの一覧を出す、Unity のウィンドウ</td>
+<td>シーンに置いたものの一覧が出る、Unity のウィンドウ</td>
 </tr>
 <tr>
 <td>Project</td>
-<td>プロジェクトのファイルの一覧を出す、Unity のウィンドウ</td>
+<td>プロジェクトのファイルの一覧が出る、Unity のウィンドウ</td>
 </tr>
 <tr>
 <td>Inspector</td>
-<td>選んだものの中身を出す、Unity のウィンドウ</td>
+<td>選んだものの中身が出る、Unity のウィンドウ</td>
 </tr>
 <tr>
 <td>Expressions Menu</td>
-<td>VRChat でアバターを着たときに開くメニュー</td>
+<td>VRChat の中で、使っているアバターの表情や機能を切り替えるメニュー</td>
 </tr>
 </tbody>
 </table>
@@ -1446,24 +1446,24 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 <li>Unity 2022.3（VRChat の推奨バージョン）</li>
 <li>VRChat SDK - Avatars 3.10.6 以上</li>
 <li>NDMF 1.14.7 以上 2.0.0 未満（FTG と一緒に入ります）</li>
-<li>PC 版の VRChat。Android（Quest）版の VRChat では確認していません。</li>
+<li>PC 版の VRChat（Android（Quest）版の VRChat で動くかどうかは、確認していません）</li>
 </ul>
-<p>顔の動きを読む機器:</p>
+<p>顔の動きを読み取る機器:</p>
 <ul>
-<li>デスクトップで使うとき: Web カメラ。VRChat の Selfie Expression で顔の動きを読みます（VRC+ は要りません）。</li>
-<li>VR で使うとき: FT の機器と VRCFaceTracking。Steam 版の 2026-11-02 の更新「Avalonia Update」以降が要ります。Steam 版は自動で更新されます。</li>
+<li>デスクトップで使うとき: Web カメラ。VRChat の Selfie Expression で顔の動きを読み取ります（VRChat の有料プラン VRC+ に入っていなくても使えます）。</li>
+<li>VR で使うとき: VR 用の FT の機器と VRCFaceTracking。VRCFaceTracking は、Steam 版の 2026-11-02 の更新「Avalonia Update」以降のバージョンが必要です。Steam 版は自動で更新されます。</li>
 </ul>
 <h2 id="入れ方">入れ方</h2>
-<p>FTG は VPM のパッケージです。VCC か ALCOM で入れます。VCC で押す所は「<a href="#1-ftg-%E3%82%92%E5%85%A5%E3%82%8C%E3%82%8B">1. FTG を入れる</a>」にあります。</p>
+<p>FTG は、VRChat 用のパッケージの形式（VPM）で配布しているので、VCC か ALCOM で入れます。VCC の画面での操作は、「<a href="#1-ftg-%E3%82%92%E5%85%A5%E3%82%8C%E3%82%8B">1. FTG を入れる</a>」で画像を付けて説明しています。</p>
 <ol>
 <li>NDMF のリポジトリを追加します: <code>https://vpm.nadena.dev/vpm.json</code></li>
 <li>FTG のリポジトリを追加します: <code>https://kmnk.github.io/vpm-repos/index.json</code></li>
 <li>Unity でプロジェクトを閉じます。</li>
 <li>パッケージの一覧で <strong>Face Tracking Generator</strong> を追加します。</li>
-<li>Unity でプロジェクトを開き、メニューバーの <code>Tools/Kmnk/Face Tracking Generator</code> を開きます。</li>
+<li>Unity でプロジェクトを開き、メニューバーの <strong>Tools</strong> → <strong>Kmnk</strong> → <strong>Face Tracking Generator</strong> を押します。</li>
 </ol>
 <p><img src="images/generator-window.png" alt="FTG のウィンドウ"></p>
-<p>NDMF のリポジトリは Modular Avatar も配っていますが、FTG に要るのは NDMF だけです。Modular Avatar が入ったプロジェクトでも使えます。</p>
+<p>NDMF のリポジトリを追加すると、Modular Avatar（アバターを改変するための別のツール）もパッケージの一覧に出ますが、FTG に必要なのは NDMF だけです。Modular Avatar が入っているプロジェクトでも、FTG は使えます。</p>
 <p>リポジトリを追加できないときは、「<a href="#%E4%BB%98%E9%8C%B2-zip-%E3%81%8B%E3%82%89%E5%85%A5%E3%82%8C%E3%82%8B">付録: zip から入れる</a>」を見てください。</p>
 <h2 id="更新と削除">更新と削除</h2>
 <h3 id="更新のしかた">更新のしかた</h3>
@@ -1472,33 +1472,33 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 <li>VCC か ALCOM のパッケージの一覧で、新しいバージョンを選びます。</li>
 </ol>
 <p><strong>Create</strong> で作成された設定（<code>Assets/Kmnk/FaceTrackingGenerator/Settings/</code>）は、更新しても残ります。</p>
-<p><code>Packages/dev.kmnk.face-tracking-generator/</code> の中に、自分のファイルを置かないでください。更新で消えます。</p>
+<p><code>Packages/dev.kmnk.face-tracking-generator/</code> の中には、自分のファイルを置かないでください。更新すると消えます。</p>
 <h3 id="消し方">消し方</h3>
 <ol>
 <li>Hierarchy でアバターを選びます。</li>
 <li>Inspector の <strong>Face Tracking Generator Settings</strong> の名前を右クリックして、<strong>Remove Component</strong> を選びます。</li>
 <li>Unity でプロジェクトを閉じます。</li>
 <li>パッケージの一覧から Face Tracking Generator を外します。</li>
-<li>要らなければ、次のフォルダを消します。
+<li>次のフォルダも、要らなければ消します。
 <ul>
 <li><code>Assets/FaceTrackingGeneratorOutput/</code>: 生成されたもの</li>
-<li><code>Assets/Kmnk/FaceTrackingGenerator/Settings/</code>: 作った設定</li>
+<li><code>Assets/Kmnk/FaceTrackingGenerator/Settings/</code>: 自分で作った設定</li>
 </ul>
 </li>
 </ol>
 <h2 id="困ったとき">困ったとき</h2>
 <h3 id="顔が動かない">顔が動かない</h3>
-<p>「はじめての FT」の後に動かないときは、上から順に見てください。</p>
+<p>「はじめての FT」の手順を終えてもアバターの顔が動かないときは、次のことを上から順に確認してください。</p>
 <ol>
-<li>着ているアバターが、<strong>SDK Test Avatars</strong> にあるものか。前にアップロードしたアバターは、アップロードし直すまで変わりません。</li>
-<li>Expressions Menu の <strong>Face Tracking</strong> で、FT がオンになっているか。</li>
-<li>デスクトップで試すとき: Main Menu の <strong>Settings</strong> の <strong>Tracking &amp; IK</strong> で、<strong>Enable Selfie Expression</strong> がオンか。使う Web カメラが選ばれているか。</li>
-<li>VR の機器で試すとき: VRCFaceTracking が動いているか。</li>
-<li>Unity のアバターの Inspector に、<strong>Face Tracking Generator Settings</strong> が付いているか。無ければ「<a href="#6-%E3%82%A2%E3%83%90%E3%82%BF%E3%83%BC%E3%81%AB%E4%BB%98%E3%81%91%E3%82%8B">6. アバターに付ける</a>」に戻ります。</li>
-<li>設定エディタの Avatar タブで、まばたきと口の開きが <em>Not set</em> のままになっていないか。<strong>Save</strong> を押したか。<em>Not set</em> なら「<a href="#4-%E3%81%BE%E3%81%B0%E3%81%9F%E3%81%8D%E3%81%A8%E5%8F%A3%E3%81%AE%E9%96%8B%E3%81%8D%E3%82%92%E7%A2%BA%E3%81%8B%E3%82%81%E3%82%8B">4. まばたきと口の開きを確かめる</a>」に戻ります。</li>
+<li>着ているアバターは、<strong>SDK Test Avatars</strong> にあるものですか。前にアップロードしたアバターは、アップロードし直すまで変わりません。</li>
+<li>Expressions Menu の <strong>Face Tracking</strong> で、FT がオンになっていますか。</li>
+<li>デスクトップで試すとき: Main Menu の <strong>Settings</strong> の <strong>Tracking &amp; IK</strong> で、<strong>Enable Selfie Expression</strong> がオンになっていて、使う Web カメラが選ばれていますか。</li>
+<li>VR 用の FT の機器で試すとき: VRCFaceTracking は起動していますか。</li>
+<li>Unity の Hierarchy でアバターを選ぶと、Inspector に <strong>Face Tracking Generator Settings</strong> が出ますか。出なければ「<a href="#6-%E3%82%A2%E3%83%90%E3%82%BF%E3%83%BC%E3%81%AB%E8%A8%AD%E5%AE%9A%E3%82%92%E4%BB%98%E3%81%91%E3%82%8B">6. アバターに設定を付ける</a>」に戻ります。</li>
+<li>設定エディタの Avatar タブで、まばたきと口の開きのシェイプキーを選び、<strong>Save</strong> を押しましたか。<em>Not set</em> のままなら「<a href="#4-%E3%81%BE%E3%81%B0%E3%81%9F%E3%81%8D%E3%81%A8%E5%8F%A3%E3%81%AE%E9%96%8B%E3%81%8D%E3%82%92%E7%A2%BA%E3%81%8B%E3%82%81%E3%82%8B">4. まばたきと口の開きを確かめる</a>」に戻ります。</li>
 </ol>
-<p>Unity で直したときは、もう一度 <strong>Build &amp; Test</strong> を押し、アバターに着替え直します。VRChat に FT の入力が無い間は、アバターの元の表情に戻ります。</p>
-<p>それでも動かないときは、当てはまるものを見てください。</p>
+<p>Unity で設定を直したときは、もう一度 <strong>Build &amp; Test</strong> を押し、作り直したアバターに着替えます。なお、カメラや機器から顔の動きが VRChat に届いていない間は、アバターは FT を使っていないときの表情に戻ります。</p>
+<p>それでも動かないときは、次の表から当てはまるものを探してください。</p>
 <table>
 <thead>
 <tr>
@@ -1509,37 +1509,37 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 <tbody>
 <tr>
 <td>笑ったときなどに、目が閉じなくなる</td>
-<td>設定エディタの Avatar タブで、<code>eye.joy</code>・<code>eye.angry</code>・<code>eye.sad</code> の <code>eyeBlinkLeft</code>・<code>eyeBlinkRight</code> が <em>Not set</em> になっていないか見ます。なっていれば <strong>Fill from Prefab</strong> を押し、<strong>Save</strong> を押します。</td>
+<td>設定エディタの Avatar タブで、<code>eye.joy</code>・<code>eye.angry</code>・<code>eye.sad</code> の <code>eyeBlinkLeft</code>・<code>eyeBlinkRight</code> に、<em>Not set</em> の行が無いかを確認します。あれば <strong>Fill from Prefab</strong> を押し、続けて <strong>Save</strong> を押します。</td>
 </tr>
 <tr>
 <td>口だけが動かない</td>
-<td>声を出している間は、口は FT ではなく、声に合わせて動きます。マイクに音が入っていないかも見てください。</td>
+<td>声を出している間は、アバターの口は、自分の口の形ではなく声に合わせて動きます。声を出していないのに口が動かないときは、マイクに周りの音が入っていないかを確認してください。</td>
 </tr>
 <tr>
-<td>VR の機器で使う VRCFaceTracking が古い</td>
-<td>Steam 版の 2026-11-02 の更新「Avalonia Update」より前のものは、値の送り方が違い、FTG は読めません。VRCFaceTracking を更新してください。</td>
+<td>VR 用の機器で使う VRCFaceTracking が古い</td>
+<td>Steam 版の 2026-11-02 の更新「Avalonia Update」より前のバージョンは、値の送り方が違うので、FTG の設定では顔が動きません。VRCFaceTracking を更新してください。</td>
 </tr>
 <tr>
-<td>アバターに、別の FT の設定が既にある（<strong>Check</strong> が指摘します）</td>
-<td>Avatar Descriptor の Face Tracking に値があると、FTG はその値を残し、FTG の値を書きません。FTG の値にするには、下の手順で上書きします。</td>
+<td>アバターに、別の FT の設定が既にある（<strong>Check</strong> で指摘が出ます）</td>
+<td>Avatar Descriptor の Face Tracking に既に設定があると、FTG はその設定を残し、自分の設定を書き込みません。FTG の設定を使うには、下の手順で上書きします。</td>
 </tr>
 </tbody>
 </table>
-<p>別の FT の設定を FTG の値で上書きする手順:</p>
+<p>別の FT の設定を、FTG の設定で上書きする手順:</p>
 <ol>
-<li>アバターのプロジェクトのフォルダの中の <code>Assets/Kmnk/FaceTrackingGenerator/Settings/&lt;名前&gt;/avatar.jsonc</code> を、メモ帳などで開きます。</li>
+<li>アバターのプロジェクトのフォルダにある <code>Assets/Kmnk/FaceTrackingGenerator/Settings/&lt;名前&gt;/avatar.jsonc</code> を、メモ帳などで開きます。</li>
 <li><code>&quot;overwriteFaceTracking&quot;: false</code> の <code>false</code> を、<code>true</code> に書き換えて保存します。</li>
 <li>設定エディタの <strong>Reload</strong> を押します。</li>
 </ol>
 <h3 id="笑って目を閉じても形が変わらない">笑って目を閉じても形が変わらない</h3>
 <ol>
-<li>設定エディタの Avatar タブで、<code>eye.joy.eyeBlinkLeft</code>・<code>eye.joy.eyeBlinkRight</code> の右の欄を見ます。ふだんのまばたきと同じものが入っていれば、<code>^ ^</code> の形のものに選び直し、<strong>Save</strong> を押します。</li>
-<li>Preview タブの「笑って目を閉じる」で、<code>^ ^</code> の形になるか見ます。</li>
-<li>Preview ではなるのに VRChat でならないときは、「<a href="#state-%E3%81%AB%E5%85%A5%E3%82%8A%E3%81%AB%E3%81%8F%E3%81%84%E3%81%A8%E3%81%8D">State に入りにくいとき</a>」のとおりに値を下げます。笑ったときの値が、<code>joy</code> に入る値まで届いていないことがあります。</li>
+<li>設定エディタの Avatar タブで、<code>eye.joy.eyeBlinkLeft</code>・<code>eye.joy.eyeBlinkRight</code> の右の欄を見ます。普段のまばたきと同じシェイプキーが入っていれば、<code>^ ^</code> の形のものに選び直し、<strong>Save</strong> を押します。</li>
+<li>Preview タブで <strong>Start preview</strong> を押してから「笑って目を閉じる」を押し、目が <code>^ ^</code> の形になるかを確認します。</li>
+<li>Preview では <code>^ ^</code> の形になるのに、VRChat の中では普段のまばたきになるときは、笑ったときの口角のトラッキング値が、<code>joy</code> に入る条件に届いていない可能性があります。「<a href="#state-%E3%81%AB%E5%85%A5%E3%82%8A%E3%81%AB%E3%81%8F%E3%81%84%E3%81%A8%E3%81%8D">State に入りにくいとき</a>」の手順で、条件の値を下げます。</li>
 </ol>
-<p>アバターに <code>^ ^</code> の形のシェイプキーが無ければ、形は変わりません。</p>
+<p>アバターに <code>^ ^</code> の形のシェイプキーが無ければ、笑って目を閉じても、普段のまばたきと同じ形になります。</p>
 <h3 id="check-で指摘が出た">Check で指摘が出た</h3>
-<p>指摘には、英語で出るものと、そのままにしてよいものがあります。</p>
+<p>指摘の文には、英語で出るものもあります。また、直さなくてよい指摘もあります。</p>
 <table>
 <thead>
 <tr>
@@ -1550,11 +1550,11 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 <tbody>
 <tr>
 <td><code>layer 'Left Hand' is not in FX</code>（<code>Right Hand</code> も同じ）</td>
-<td>そのままで FT は作られます。次の手順へ進んでかまいません。</td>
+<td>直さなくても、FT の設定はアバターに組み込まれます。そのまま次の手順へ進んでください。</td>
 </tr>
 <tr>
 <td><code>left/right:</code> で始まり <code>has no right side</code> で終わる</td>
-<td>左だけシェイプキーを選んでいます。右の行にも選びます。</td>
+<td>左の行にだけシェイプキーが入っています。右の行でもシェイプキーを選びます。</td>
 </tr>
 <tr>
 <td>Face Tracking に、既に設定があります。</td>
@@ -1562,14 +1562,14 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 </tr>
 </tbody>
 </table>
-<p>設定エディタで直したときは、<strong>Save</strong> を押してから、もう一度 <strong>Check</strong> を押します。</p>
+<p>設定エディタで直した後は、<strong>Save</strong> を押してから、もう一度 <strong>Check</strong> を押します。</p>
 <p><code>Left Hand</code> の指摘を消したいときは、設定エディタの Avatar タブの <strong>Layers</strong> で、その行の <strong>Stop while FT</strong> のチェックを外します。</p>
-<p>表に無い指摘が出たときは、指摘の文にある名前（<code>eye.eyeBlinkLeft</code> など）の行を、設定エディタで見直してください。分からなければ、「<a href="#%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B">問い合わせ</a>」から指摘の文を添えて知らせてください。</p>
+<p>表に無い指摘が出たときは、指摘の文に出ている名前（<code>eye.eyeBlinkLeft</code> など）の行を、設定エディタで見直してください。それでも分からなければ、指摘の文を添えて、「<a href="#%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B">問い合わせ</a>」の連絡先に知らせてください。</p>
 <h3 id="まばたきが重なる">まばたきが重なる</h3>
-<p>アバターの元のレイヤーに、ずっとまばたきさせるレイヤーがあると、FT のまぶたの上に重なります。Avatar タブの <strong>Layers</strong> で、そのレイヤーを <strong>Mute while FT</strong> にして、<strong>Save</strong> を押してください。</p>
-<p>neutral がまぶたを動かす（<code>EyeClosedLeft</code> か <code>EyeClosedRight</code> を使う）ときは、Avatar Descriptor の Eye Look のまばたきは重なりません。Eyelids Type が、自動で Face Tracking になります。</p>
+<p>アバターに、自動でまばたきさせるレイヤーが元から入っていると、自分の目に合わせて動くまぶたに、そのレイヤーのまばたきが重なります。設定エディタの Avatar タブの <strong>Layers</strong> で、そのレイヤーの <strong>Mute while FT</strong> にチェックを入れ、<strong>Save</strong> を押してください。</p>
+<p>neutral で <code>EyeClosedLeft</code> か <code>EyeClosedRight</code> を使っていれば、Avatar Descriptor の Eye Look で設定したまばたきは重なりません。Eye Look の Eyelids Type が、自動で Face Tracking に変わるためです。</p>
 <h3 id="excellent-でなくなる">Excellent でなくなる</h3>
-<p>Excellent は、VRChat のパフォーマンスランク（アバターの重さの評価）の一番良いランクです。Excellent でなくても FT は動きます。</p>
+<p>Excellent は、VRChat のパフォーマンスランク（アバターの重さの評価）で、一番良いランクです。Excellent でなくなっても、FT は動きます。</p>
 <table>
 <thead>
 <tr>
@@ -1579,60 +1579,60 @@ blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4p
 </thead>
 <tbody>
 <tr>
-<td>Transition の条件に使うトラッキング値が 10 を超えた（<a href="#%E7%94%A8%E8%AA%9E%E9%9B%86">Forwarded Parameters</a>）</td>
+<td>Transition の条件に使うトラッキング値の数が 10 を超えた（<a href="#%E7%94%A8%E8%AA%9E%E9%9B%86">Forwarded Parameters</a>）</td>
 <td>条件に使うトラッキング値の種類を減らします。</td>
 </tr>
 <tr>
 <td>VR とデスクトップで Curve を分けた</td>
-<td><strong>Face tracking cost</strong> の数を見ます。</td>
+<td>State Machine のウィンドウの <strong>Face tracking cost</strong> を見て、Face Tracking Operations が 2000 を超えていれば、機器で分けたすべての行の Curve を、VR とデスクトップで同じ形に戻します。</td>
 </tr>
 </tbody>
 </table>
-<p>1 つの行でも Curve を機器で分けると、Blendshapes Set の数が 2 倍になり、Face Tracking Operations も増えます。</p>
+<p>Curve を機器で分けた行が 1 つでもあると、Blendshapes Set の数が 2 倍になり、Face Tracking Operations も増えます。</p>
 <h3 id="目線が動かない">目線が動かない</h3>
-<p>目のボーンで目線を動かすアバターでは、設定を書き換えます。</p>
+<p>目線を目のボーン（目を回すための骨組み）で動かすアバターでは、FT で目線が動かないことがあります。次の手順で設定を書き換えてください。</p>
 <ol>
-<li>アバターのプロジェクトのフォルダの中の <code>Assets/Kmnk/FaceTrackingGenerator/Settings/&lt;名前&gt;/avatar.jsonc</code> を、メモ帳などで開きます。</li>
+<li>アバターのプロジェクトのフォルダにある <code>Assets/Kmnk/FaceTrackingGenerator/Settings/&lt;名前&gt;/avatar.jsonc</code> を、メモ帳などで開きます。</li>
 <li><code>&quot;eyeGazeMode&quot;</code> の <code>&quot;FaceTracking&quot;</code> を、次のどちらかに書き換えて保存します。
 <ul>
-<li><code>&quot;Both&quot;</code>: シェイプキーとボーンの両方で動かす</li>
-<li><code>&quot;BoneRotation&quot;</code>: ボーンだけで動かす</li>
+<li><code>&quot;Both&quot;</code>: シェイプキーとボーンの両方で目線を動かします。</li>
+<li><code>&quot;BoneRotation&quot;</code>: ボーンだけで目線を動かします。</li>
 </ul>
 </li>
 <li>設定エディタの <strong>Reload</strong> を押します。</li>
 </ol>
 <h3 id="ウィンドウが止まったまま">ウィンドウが止まったまま</h3>
-<p>VRChat SDK がビルドしている間、設定エディタ・Face view・State Machine のウィンドウは止まります。ビルドが失敗して止まったままのときは <strong>Resume</strong> を押してください。</p>
-<h3 id="ndmf-の-manual-bake-で-ft-が無い">NDMF の Manual Bake で FT が無い</h3>
-<p>NDMF の Manual Bake では、FTG はエラーで止まり、FT の設定が作成されません。Play Mode かアップロードで確認してください。</p>
+<p>VRChat SDK がビルドしている間は、設定エディタ・Face view・State Machine のウィンドウが止まります。ビルドが失敗した後も止まったままのときは、<strong>Resume</strong> を押してください。</p>
+<h3 id="ndmf-の-manual-bake-で-ft-の設定が組み込まれない">NDMF の Manual Bake で FT の設定が組み込まれない</h3>
+<p>NDMF の Manual Bake（アップロードせずに、変換後のアバターを Unity の中に作る機能）を使うと、FTG はエラーで止まり、FT の設定が組み込まれません。Play Mode かアップロードで確認してください。</p>
 <h3 id="live-input-の後に-vrchat-で顔が動かない">Live input の後に VRChat で顔が動かない</h3>
-<p>Live input のために VRCFaceTracking の Send Port を変えたときは、VRChat を起動する前に戻してください。</p>
+<p>Live input を使うために VRCFaceTracking の <strong>Send Port</strong> を変えたときは、元の値に戻してから VRChat を起動してください。</p>
 <h2 id="問い合わせとライセンス">問い合わせとライセンス</h2>
 <h3 id="問い合わせ">問い合わせ</h3>
-<p>不具合の報告と問い合わせは、BOOTH のメッセージか、GitHub の Issues（<a href="https://github.com/kmnk/VRChat_FaceTrackingGenerator/issues">https://github.com/kmnk/VRChat_FaceTrackingGenerator/issues</a> ）で受けます。返事ができないこともあります。</p>
-<p>次のことには対応しません。</p>
+<p>不具合の報告と問い合わせは、BOOTH のメッセージか、GitHub の Issues（<a href="https://github.com/kmnk/VRChat_FaceTrackingGenerator/issues">https://github.com/kmnk/VRChat_FaceTrackingGenerator/issues</a> ）で受け付けています。返事ができないこともあります。</p>
+<p>次のことには対応していません。</p>
 <ul>
-<li>アバターごとの設定を作ること</li>
-<li>シェイプキーの割り当ての代行</li>
-<li>他の表情の改変のツールと組み合わせたときの振る舞い</li>
+<li>アバターごとの設定を、作者が代わりに作ること</li>
+<li>シェイプキーを、作者が代わりに選ぶこと</li>
+<li>表情を改変するほかのツールと組み合わせたときの動作</li>
 <li>VRCFaceTracking と FT の機器の設定</li>
-<li>2026-11-02 の「Avalonia Update」より前の VRCFaceTracking</li>
-<li>Unity 2022.3 以外</li>
-<li>Android 版の VRChat</li>
+<li>2026-11-02 の「Avalonia Update」より前の VRCFaceTracking での動作</li>
+<li>Unity 2022.3 以外での動作</li>
+<li>Android 版の VRChat での動作</li>
 </ul>
 <h3 id="ライセンスと無保証">ライセンスと無保証</h3>
-<p>FTG は MIT ライセンスです（パッケージの <code>LICENSE.txt</code>）。無保証で、作者は使ったことで生じた損害の責任を負いません。使うかどうかは、ご自身の判断と責任でお願いします。</p>
+<p>FTG は MIT ライセンスです（パッケージの <code>LICENSE.txt</code>）。無保証で配布しているので、FTG を使ったことで損害が生じても、作者は責任を負いません。使うかどうかは、ご自身の判断と責任でお願いします。</p>
 <h2 id="付録-zip-から入れる">付録: zip から入れる</h2>
-<p>VCC か ALCOM に FTG のリポジトリを追加できないときは、zip から入れられます。</p>
+<p>VCC か ALCOM に FTG のリポジトリを追加できないときは、zip のファイルから FTG を入れられます。</p>
 <ol>
-<li>NDMF のリポジトリ（<code>https://vpm.nadena.dev/vpm.json</code>）を追加しておきます。</li>
+<li>NDMF のリポジトリ（<code>https://vpm.nadena.dev/vpm.json</code>）を、VCC か ALCOM に追加しておきます。</li>
 <li>GitHub の Releases（<a href="https://github.com/kmnk/VRChat_FaceTrackingGenerator/releases">https://github.com/kmnk/VRChat_FaceTrackingGenerator/releases</a> ）から、<code>dev.kmnk.face-tracking-generator-&lt;バージョン&gt;.zip</code> をダウンロードします。</li>
-<li>zip を、消さずに置いておけるフォルダに展開します。<code>package.json</code> がフォルダの直下に来ます。</li>
+<li>zip を、消さずに置いておけるフォルダに展開します。展開したフォルダのすぐ下に <code>package.json</code> があることを確認します。</li>
 <li>VCC の <strong>Settings</strong> の <strong>Packages</strong> にある <strong>User Packages</strong> の <strong>Add</strong> で、展開したフォルダを選びます。</li>
 <li>アバターのプロジェクトの <strong>Manage Project</strong> で <strong>Face Tracking Generator</strong> を追加します。</li>
 </ol>
-<p>この入れ方では、新しいバージョンが出ても、一覧から更新できません。新しいバージョンの zip を展開し、User Packages を新しいフォルダに替えてください。</p>
-<p>消し方は VCC で入れたときと同じです。</p>
+<p>この入れ方では、新しいバージョンが出ても、パッケージの一覧からは更新できません。更新するときは、新しいバージョンの zip を展開し、<strong>User Packages</strong> に登録したフォルダを、新しいフォルダに入れ替えてください。</p>
+<p>消し方は、VCC で入れたときと同じです（「<a href="#%E6%B6%88%E3%81%97%E6%96%B9">消し方</a>」）。</p>
 </main>
 </div>
 </body>
