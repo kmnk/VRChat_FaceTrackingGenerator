@@ -236,11 +236,12 @@ namespace Kmnk.FaceTrackingGenerator
                 return names;
             }
 
-            // Whether an input of the model uses the listed value or key: by its key, or in its expression.
+            // Whether an input of the model uses the listed value or key: by its key (a tracking key of a row or a
+            // condition, or a condition's value), or in its expression.
             public static bool UsedBy(TableModel m, string key)
             {
                 var n = NameOf(key);
-                return m.Inputs.Any(i => !i.IsTrack && (NameOf(i.Key) == n || NativeInputs.NamesIn(i.Expression).Contains(n)));
+                return m.Inputs.Any(i => NameOf(i.Key) == n || NativeInputs.NamesIn(i.Expression).Contains(n));
             }
         }
 

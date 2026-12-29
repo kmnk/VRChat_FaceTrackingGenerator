@@ -11,6 +11,8 @@ namespace Kmnk.FaceTrackingGenerator
         //   [FTG] preset <name>: <input>=<value> ...
         //   [FTG] overlap <preset>: <message on one line> | none
         //   [FTG] device <id>: keys=<n> settings-inputs-sent=<a>/<b> not-sent=<names> unused=<n>
+        //   [FTG] device <id> unused: <names> | none     (the Preview's "Values no expression uses yet")
+        // Exit 1 when a value listed as unused is a tracking key of the settings, which has its own slider above the list.
         public static void Guidance() => Cli.Run(() =>
         {
             EditorText.Override = CliArgs.Get("-ftHelp") == "en" ? EditorText.Language.English : EditorText.Language.Japanese;
@@ -34,13 +36,22 @@ namespace Kmnk.FaceTrackingGenerator
                 var found = Overlaps.Find(FaceEval.EvaluateParts(model, values, tracker.Update(model, values)));
                 Debug.Log($"[FTG] overlap -ftSet {set}: " + (found.Count == 0 ? "none" : string.Join(" || ", found.Select(o => Overlaps.Message(o, usage).Replace("\n", " ")))));
             }
+            var failed = 0;
+            var tracked = new HashSet<string>(model.Inputs.Where(i => i.IsTrack).Select(i => i.Key));
             foreach (var d in Devices.Load())
             {
                 var direct = model.Inputs.Where(i => !i.IsTrack).ToList();
                 var sent = direct.Where(i => d.Sends(i.Key, i.Expression)).ToList();
                 var notSent = direct.Where(i => !d.Sends(i.Key, i.Expression)).Select(i => i.Name).ToList();
-                var unused = d.Keys.Count(k => !Devices.Device.UsedBy(model, k.key));
-                Debug.Log($"[FTG] device {d.Id}: keys={d.Keys.Count} settings-inputs-sent={sent.Count}/{direct.Count} not-sent={string.Join(",", notSent)} unused={unused} tongue-xy={d.Has("v2/TongueX") && d.Has("v2/TongueY")}");
+                var unused = d.Keys.Where(k => !Devices.Device.UsedBy(model, k.key)).Select(k => Devices.NameOf(k.key)).ToList();
+                Debug.Log($"[FTG] device {d.Id}: keys={d.Keys.Count} settings-inputs-sent={sent.Count}/{direct.Count} not-sent={string.Join(",", notSent)} unused={unused.Count} tongue-xy={d.Has("v2/TongueX") && d.Has("v2/TongueY")}");
+                Debug.Log($"[FTG] device {d.Id} unused: {(unused.Count == 0 ? "none" : string.Join(",", unused))}");
+                var used = unused.Where(tracked.Contains).ToList();
+                if (used.Count > 0)
+                {
+                    failed++;
+                    Debug.Log($"[FTG] device {d.Id} failed: used by the settings but listed as unused: {string.Join(",", used)}");
+                }
                 string F(float v) => v.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture);
                 foreach (var i in model.Inputs)
                 {
@@ -49,7 +60,8 @@ namespace Kmnk.FaceTrackingGenerator
                     Debug.Log($"[FTG] device {d.Id} input {i.Name}: sent={s.sent.ToString().ToLower()}" + (s.sent ? $" range={F(s.device.lo)}..{F(s.device.hi)} slider={F(s.lo)}..{F(s.hi)} clipped={s.clipped.ToString().ToLower()}" : ""));
                 }
             }
-            return 0;
+            Debug.Log($"[FTG] guidance: devices-failed={failed}");
+            return failed == 0 ? 0 : 1;
         });
     }
 }
